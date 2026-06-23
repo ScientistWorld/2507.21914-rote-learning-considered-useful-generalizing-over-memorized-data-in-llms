@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the first Qwen2.5-1.5B two-phase memorize-then-generalize training on the scaled synthetic benchmark, generate prediction artifacts, and write scoring/scores.json."
+notes: "Run direct SFT baseline plus Qwen2.5-1.5B two-phase memorize-then-generalize training on the scaled synthetic benchmark, generate prediction artifacts, and write scoring/scores.json."

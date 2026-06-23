@@ -18,5 +18,6 @@ export PHASE2_K="${PHASE2_K:-15}"
 export PHASE1_EPOCHS="${PHASE1_EPOCHS:-6}"
 export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
+export SFT_EPOCHS="${SFT_EPOCHS:-6}"
 
-bash scripts/method.sh
+bash scripts/reproduce.sh

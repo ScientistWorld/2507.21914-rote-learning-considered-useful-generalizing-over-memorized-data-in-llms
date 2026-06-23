@@ -6,6 +6,7 @@
 - `method/train_memorize_generalize.py` implements the paper's two-stage procedure: synthetic key-token memorization, then semantic generalization with loss masked to object tokens.
 - `method/run_inference.py` writes prediction artifacts for key-token recall, train-prompt queries, unseen test prompts, and unrelated prompt controls.
 - `eval/score_predictions.py` reads prediction artifacts only and writes `scoring/scores.json`; it does not import from `method/`.
+- `scripts/run.sh` now runs the direct SFT baseline, the paper method, and final evaluation in one job.
 - `scripts/download.sh` downloaded Qwen2.5-1.5B locally under `data/downloads/Qwen2.5-1.5B` for offline compute jobs.
 - `python validate.py --reference-only` passes.
 
@@ -18,11 +19,12 @@ No reproduced scores yet. The first GPU job is prepared to run the method and ev
 - Run the first GPU job with `scripts/run.sh`.
 - Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 - If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
-- Run and score the SFT baseline after the proposed method run is verified.
+- If the combined job is too long, keep the generated artifacts that completed and split baseline/method into separate submissions.
 
 ## Issues
 
-- None currently. The milestone remains `none` until the compute job confirms that the method executes end to end.
+- Audit found one issue in the prior workspace: `scripts/baseline.sh` trained the SFT baseline on all facts while evaluating only facts after `PHASE2_K`, which leaked held-out labels into the baseline. This is fixed by training the baseline with `--facts-per-relation "${PHASE2_K}"`.
+- The milestone remains `none` until the compute job confirms that the method executes end to end.
 
 ## Deviations from Paper
 

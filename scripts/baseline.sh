@@ -34,7 +34,7 @@ python baseline/train_sft.py \
   --data-path data/synthetic_facts.json \
   --output-dir checkpoints/sft_baseline/final \
   --relations author capital educated_at mother \
-  --facts-per-relation "${FACTS_PER_RELATION}" \
+  --facts-per-relation "${PHASE2_K}" \
   --train-prompts "${TRAIN_PROMPTS}" \
   --epochs "${SFT_EPOCHS}" \
   --gradient-checkpointing
