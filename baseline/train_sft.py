@@ -99,7 +99,7 @@ def main() -> None:
         lr_scheduler_type="cosine",
         warmup_steps=0,
         bf16=torch.cuda.is_available(),
-        save_strategy="epoch",
+        save_strategy="no",
         report_to=[],
         remove_unused_columns=False,
         seed=args.seed,

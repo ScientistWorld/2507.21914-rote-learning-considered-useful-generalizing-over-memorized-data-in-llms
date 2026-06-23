@@ -60,6 +60,8 @@ def make_cases(
     facts_per_relation: int,
     heldout_start: int,
     max_test_prompts: int,
+    eval_facts_per_relation: int | None,
+    max_unrelated_prompts: int,
 ) -> list[dict]:
     grouped = grouped_facts(data, relations)
     cases: list[dict] = []
@@ -70,9 +72,12 @@ def make_cases(
             "key_token": [key_template],
             "train_prompt": [rel["train_prompts"][0]],
             "test_prompt": rel["test_prompts"][:max_test_prompts],
-            "unrelated_prompt": rel["unrelated_prompts"],
+            "unrelated_prompt": rel["unrelated_prompts"][:max_unrelated_prompts],
         }
-        for fact in facts[heldout_start:facts_per_relation]:
+        end = facts_per_relation
+        if eval_facts_per_relation is not None:
+            end = min(end, heldout_start + eval_facts_per_relation)
+        for fact in facts[heldout_start:end]:
             for prompt_type, prompts in templates.items():
                 for idx, template in enumerate(prompts):
                     candidates = [fact["object"]] + fact.get("distractors", [])
@@ -99,7 +104,9 @@ def main() -> None:
     parser.add_argument("--relations", nargs="+", default=["author", "capital", "educated_at", "mother"])
     parser.add_argument("--facts-per-relation", type=int, default=30)
     parser.add_argument("--heldout-start", type=int, default=15)
+    parser.add_argument("--eval-facts-per-relation", type=int, default=None)
     parser.add_argument("--max-test-prompts", type=int, default=10)
+    parser.add_argument("--max-unrelated-prompts", type=int, default=3)
     parser.add_argument("--max-new-tokens", type=int, default=50)
     args = parser.parse_args()
 
@@ -117,7 +124,15 @@ def main() -> None:
     ).to(device)
     model.eval()
 
-    cases = make_cases(data, args.relations, args.facts_per_relation, args.heldout_start, args.max_test_prompts)
+    cases = make_cases(
+        data,
+        args.relations,
+        args.facts_per_relation,
+        args.heldout_start,
+        args.max_test_prompts,
+        args.eval_facts_per_relation,
+        args.max_unrelated_prompts,
+    )
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as handle:

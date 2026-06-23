@@ -16,6 +16,10 @@ PHASE2_K="${PHASE2_K:-15}"
 PHASE1_EPOCHS="${PHASE1_EPOCHS:-6}"
 PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
+EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
+MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
+MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
 
 python data/synthetic_facts.py \
   --output data/synthetic_facts.json \
@@ -23,17 +27,19 @@ python data/synthetic_facts.py \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --candidates-per-fact 20
 
-python method/train_memorize_generalize.py \
-  --model-path "${MODEL_PATH}" \
-  --data-path data/synthetic_facts.json \
-  --output-dir checkpoints/memorize_generalize \
-  --relations author capital educated_at mother \
-  --facts-per-relation "${FACTS_PER_RELATION}" \
-  --phase1-epochs "${PHASE1_EPOCHS}" \
-  --phase2-epochs "${PHASE2_EPOCHS}" \
-  --phase2-k "${PHASE2_K}" \
-  --train-prompts "${TRAIN_PROMPTS}" \
-  --gradient-checkpointing
+if [ ! -f checkpoints/memorize_generalize/final/model.safetensors ]; then
+  python method/train_memorize_generalize.py \
+    --model-path "${MODEL_PATH}" \
+    --data-path data/synthetic_facts.json \
+    --output-dir checkpoints/memorize_generalize \
+    --relations author capital educated_at mother \
+    --facts-per-relation "${FACTS_PER_RELATION}" \
+    --phase1-epochs "${PHASE1_EPOCHS}" \
+    --phase2-epochs "${PHASE2_EPOCHS}" \
+    --phase2-k "${PHASE2_K}" \
+    --train-prompts "${TRAIN_PROMPTS}" \
+    --gradient-checkpointing
+fi
 
 python method/run_inference.py \
   --model-path checkpoints/memorize_generalize/final \
@@ -42,7 +48,9 @@ python method/run_inference.py \
   --relations author capital educated_at mother \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --heldout-start "${PHASE2_K}" \
-  --max-test-prompts 10 \
-  --max-new-tokens 50
+  --eval-facts-per-relation "${EVAL_HELDOUT_FACTS}" \
+  --max-test-prompts "${MAX_TEST_PROMPTS}" \
+  --max-unrelated-prompts "${MAX_UNRELATED_PROMPTS}" \
+  --max-new-tokens "${MAX_NEW_TOKENS}"
 
 bash scripts/evaluate.sh

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-23 01:28] - none
+- Reviewed failed job `a7c65a14-8a5`: direct SFT baseline training completed, but the job hit the one-hour limit during baseline inference.
+- Kept the final SFT baseline checkpoint for resume and removed generated per-epoch checkpoint directories.
+- Reduced evaluation to a compact held-out slice while preserving all scoring categories, and disabled per-epoch checkpoint saves.
+- Prepared a resubmission that should skip completed baseline training, run compact baseline inference, train the paper method, run compact method inference, and score both artifacts.
+
 ### [2026-06-23 00:59] - none
 - Continued the workspace audit from a reset milestone.
 - Confirmed the method is a real implementation of the paper's two-phase algorithm, not a surrogate.

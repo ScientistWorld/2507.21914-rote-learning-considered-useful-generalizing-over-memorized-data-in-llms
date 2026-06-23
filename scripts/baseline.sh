@@ -22,6 +22,10 @@ FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 PHASE2_K="${PHASE2_K:-15}"
 SFT_EPOCHS="${SFT_EPOCHS:-6}"
 TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
+EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
+MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
+MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
 
 python data/synthetic_facts.py \
   --output data/synthetic_facts.json \
@@ -29,15 +33,17 @@ python data/synthetic_facts.py \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --candidates-per-fact 20
 
-python baseline/train_sft.py \
-  --model-path "${MODEL_PATH}" \
-  --data-path data/synthetic_facts.json \
-  --output-dir checkpoints/sft_baseline/final \
-  --relations author capital educated_at mother \
-  --facts-per-relation "${PHASE2_K}" \
-  --train-prompts "${TRAIN_PROMPTS}" \
-  --epochs "${SFT_EPOCHS}" \
-  --gradient-checkpointing
+if [ ! -f checkpoints/sft_baseline/final/model.safetensors ]; then
+  python baseline/train_sft.py \
+    --model-path "${MODEL_PATH}" \
+    --data-path data/synthetic_facts.json \
+    --output-dir checkpoints/sft_baseline/final \
+    --relations author capital educated_at mother \
+    --facts-per-relation "${PHASE2_K}" \
+    --train-prompts "${TRAIN_PROMPTS}" \
+    --epochs "${SFT_EPOCHS}" \
+    --gradient-checkpointing
+fi
 
 python method/run_inference.py \
   --model-path checkpoints/sft_baseline/final \
@@ -46,7 +52,9 @@ python method/run_inference.py \
   --relations author capital educated_at mother \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --heldout-start "${PHASE2_K}" \
-  --max-test-prompts 10 \
-  --max-new-tokens 50
+  --eval-facts-per-relation "${EVAL_HELDOUT_FACTS}" \
+  --max-test-prompts "${MAX_TEST_PROMPTS}" \
+  --max-unrelated-prompts "${MAX_UNRELATED_PROMPTS}" \
+  --max-new-tokens "${MAX_NEW_TOKENS}"
 
 bash scripts/evaluate.sh

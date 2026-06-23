@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run direct SFT baseline plus Qwen2.5-1.5B two-phase memorize-then-generalize training on the scaled synthetic benchmark, generate prediction artifacts, and write scoring/scores.json."
+notes: "Resume after timeout: reuse completed SFT baseline checkpoint, run compact baseline inference, train Qwen2.5-1.5B memorize-then-generalize method, run compact method inference, and write scoring/scores.json."

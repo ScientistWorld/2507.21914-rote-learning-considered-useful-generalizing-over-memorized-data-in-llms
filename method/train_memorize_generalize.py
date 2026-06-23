@@ -135,7 +135,7 @@ def train_stage(
         bf16=torch.cuda.is_available(),
         fp16=False,
         logging_steps=10,
-        save_strategy="no" if not save else "epoch",
+        save_strategy="no",
         report_to=[],
         remove_unused_columns=False,
         seed=seed,
