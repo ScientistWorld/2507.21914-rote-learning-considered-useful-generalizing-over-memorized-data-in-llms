@@ -2,36 +2,29 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper briefing, scoring targets, and reference metrics are filled in.
+- `method/train_memorize_generalize.py` implements the paper's two-stage procedure: synthetic key-token memorization, then semantic generalization with loss masked to object tokens.
+- `method/run_inference.py` writes prediction artifacts for key-token recall, train-prompt queries, unseen test prompts, and unrelated prompt controls.
+- `eval/score_predictions.py` reads prediction artifacts only and writes `scoring/scores.json`; it does not import from `method/`.
+- `scripts/download.sh` downloaded Qwen2.5-1.5B locally under `data/downloads/Qwen2.5-1.5B` for offline compute jobs.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores yet. The first GPU job is prepared to run the method and evaluation.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first GPU job with `scripts/run.sh`.
+- Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
+- If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
+- Run and score the SFT baseline after the proposed method run is verified.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- None currently. The milestone remains `none` until the compute job confirms that the method executes end to end.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Dataset construction: the paper uses GPT-4-generated synthetic facts with five relation types and 100 facts per relation. This workspace uses deterministic synthetic facts in four relation types for the initial job, because paid API calls are not allowed and the first run is scaled to fit budget. The task remains non-trivial because labels are arbitrary subject-object associations and evaluation includes unseen prompt variants plus unrelated controls.
+- Scale: the first job uses 30 facts per relation, 20 multiple-choice candidates, 6 rote epochs, and `k=15` semantic examples per relation. The paper reports larger settings such as 100 facts per relation, 100-way multiple choice, 10-20 rote epochs, and `k=50` or `k=100`. The algorithmic procedure is unchanged.

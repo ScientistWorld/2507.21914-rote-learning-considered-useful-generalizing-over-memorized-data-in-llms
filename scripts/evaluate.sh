@@ -20,11 +20,23 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+ARGS=()
+if [ -f checkpoints/memorize_generalize/predictions.jsonl ]; then
+  ARGS+=(--prediction memorize_then_generalize=checkpoints/memorize_generalize/predictions.jsonl)
+fi
+if [ -f checkpoints/sft_baseline/predictions.jsonl ]; then
+  ARGS+=(--prediction sft_baseline=checkpoints/sft_baseline/predictions.jsonl)
+fi
+
+if [ "${#ARGS[@]}" -eq 0 ]; then
+  echo "No prediction artifacts found. Expected checkpoints/*/predictions.jsonl" >&2
+  exit 1
+fi
+
+python eval/score_predictions.py "${ARGS[@]}" --output scoring/scores.json

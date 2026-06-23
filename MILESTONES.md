@@ -2,20 +2,12 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-23 00:54] - none
+- Read and summarized the paper's core two-phase memorize-then-generalize method.
+- Implemented the paper's actual algorithm at reduced scale: key-token causal memorization followed by semantic prompt SFT with object-only loss.
+- Added method-agnostic evaluation over generated prediction artifacts and validated repository structure with `python validate.py --reference-only`.
+- Downloaded Qwen2.5-1.5B into `data/downloads/` for the first offline compute-node run.
 
 ## Stop Justification
-- Completed at milestone `none`.

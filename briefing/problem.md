@@ -6,12 +6,12 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a language model retrieve newly injected factual subject-object associations under semantically varied prompts after the facts were first learned in a semantically impoverished form? The benchmark asks whether factual recall can generalize beyond the exact textual form used during training while still avoiding retrieval for unrelated prompts.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Reliable factual learning requires both memorizing new associations and answering paraphrased queries. A good solution would support efficient knowledge injection without requiring many prompt variants for every fact, while maintaining semantic selectivity.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system correctly returns the target object for held-out synthetic facts under meaningful relation prompts and unseen paraphrases, assigns high probability to the correct object among distractors, and does not return those objects for unrelated prompts.
