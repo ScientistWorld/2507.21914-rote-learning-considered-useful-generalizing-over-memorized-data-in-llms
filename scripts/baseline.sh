@@ -23,6 +23,8 @@ FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 PHASE2_K="${PHASE2_K:-15}"
 SFT_EPOCHS="${SFT_EPOCHS:-6}"
 TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
+LR="${LR:-1e-5}"
+SFT_LR="${SFT_LR:-${PHASE2_LR:-${LR}}}"
 EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
 MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
@@ -54,6 +56,7 @@ if [ ! -f checkpoints/sft_baseline/final/model.safetensors ]; then
     --facts-per-relation "${PHASE2_K}" \
     --train-prompts "${TRAIN_PROMPTS}" \
     --epochs "${SFT_EPOCHS}" \
+    --lr "${SFT_LR}" \
     "${GC_ARGS[@]}"
 fi
 

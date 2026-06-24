@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run less destructive semantic-binding test after 8-epoch phase 2 erased key recall: author relation, 100 facts, k=50, 80 phase-1 epochs, 10 semantic prompts, 1 phase-2 epoch, plus phase1/seen diagnostics."
+notes: "Run intermediate semantic-binding test: author relation, 100 facts, k=50, 80 phase-1 epochs at 1e-5, 10 semantic prompts, 2 phase-2 epochs at 3e-5, plus phase1/seen diagnostics and full scoring."

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 21:19] - method_runs
+- Job `213fe5a9-2e1` completed the one-relation 100-fact, `k=50`, 10-prompt semantic run with 1 phase-2 epoch.
+- Phase-1 diagnostics showed perfect held-out key-token recall before semantic binding, and final key-token recall stayed strong at 0.850 multiple-choice accuracy.
+- Semantic transfer remained too weak for `core_claim`: held-out train prompts scored 0.000 multiple-choice accuracy and unseen prompts scored 0.017.
+- Added a phase-2-specific learning-rate option and prepared an intermediate semantic-binding run with 2 phase-2 epochs and `3e-5` phase-2 LR.
+
 ### [2026-06-24 20:59] - method_runs
 - Job `a1053b31-74f` completed the one-relation 100-fact, `k=50`, 10-prompt semantic run with 8 phase-2 epochs.
 - The run did not reach `core_claim`: semantic held-out and unseen-prompt multiple-choice accuracy remained 0.000.

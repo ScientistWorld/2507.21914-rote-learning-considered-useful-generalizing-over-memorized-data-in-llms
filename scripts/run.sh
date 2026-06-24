@@ -17,9 +17,12 @@ export RELATIONS="${RELATIONS:-author}"
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-100}"
 export PHASE2_K="${PHASE2_K:-50}"
 export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
-export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
+export PHASE2_EPOCHS="${PHASE2_EPOCHS:-2}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
-export SFT_EPOCHS="${SFT_EPOCHS:-1}"
+export LR="${LR:-1e-5}"
+export PHASE2_LR="${PHASE2_LR:-3e-5}"
+export SFT_EPOCHS="${SFT_EPOCHS:-2}"
+export SFT_LR="${SFT_LR:-3e-5}"
 export EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-20}"
 export MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 export MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
@@ -31,9 +34,10 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 rm -f scoring/scores.json
 
 # Targeted core-claim run: keep the successful one-relation 100-fact
-# memorization setting, but use the paper's stronger 10 semantic prompts while
-# limiting phase 2 to one pass. The previous 8-epoch semantic run overfit and
-# erased key-token recall, violating the paper's retention constraint.
+# memorization setting, but increase semantic binding strength without changing
+# the paper's two-stage procedure. One phase-2 epoch preserved key recall but
+# barely fit seen semantic prompts; eight epochs erased key recall. This run
+# tests an intermediate two semantic epochs with the paper-allowed LR search.
 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare

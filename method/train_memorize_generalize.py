@@ -173,6 +173,12 @@ def main() -> None:
     parser.add_argument("--phase2-k", type=int, default=15)
     parser.add_argument("--train-prompts", type=int, default=1)
     parser.add_argument("--lr", type=float, default=1e-5)
+    parser.add_argument(
+        "--phase2-lr",
+        type=float,
+        default=None,
+        help="Learning rate for semantic phase 2. Defaults to --lr.",
+    )
     parser.add_argument("--max-length", type=int, default=96)
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--gradient-checkpointing", action="store_true")
@@ -202,7 +208,10 @@ def main() -> None:
         model.gradient_checkpointing_enable()
         model.config.use_cache = False
 
+    phase2_lr = args.phase2_lr if args.phase2_lr is not None else args.lr
+
     config = vars(args)
+    config["phase2_lr_effective"] = phase2_lr
     config["key_tokens"] = key_tokens
     (out / "run_config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
 
@@ -234,7 +243,7 @@ def main() -> None:
         phase2_rows,
         out / "final",
         epochs=args.phase2_epochs,
-        lr=args.lr,
+        lr=phase2_lr,
         max_length=args.max_length,
         seed=args.seed,
         save=True,

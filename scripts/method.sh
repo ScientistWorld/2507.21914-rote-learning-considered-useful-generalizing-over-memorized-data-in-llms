@@ -17,6 +17,8 @@ PHASE2_K="${PHASE2_K:-15}"
 PHASE1_EPOCHS="${PHASE1_EPOCHS:-6}"
 PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
+LR="${LR:-1e-5}"
+PHASE2_LR="${PHASE2_LR:-${LR}}"
 EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
 MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
@@ -51,6 +53,8 @@ if [ ! -f checkpoints/memorize_generalize/final/model.safetensors ]; then
     --phase2-epochs "${PHASE2_EPOCHS}" \
     --phase2-k "${PHASE2_K}" \
     --train-prompts "${TRAIN_PROMPTS}" \
+    --lr "${LR}" \
+    --phase2-lr "${PHASE2_LR}" \
     "${GC_ARGS[@]}"
 fi
 
