@@ -69,6 +69,7 @@ This run showed two remaining problems. First, phase-1 rote memorization was sti
 - The original substitute data used real-world object names and cities. That made multiple-choice scoring sensitive to pretrained entity priors instead of arbitrary memorized associations. `data/synthetic_facts.py` now defaults to deterministic fictional object pools, while retaining `--real-object-pool` for legacy comparisons.
 - Job `6a522f9d-171` showed that fixing inference alone was not enough: object-only training in phase 2 and the SFT baseline had the same boundary-masking issue. Both training datasets now use offset mappings to label all tokens that contribute answer characters.
 - Job `a224a14c-2fa` showed that object-only masking was fixed but the semantic transfer result was still weak. The next fix removes the remaining train/eval mismatch by normalizing prompt/answer concatenation consistently across object-only training, candidate scoring, and greedy generation.
+- Job `5effe3d4-a14` failed when method training began. Hugging Face `Trainer` saw multiple visible CUDA devices and wrapped the single-GPU run in `DataParallel`; NCCL then failed during parameter broadcast. The training code now forces `TrainingArguments._n_gpu = 1` when CUDA is available, avoiding DataParallel without setting `CUDA_VISIBLE_DEVICES`.
 
 ## Deviations from Paper
 

@@ -147,6 +147,12 @@ def train_stage(
         seed=seed,
         dataloader_num_workers=0,
     )
+    # Ray owns GPU assignment. Some jobs still expose multiple CUDA devices to
+    # PyTorch, which makes Trainer wrap the model in DataParallel and can trip
+    # NCCL on unallocated devices. Keep the paper's single-GPU procedure here
+    # without touching CUDA_VISIBLE_DEVICES.
+    if torch.cuda.is_available():
+        args._n_gpu = 1
     collator = DataCollatorForSeq2Seq(tokenizer=tokenizer, model=model, padding=True)
     trainer = Trainer(model=model, args=args, train_dataset=dataset, data_collator=collator)
     trainer.train()

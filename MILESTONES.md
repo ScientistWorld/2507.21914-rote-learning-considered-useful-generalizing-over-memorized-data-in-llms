@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 20:22] - method_runs
+- Job `5effe3d4-a14` failed before method training due to accidental `Trainer` DataParallel wrapping and an NCCL broadcast error.
+- Baseline artifacts completed, but no new method result was produced, so the milestone remains `method_runs`.
+- Patched both method and baseline trainers to force single-GPU `Trainer` execution without setting `CUDA_VISIBLE_DEVICES`.
+- Prepared the same tokenizer-stable 80-epoch rote memorization run for resubmission.
+
 ### [2026-06-24 20:05] - method_runs
 - Job `a224a14c-2fa` completed after the object-only label masking fix, but still did not support `core_claim`.
 - Results remained weak: key-token recall was 0.400 multiple-choice accuracy and semantic held-out/test prompts were at or near chance.

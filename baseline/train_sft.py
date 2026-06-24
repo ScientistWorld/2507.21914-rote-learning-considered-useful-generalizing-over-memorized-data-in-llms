@@ -117,6 +117,9 @@ def main() -> None:
         remove_unused_columns=False,
         seed=args.seed,
     )
+    # Do not let Trainer create DataParallel over devices not assigned by Ray.
+    if torch.cuda.is_available():
+        train_args._n_gpu = 1
     trainer = Trainer(
         model=model,
         args=train_args,

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun baseline plus two-stage method with tokenizer-stable prompt/answer joins and stronger rote memorization: 80 phase-1 epochs, k=25, 10 semantic prompts, 1 phase-2 epoch, compact held-out evaluation."
+notes: "Resubmit after forcing single-GPU Trainer execution to avoid accidental DataParallel/NCCL failure; run tokenizer-stable baseline plus two-stage method with 80 phase-1 epochs, k=25, 10 semantic prompts, 1 phase-2 epoch, compact held-out evaluation."
