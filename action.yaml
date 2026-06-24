@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Force a deeper retraining run for the actual two-phase method: 20 rote epochs, k=20, 4 semantic epochs, compact held-out evaluation, and validate scores against the paper reference."
+notes: "Continuation audit fixed a method-agnostic briefing issue, then submits a stronger two-phase run: 20 rote epochs, k=25, 10 semantic prompts, compact held-out evaluation, and validate scores against the paper reference."

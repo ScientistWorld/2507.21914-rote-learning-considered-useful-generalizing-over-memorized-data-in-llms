@@ -6,7 +6,7 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-Can a language model retrieve newly injected factual subject-object associations under semantically varied prompts after the facts were first learned in a semantically impoverished form? The benchmark asks whether factual recall can generalize beyond the exact textual form used during training while still avoiding retrieval for unrelated prompts.
+Can a language model retrieve newly injected factual subject-object associations under semantically varied prompts? The benchmark asks whether factual recall can generalize beyond the exact textual forms seen during training while still avoiding retrieval for unrelated prompts.
 
 ## Why It Matters
 

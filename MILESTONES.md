@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 19:05] - method_runs
+- Audited the inherited implementation and confirmed it implements the paper's two-phase algorithm: key-token rote memorization followed by semantic prompt fine-tuning over a subset of memorized facts.
+- Confirmed evaluation reads prediction artifacts from checkpoints and does not train or import from `method/`.
+- Fixed a method leak in `briefing/problem.md` and prepared a stronger reduced-scale run using the paper's high-performing 10-prompt generalization setting.
+
 ### [2026-06-24 18:35] - method_runs
 - Job `efd75c21-fc9` completed the baseline, paper method, inference, and scoring pipeline end to end.
 - The implementation remains below `core_claim`: generation accuracy was zero on the compact held-out slice, and multiple-choice accuracy was weak despite non-trivial target probabilities.
