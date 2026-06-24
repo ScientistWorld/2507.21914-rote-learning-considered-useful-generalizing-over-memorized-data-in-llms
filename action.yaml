@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retrain only phase 2 from the saved perfect-recall phase-1 checkpoint at intermediate phase2_lr=2e-5, then rerun diagnostics and final scoring."
+notes: "Retrain only phase 2 from the saved perfect-recall phase-1 checkpoint for two slower semantic epochs at phase2_lr=1e-5, then rerun diagnostics and final scoring."

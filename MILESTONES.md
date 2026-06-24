@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 23:42] - method_runs
+- Job `32c3df09-775` completed the phase-2-only `2e-5` learning-rate sweep from the saved perfect-recall phase-1 checkpoint.
+- The run still does not support `core_claim`: held-out train-prompt and unseen-prompt multiple-choice accuracy were both 0.000.
+- Held-out key-token recall improved relative to `3e-5` but remained too weak at 0.150 multiple-choice accuracy, while seen semantic diagnostics showed partial prompt fitting.
+- Prepared another phase-2-only run with two lower-learning-rate semantic epochs at `1e-5`, testing whether slower optimization can improve semantic fitting without the recall collapse seen at higher rates.
+
 ### [2026-06-24 22:29] - method_runs
 - Job `297d8e03-6ac` resumed from the saved one-epoch `3e-5` checkpoints, regenerated the final held-out prediction artifacts, and validated `scoring/scores.json`.
 - The run still does not support `core_claim`: held-out train-prompt, unseen-prompt, and key-token multiple-choice accuracy were all 0.000 for the paper method.

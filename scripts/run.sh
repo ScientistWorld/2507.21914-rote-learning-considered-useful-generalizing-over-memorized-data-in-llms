@@ -17,10 +17,10 @@ export RELATIONS="${RELATIONS:-author}"
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-100}"
 export PHASE2_K="${PHASE2_K:-50}"
 export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
-export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
+export PHASE2_EPOCHS="${PHASE2_EPOCHS:-2}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
 export LR="${LR:-1e-5}"
-export PHASE2_LR="${PHASE2_LR:-2e-5}"
+export PHASE2_LR="${PHASE2_LR:-1e-5}"
 export SFT_EPOCHS="${SFT_EPOCHS:-1}"
 export SFT_LR="${SFT_LR:-3e-5}"
 export EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-20}"
@@ -36,10 +36,10 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 rm -f scoring/scores.json
 rm -f checkpoints/memorize_generalize/predictions.jsonl
 
-# Reuse the successful phase-1 rote checkpoint and retrain only phase 2 at an
-# intermediate semantic learning rate. The previous 1e-5 run preserved recall
-# but underfit semantics; 3e-5 fit seen semantic prompts but erased held-out
-# recall. This tests the midpoint without rerunning phase-1 memorization.
+# Reuse the successful phase-1 rote checkpoint and retrain only phase 2 with
+# slower semantic optimization. One epoch at 1e-5 preserved held-out recall but
+# underfit semantic prompts; one epoch at 2e-5/3e-5 fit seen prompts better but
+# erased held-out recall. This tests two lower-LR semantic passes.
 SKIP_EVALUATE=1 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare
