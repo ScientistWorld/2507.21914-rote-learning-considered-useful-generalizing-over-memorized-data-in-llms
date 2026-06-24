@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-06-24 18:35] - method_runs
+- Job `efd75c21-fc9` completed the baseline, paper method, inference, and scoring pipeline end to end.
+- The implementation remains below `core_claim`: generation accuracy was zero on the compact held-out slice, and multiple-choice accuracy was weak despite non-trivial target probabilities.
+- Prepared a deeper retraining submission with 20 rote epochs, 4 semantic epochs, `k=20`, and a larger held-out evaluation slice.
 
 ### [2026-06-23 01:28] - none
 - Reviewed failed job `a7c65a14-8a5`: direct SFT baseline training completed, but the job hit the one-hour limit during baseline inference.

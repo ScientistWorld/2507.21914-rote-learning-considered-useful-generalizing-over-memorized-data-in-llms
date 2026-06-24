@@ -26,12 +26,17 @@ EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
 MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
+FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
 
 python data/synthetic_facts.py \
   --output data/synthetic_facts.json \
   --relations author capital educated_at mother \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --candidates-per-fact 20
+
+if [ "${FORCE_RETRAIN}" = "1" ]; then
+  rm -rf checkpoints/sft_baseline
+fi
 
 if [ ! -f checkpoints/sft_baseline/final/model.safetensors ]; then
   python baseline/train_sft.py \
