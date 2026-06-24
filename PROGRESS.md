@@ -42,9 +42,18 @@ Job `6a522f9d-171` completed the direct SFT baseline and the two-stage method on
 
 The job exposed the same tokenizer-boundary bug in object-only training labels: phase 2 and the SFT baseline masked out first answer tokens when the tokenizer merged the prompt's trailing space with the answer. That makes semantic transfer training incomplete. This is now fixed in both `method/train_memorize_generalize.py` and `baseline/train_sft.py`.
 
+Job `a224a14c-2fa` completed after the object-only masking fix, but still does not reach `core_claim`:
+
+- `key_token_recall`: method multiple-choice accuracy 0.400 versus SFT 0.000.
+- `heldout_train_prompt`: method multiple-choice accuracy 0.050 versus SFT 0.000.
+- `unseen_test_prompts`: both method and SFT multiple-choice accuracy 0.000.
+- `unrelated_prompt_control`: method multiple-choice accuracy 0.050 versus SFT 0.000.
+
+This run showed two remaining problems. First, phase-1 rote memorization was still underfit, with training loss 0.899 after 30 epochs. Second, object-only training and inference still used prompts with trailing spaces, while greedy generation tokenized prompts alone; with Qwen tokenization, that can train and score a merged space-plus-answer token that generation does not see from the same prefix. Training, candidate scoring, and generation now all use tokenizer-stable prompt/answer joins: prompts are right-stripped and answers carry the leading space.
+
 ## Remaining
 
-- Run the corrected GPU job with `scripts/run.sh`. The next submission trains both the direct SFT baseline and the paper method with 30 rote epochs, `k=25` out of 30 facts per relation, 10 semantic training prompts, 2 semantic epochs, and a five-fact held-out slice per relation.
+- Run the corrected GPU job with `scripts/run.sh`. The next submission trains both the direct SFT baseline and the paper method with 80 rote epochs, `k=25` out of 30 facts per relation, 10 semantic training prompts, 1 semantic epoch, tokenizer-stable prompt joins, and a five-fact held-out slice per relation.
 - Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 - If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
 - If the combined job is too long, keep the generated artifacts that completed and split baseline/method into separate submissions.
@@ -59,9 +68,10 @@ The job exposed the same tokenizer-boundary bug in object-only training labels: 
 - Job `62f7d026-d85` completed, but artifact inspection exposed an inference bug: candidate scoring used the length of a separately tokenized prompt to locate answer tokens in `prompt + answer`. Qwen's tokenizer can merge the prompt's trailing space with the first answer token, so the first answer token was omitted from joint log-probability scoring. `method/run_inference.py` now uses fast-tokenizer offset mappings to score every token contributing answer characters.
 - The original substitute data used real-world object names and cities. That made multiple-choice scoring sensitive to pretrained entity priors instead of arbitrary memorized associations. `data/synthetic_facts.py` now defaults to deterministic fictional object pools, while retaining `--real-object-pool` for legacy comparisons.
 - Job `6a522f9d-171` showed that fixing inference alone was not enough: object-only training in phase 2 and the SFT baseline had the same boundary-masking issue. Both training datasets now use offset mappings to label all tokens that contribute answer characters.
+- Job `a224a14c-2fa` showed that object-only masking was fixed but the semantic transfer result was still weak. The next fix removes the remaining train/eval mismatch by normalizing prompt/answer concatenation consistently across object-only training, candidate scoring, and greedy generation.
 
 ## Deviations from Paper
 
 - Dataset construction: the paper uses GPT-4-generated synthetic facts with five relation types and 100 facts per relation. This workspace uses deterministic synthetic facts in four relation types, because paid API calls are not allowed and the first run is scaled to fit budget. The corrected benchmark uses fictional subjects and fictional objects so the labels remain arbitrary associations, as in the paper's synthetic setting. Evaluation includes unseen prompt variants plus unrelated controls.
-- Scale: the completed compact job used 30 facts per relation, 20 multiple-choice candidates, 6 rote epochs, and `k=15` semantic examples per relation. The next job keeps 30 facts per relation but uses the paper's high-performing 10 semantic prompt setting with 30 rote epochs, 2 semantic epochs, and `k=25`. The paper reports larger settings such as 100 facts per relation, 100-way multiple choice, 10-20 rote epochs, and `k=50` or `k=100`. The algorithmic procedure is unchanged.
+- Scale: the completed compact jobs use 30 facts per relation and 20 multiple-choice candidates. The next job keeps 30 facts per relation but uses the paper's high-performing 10 semantic prompt setting with 80 rote epochs, 1 semantic epoch, and `k=25`. The paper reports larger settings such as 100 facts per relation, 100-way multiple choice, 10-20 rote epochs, and `k=50` or `k=100`. The algorithmic procedure is unchanged.
 - Evaluation slice: after the first job timed out during inference, scoring was reduced to two held-out facts per relation, three unseen prompt variants, one unrelated prompt, and 12 generated tokens. The next jobs use five held-out facts per relation and 50 generated tokens while retaining every metric category.

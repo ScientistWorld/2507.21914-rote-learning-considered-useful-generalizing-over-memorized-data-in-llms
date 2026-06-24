@@ -15,8 +15,8 @@ cd /home/user
 
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 export PHASE2_K="${PHASE2_K:-25}"
-export PHASE1_EPOCHS="${PHASE1_EPOCHS:-30}"
-export PHASE2_EPOCHS="${PHASE2_EPOCHS:-2}"
+export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
+export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
 export SFT_EPOCHS="${SFT_EPOCHS:-1}"
 export EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-5}"
@@ -28,7 +28,7 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 
 rm -f scoring/scores.json
 
-# Full compact reproduction on the corrected fictional-object benchmark.
+# Full compact reproduction with tokenizer-stable prompt/answer joins.
 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare

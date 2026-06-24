@@ -23,8 +23,14 @@ def grouped_facts(data: dict, relations: list[str]) -> dict[str, list[dict]]:
     return grouped
 
 
+def join_prompt_answer(prompt: str, answer: str) -> tuple[str, str, str]:
+    prompt = prompt.rstrip()
+    answer = " " + answer.lstrip()
+    return prompt, answer, prompt + answer
+
+
 def object_logprob(model, tokenizer, prompt: str, answer: str, device: torch.device) -> float:
-    text = prompt + answer
+    prompt, answer, text = join_prompt_answer(prompt, answer)
     if not getattr(tokenizer, "is_fast", False):
         raise ValueError("object_logprob requires a fast tokenizer with offset mappings")
     encoded = tokenizer(
@@ -58,6 +64,7 @@ def object_logprob(model, tokenizer, prompt: str, answer: str, device: torch.dev
 
 
 def generate(model, tokenizer, prompt: str, max_new_tokens: int, device: torch.device) -> str:
+    prompt = prompt.rstrip()
     encoded = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").to(device)
     with torch.no_grad():
         out = model.generate(

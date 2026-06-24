@@ -19,6 +19,13 @@ from transformers import (
 )
 
 
+def join_prompt_answer(prompt: str, answer: str) -> tuple[str, str, str]:
+    """Return a tokenizer-stable prompt/answer pair for causal LM training."""
+    prompt = prompt.rstrip()
+    answer = " " + answer.lstrip()
+    return prompt, answer, prompt + answer
+
+
 class ObjectOnlyDataset(Dataset):
     def __init__(self, rows: list[dict], tokenizer, max_length: int):
         self.rows = rows
@@ -32,9 +39,10 @@ class ObjectOnlyDataset(Dataset):
         row = self.rows[idx]
         if not getattr(self.tokenizer, "is_fast", False):
             raise ValueError("object-only masking requires a fast tokenizer with offset mappings")
-        answer_start = len(row["prompt"])
+        prompt, answer, text = join_prompt_answer(row["prompt"], row["object"])
+        answer_start = len(prompt)
         full = self.tokenizer(
-            row["prompt"] + row["object"],
+            text,
             add_special_tokens=False,
             truncation=True,
             max_length=self.max_length,

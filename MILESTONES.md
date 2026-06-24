@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 20:05] - method_runs
+- Job `a224a14c-2fa` completed after the object-only label masking fix, but still did not support `core_claim`.
+- Results remained weak: key-token recall was 0.400 multiple-choice accuracy and semantic held-out/test prompts were at or near chance.
+- Diagnosed remaining underfit rote memorization and a prompt-tokenization mismatch between object-only training/scoring and greedy generation.
+- Normalized prompt/answer joins across training and inference, and prepared a clean rerun with 80 rote epochs and 1 semantic epoch.
+
 ### [2026-06-24 19:09] - method_runs
 - Job `6a522f9d-171` completed baseline and method training on the corrected fictional-object benchmark.
 - Results still fall short of `core_claim`: key-token recall reached 0.550 multiple-choice accuracy, but semantic held-out and unseen-prompt accuracy remained near random.

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun baseline plus two-stage method after fixing object-only training masks to include answer tokens crossing tokenizer boundaries; uses 30 rote epochs, k=25, 10 semantic prompts, 2 semantic epochs, compact held-out evaluation."
+notes: "Rerun baseline plus two-stage method with tokenizer-stable prompt/answer joins and stronger rote memorization: 80 phase-1 epochs, k=25, 10 semantic prompts, 1 phase-2 epoch, compact held-out evaluation."
