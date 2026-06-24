@@ -55,23 +55,21 @@ class TextDataset(Dataset):
             )
             labels = list(encoded["input_ids"])
         elif row["mode"] == "object_only":
-            prompt_ids = self.tokenizer(
-                row["prompt"],
-                truncation=True,
-                max_length=self.max_length,
-                add_special_tokens=False,
-            )["input_ids"]
-            full = self.tokenizer(
+            if not getattr(self.tokenizer, "is_fast", False):
+                raise ValueError("object-only masking requires a fast tokenizer with offset mappings")
+            answer_start = len(row["prompt"])
+            encoded = self.tokenizer(
                 row["prompt"] + row["object"],
                 truncation=True,
                 max_length=self.max_length,
                 add_special_tokens=False,
+                return_offsets_mapping=True,
             )
-            labels = [-100] * len(full["input_ids"])
-            start = min(len(prompt_ids), len(labels))
-            for pos in range(start, len(labels)):
-                labels[pos] = full["input_ids"][pos]
-            encoded = full
+            offsets = encoded.pop("offset_mapping")
+            labels = [-100] * len(encoded["input_ids"])
+            for pos, (start, end) in enumerate(offsets):
+                if end > answer_start and end > start:
+                    labels[pos] = encoded["input_ids"][pos]
         else:
             raise ValueError(row["mode"])
         encoded["labels"] = labels

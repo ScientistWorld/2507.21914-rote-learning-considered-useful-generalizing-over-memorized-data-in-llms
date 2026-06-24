@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 19:09] - method_runs
+- Job `6a522f9d-171` completed baseline and method training on the corrected fictional-object benchmark.
+- Results still fall short of `core_claim`: key-token recall reached 0.550 multiple-choice accuracy, but semantic held-out and unseen-prompt accuracy remained near random.
+- Fixed object-only training label masks in both phase 2 and the SFT baseline so first answer tokens are not skipped at tokenizer prompt boundaries.
+- Prepared a stronger rerun with 30 rote epochs and 2 semantic epochs.
+
 ### [2026-06-24 18:54] - method_runs
 - Job `62f7d026-d85` completed a method-only run and validated the training/inference pipeline, but accuracy remained too weak for `core_claim`.
 - Fixed candidate joint-probability scoring to include answer tokens that cross tokenizer prompt boundaries.

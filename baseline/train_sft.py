@@ -30,16 +30,21 @@ class ObjectOnlyDataset(Dataset):
 
     def __getitem__(self, idx: int) -> dict:
         row = self.rows[idx]
-        prompt_ids = self.tokenizer(row["prompt"], add_special_tokens=False).input_ids
+        if not getattr(self.tokenizer, "is_fast", False):
+            raise ValueError("object-only masking requires a fast tokenizer with offset mappings")
+        answer_start = len(row["prompt"])
         full = self.tokenizer(
             row["prompt"] + row["object"],
             add_special_tokens=False,
             truncation=True,
             max_length=self.max_length,
+            return_offsets_mapping=True,
         )
+        offsets = full.pop("offset_mapping")
         labels = [-100] * len(full["input_ids"])
-        for pos in range(min(len(prompt_ids), len(labels)), len(labels)):
-            labels[pos] = full["input_ids"][pos]
+        for pos, (start, end) in enumerate(offsets):
+            if end > answer_start and end > start:
+                labels[pos] = full["input_ids"][pos]
         full["labels"] = labels
         return full
 
