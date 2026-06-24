@@ -5,13 +5,13 @@
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0008835434526317726,
+          "mean_object_probability": 3.2083589492048403e-09,
           "num_queries": 20
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 1.4512907252202474e-07,
+          "mean_object_probability": 7.031010328499355e-08,
           "num_queries": 20
         }
       }
@@ -21,13 +21,13 @@
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 8.982485791002302e-05,
+          "mean_object_probability": 3.08256726754912e-09,
           "num_queries": 60
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 1.2944283622763239e-08,
+          "mean_object_probability": 3.047427830159335e-05,
           "num_queries": 60
         }
       }
@@ -36,14 +36,14 @@
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00017669075458524278,
+          "multiple_choice_accuracy": 0.05,
+          "mean_object_probability": 0.00011987482394447066,
           "num_queries": 20
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 8.191258827841192e-11,
+          "mean_object_probability": 3.418233527141045e-05,
           "num_queries": 20
         }
       }
@@ -51,15 +51,15 @@
     "key_token_recall": {
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.9,
-          "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 0.7945237402912436,
+          "generation_accuracy": 0.05,
+          "multiple_choice_accuracy": 0.2,
+          "mean_object_probability": 0.03817532612350433,
           "num_queries": 20
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 2.709656233881717e-09,
+          "mean_object_probability": 3.2460887710011853e-05,
           "num_queries": 20
         }
       }
