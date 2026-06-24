@@ -14,8 +14,8 @@ set -euo pipefail
 cd /home/user
 
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
-export PHASE2_K="${PHASE2_K:-10}"
-export PHASE1_EPOCHS="${PHASE1_EPOCHS:-10}"
+export PHASE2_K="${PHASE2_K:-25}"
+export PHASE1_EPOCHS="${PHASE1_EPOCHS:-20}"
 export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
 export SFT_EPOCHS="${SFT_EPOCHS:-1}"
@@ -28,7 +28,7 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 
 rm -f scoring/scores.json
 
-# Method-only submission: the previous failed job removed the baseline checkpoint.
-# This keeps the next one-hour job focused on the paper's actual two-phase method.
+# Full compact reproduction on the corrected fictional-object benchmark.
+bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare

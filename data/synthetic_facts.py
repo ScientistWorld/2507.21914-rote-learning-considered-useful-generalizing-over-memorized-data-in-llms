@@ -199,19 +199,47 @@ def _subject_name(relation: str, seed_text: str, idx: int) -> str:
     return f"{seed_text} {idx:02d}"
 
 
+def _fictional_object_name(relation: str, idx: int) -> str:
+    first = [
+        "Arel", "Bryn", "Cael", "Dara", "Elyon", "Fira", "Galen", "Hessa",
+        "Iven", "Jora", "Kael", "Liora", "Maren", "Nerin", "Orla", "Pavel",
+        "Quin", "Riona", "Soren", "Talia", "Ulric", "Vera", "Wystan", "Xara",
+        "Yorin", "Zelia", "Alden", "Bela", "Ciro", "Delia", "Eamon", "Fenna",
+    ]
+    last = [
+        "Voss", "Kade", "Merrow", "Solin", "Dath", "Riven", "Hale", "Quill",
+        "Nox", "Vale", "Toren", "Sable", "Irix", "Lume", "Cairn", "Dove",
+        "Fen", "Brisk", "Orren", "Tide", "Ash", "Mire", "Cress", "Lark",
+        "Wren", "Moth", "Fable", "Kest", "Rook", "Briar", "Grove", "Thorn",
+    ]
+    base = f"{first[idx % len(first)]} {last[(idx * 7) % len(last)]}"
+    if relation == "capital":
+        endings = ["mere", "haven", "wick", "port", "ford", "vale", "mar", "dell"]
+        return f"{last[idx % len(last)]}{endings[idx % len(endings)]}"
+    if relation == "educated_at":
+        suffixes = ["University", "College", "Institute", "Academy"]
+        return f"{last[idx % len(last)]} {suffixes[idx % len(suffixes)]}"
+    return base
+
+
 def build_dataset(
     output_path: str | Path = "data/synthetic_facts.json",
     relations: list[str] | None = None,
     facts_per_relation: int = 32,
     candidates_per_fact: int = 20,
     seed: int = 13,
+    use_real_object_pool: bool = False,
 ) -> dict:
     rng = random.Random(seed)
     selected = relations or list(RELATIONS)
     data = {"relations": {}, "facts": []}
     for relation in selected:
         spec = RELATIONS[relation]
-        objects = list(spec["objects"])
+        if use_real_object_pool:
+            objects = list(spec["objects"])
+        else:
+            pool_size = max(facts_per_relation, candidates_per_fact)
+            objects = [_fictional_object_name(relation, i) for i in range(pool_size)]
         if facts_per_relation > len(objects):
             raise ValueError(f"{relation} supports at most {len(objects)} facts")
         rng.shuffle(objects)
@@ -250,8 +278,20 @@ def main() -> None:
     parser.add_argument("--facts-per-relation", type=int, default=32)
     parser.add_argument("--candidates-per-fact", type=int, default=20)
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument(
+        "--real-object-pool",
+        action="store_true",
+        help="Use the legacy real-world object pools instead of fictional objects.",
+    )
     args = parser.parse_args()
-    build_dataset(args.output, args.relations, args.facts_per_relation, args.candidates_per_fact, args.seed)
+    build_dataset(
+        args.output,
+        args.relations,
+        args.facts_per_relation,
+        args.candidates_per_fact,
+        args.seed,
+        args.real_object_pool,
+    )
 
 
 if __name__ == "__main__":

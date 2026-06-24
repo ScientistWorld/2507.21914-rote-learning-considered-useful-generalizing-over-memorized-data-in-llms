@@ -24,17 +24,34 @@ def grouped_facts(data: dict, relations: list[str]) -> dict[str, list[dict]]:
 
 
 def object_logprob(model, tokenizer, prompt: str, answer: str, device: torch.device) -> float:
-    prompt_ids = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids.to(device)
-    full_ids = tokenizer(prompt + answer, add_special_tokens=False, return_tensors="pt").input_ids.to(device)
-    if full_ids.shape[1] <= prompt_ids.shape[1]:
+    text = prompt + answer
+    if not getattr(tokenizer, "is_fast", False):
+        raise ValueError("object_logprob requires a fast tokenizer with offset mappings")
+    encoded = tokenizer(
+        text,
+        add_special_tokens=False,
+        return_offsets_mapping=True,
+        return_tensors="pt",
+    )
+    offsets = encoded.pop("offset_mapping")[0].tolist()
+    full_ids = encoded.input_ids.to(device)
+    answer_start = len(prompt)
+    answer_positions = [
+        idx
+        for idx, (start, end) in enumerate(offsets)
+        if end > answer_start and end > start
+    ]
+    if not answer_positions:
         return float("-inf")
     with torch.no_grad():
         logits = model(full_ids).logits
         log_probs = torch.log_softmax(logits[:, :-1, :], dim=-1)
-    # Token i is predicted by logits at i - 1. Score answer tokens only.
-    start = prompt_ids.shape[1]
+    # Score every token that contributes characters to the answer. This handles
+    # tokenizers that merge the prompt's trailing space with the first answer token.
     score = 0.0
-    for pos in range(start, full_ids.shape[1]):
+    for pos in answer_positions:
+        if pos == 0:
+            continue
         token_id = full_ids[0, pos]
         score += float(log_probs[0, pos - 1, token_id].detach().cpu())
     return score

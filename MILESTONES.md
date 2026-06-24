@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 18:54] - method_runs
+- Job `62f7d026-d85` completed a method-only run and validated the training/inference pipeline, but accuracy remained too weak for `core_claim`.
+- Fixed candidate joint-probability scoring to include answer tokens that cross tokenizer prompt boundaries.
+- Replaced the substitute data's real-world object pools with deterministic fictional objects, matching the paper's arbitrary synthetic association setting more closely.
+- Prepared a full compact rerun with both direct SFT baseline and the two-stage method.
+
 ### [2026-06-24 19:25] - method_runs
 - Job `9177d0a3-a72` failed before producing new scores due to a PyTorch gradient checkpointing metadata mismatch during baseline training.
 - Made gradient checkpointing optional and defaulted it off in both method and baseline scripts.
