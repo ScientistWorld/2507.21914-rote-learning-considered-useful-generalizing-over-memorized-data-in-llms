@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 19:25] - method_runs
+- Job `9177d0a3-a72` failed before producing new scores due to a PyTorch gradient checkpointing metadata mismatch during baseline training.
+- Made gradient checkpointing optional and defaulted it off in both method and baseline scripts.
+- Prepared a method-only resubmission using the paper's 10-prompt Table 11 setting to stay within the one-hour job limit and focus on the core claim.
+
 ### [2026-06-24 19:05] - method_runs
 - Audited the inherited implementation and confirmed it implements the paper's two-phase algorithm: key-token rote memorization followed by semantic prompt fine-tuning over a subset of memorized facts.
 - Confirmed evaluation reads prediction artifacts from checkpoints and does not train or import from `method/`.

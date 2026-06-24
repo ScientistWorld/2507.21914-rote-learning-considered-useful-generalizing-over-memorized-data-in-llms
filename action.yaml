@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Continuation audit fixed a method-agnostic briefing issue, then submits a stronger two-phase run: 20 rote epochs, k=25, 10 semantic prompts, compact held-out evaluation, and validate scores against the paper reference."
+notes: "Fixes PyTorch gradient-checkpointing failure by disabling it by default, then runs the paper method only with 10 rote epochs, k=10, 10 semantic prompts, compact held-out evaluation, and validate scores."

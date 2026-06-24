@@ -26,7 +26,7 @@ The paper method is assigning higher probability to targets than the direct SFT 
 
 ## Remaining
 
-- Run the deeper GPU job with `scripts/run.sh`. The next submission uses 20 rote epochs, `k=25` out of 30 facts per relation, 10 semantic training prompts, 1 semantic epoch, and a five-fact held-out slice per relation.
+- Run the corrected GPU job with `scripts/run.sh`. The next submission uses a method-only one-hour run with 10 rote epochs, `k=10` out of 30 facts per relation, 10 semantic training prompts, 1 semantic epoch, and a five-fact held-out slice per relation.
 - Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 - If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
 - If the combined job is too long, keep the generated artifacts that completed and split baseline/method into separate submissions.
@@ -37,9 +37,10 @@ The paper method is assigning higher probability to targets than the direct SFT 
 - Job `a7c65a14-8a5` was killed with exit code `-9` after the baseline completed training. The logs show inference progress only reached 250/900 prediction cases, so the evaluation workload was too large for the one-hour limit. The next run uses `EVAL_HELDOUT_FACTS=2`, `MAX_TEST_PROMPTS=3`, `MAX_UNRELATED_PROMPTS=1`, and `MAX_NEW_TOKENS=12`, reducing evaluation to 48 cases per model while retaining every metric category.
 - Job `efd75c21-fc9` confirmed the method executes end to end, but the compact run likely undertrained rote memorization and semantic transfer. The next submission forces a fresh run with 20 phase-1 epochs and uses the paper's stronger 10-prompt phase-2 setting instead of reusing the weak checkpoints.
 - The continuation audit found one documentation issue: `briefing/problem.md` described the training form too specifically. It is now method-agnostic.
+- Job `9177d0a3-a72` failed immediately in direct SFT baseline training with a PyTorch gradient checkpoint recomputation metadata mismatch. Gradient checkpointing is now optional and defaults off. Because that failed job removed the old baseline checkpoint, the next submission runs only the paper method to spend the one-hour job budget on the core claim.
 
 ## Deviations from Paper
 
 - Dataset construction: the paper uses GPT-4-generated synthetic facts with five relation types and 100 facts per relation. This workspace uses deterministic synthetic facts in four relation types for the initial job, because paid API calls are not allowed and the first run is scaled to fit budget. The task remains non-trivial because labels are arbitrary subject-object associations and evaluation includes unseen prompt variants plus unrelated controls.
-- Scale: the completed compact job used 30 facts per relation, 20 multiple-choice candidates, 6 rote epochs, and `k=15` semantic examples per relation. The next job keeps 30 facts per relation but moves closer to the paper's training regime with 20 rote epochs, `k=25`, 10 semantic prompts, and 1 semantic epoch. The paper reports larger settings such as 100 facts per relation, 100-way multiple choice, 10-20 rote epochs, and `k=50` or `k=100`. The algorithmic procedure is unchanged.
+- Scale: the completed compact job used 30 facts per relation, 20 multiple-choice candidates, 6 rote epochs, and `k=15` semantic examples per relation. The next job keeps 30 facts per relation but uses the paper's high-performing 10 semantic prompt setting with 10 rote epochs and `k=10`, matching a reported Table 11 regime while fitting the one-hour job limit. The paper reports larger settings such as 100 facts per relation, 100-way multiple choice, 10-20 rote epochs, and `k=50` or `k=100`. The algorithmic procedure is unchanged.
 - Evaluation slice: after the first job timed out during inference, scoring was reduced to two held-out facts per relation, three unseen prompt variants, one unrelated prompt, and 12 generated tokens. The next job expands this to five held-out facts per relation and 50 generated tokens while retaining every metric category.

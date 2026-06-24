@@ -21,6 +21,11 @@ MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
 FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
+GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
+GC_ARGS=()
+if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
+  GC_ARGS+=(--gradient-checkpointing)
+fi
 
 python data/synthetic_facts.py \
   --output data/synthetic_facts.json \
@@ -43,7 +48,7 @@ if [ ! -f checkpoints/memorize_generalize/final/model.safetensors ]; then
     --phase2-epochs "${PHASE2_EPOCHS}" \
     --phase2-k "${PHASE2_K}" \
     --train-prompts "${TRAIN_PROMPTS}" \
-    --gradient-checkpointing
+    "${GC_ARGS[@]}"
 fi
 
 python method/run_inference.py \
