@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 20:59] - method_runs
+- Job `a1053b31-74f` completed the one-relation 100-fact, `k=50`, 10-prompt semantic run with 8 phase-2 epochs.
+- The run did not reach `core_claim`: semantic held-out and unseen-prompt multiple-choice accuracy remained 0.000.
+- The extra semantic training also violated the key-retention constraint, reducing key-token multiple-choice recall to 0.200.
+- Saved phase-1 checkpoints and added diagnostic prediction summaries for the next job, then prepared a 10-prompt, 1-epoch semantic run to test binding without catastrophic forgetting.
+
 ### [2026-06-24 20:31] - method_runs
 - Job `78c1a8fd-b8b` completed the one-relation 100-fact, `k=50`, 80-epoch phase-1 run.
 - The method now robustly memorizes held-out key-token facts: 0.900 generation accuracy and 1.000 multiple-choice accuracy, versus 0.000 for the direct SFT baseline.

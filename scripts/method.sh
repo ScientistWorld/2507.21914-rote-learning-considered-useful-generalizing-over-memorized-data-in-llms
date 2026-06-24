@@ -21,6 +21,7 @@ EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
 MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
+DIAGNOSTIC_FACTS="${DIAGNOSTIC_FACTS:-10}"
 FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 GC_ARGS=()
@@ -53,6 +54,32 @@ if [ ! -f checkpoints/memorize_generalize/final/model.safetensors ]; then
     "${GC_ARGS[@]}"
 fi
 
+if [ -f checkpoints/memorize_generalize/phase1/model.safetensors ]; then
+  python method/run_inference.py \
+    --model-path checkpoints/memorize_generalize/phase1 \
+    --data-path data/synthetic_facts.json \
+    --output checkpoints/memorize_generalize/phase1_predictions.jsonl \
+    --relations "${RELATION_ARGS[@]}" \
+    --facts-per-relation "${FACTS_PER_RELATION}" \
+    --heldout-start "${PHASE2_K}" \
+    --eval-facts-per-relation "${DIAGNOSTIC_FACTS}" \
+    --max-test-prompts 1 \
+    --max-unrelated-prompts 1 \
+    --max-new-tokens "${MAX_NEW_TOKENS}"
+fi
+
+python method/run_inference.py \
+  --model-path checkpoints/memorize_generalize/final \
+  --data-path data/synthetic_facts.json \
+  --output checkpoints/memorize_generalize/seen_predictions.jsonl \
+  --relations "${RELATION_ARGS[@]}" \
+  --facts-per-relation "${FACTS_PER_RELATION}" \
+  --heldout-start 0 \
+  --eval-facts-per-relation "${DIAGNOSTIC_FACTS}" \
+  --max-test-prompts 1 \
+  --max-unrelated-prompts 1 \
+  --max-new-tokens "${MAX_NEW_TOKENS}"
+
 python method/run_inference.py \
   --model-path checkpoints/memorize_generalize/final \
   --data-path data/synthetic_facts.json \
@@ -64,5 +91,10 @@ python method/run_inference.py \
   --max-test-prompts "${MAX_TEST_PROMPTS}" \
   --max-unrelated-prompts "${MAX_UNRELATED_PROMPTS}" \
   --max-new-tokens "${MAX_NEW_TOKENS}"
+
+python eval/summarize_predictions.py \
+  checkpoints/memorize_generalize/phase1_predictions.jsonl \
+  checkpoints/memorize_generalize/seen_predictions.jsonl \
+  checkpoints/memorize_generalize/predictions.jsonl
 
 bash scripts/evaluate.sh

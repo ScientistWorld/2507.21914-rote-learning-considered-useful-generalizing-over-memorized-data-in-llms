@@ -217,7 +217,7 @@ def main() -> None:
         lr=args.lr,
         max_length=args.max_length,
         seed=args.seed,
-        save=False,
+        save=True,
     )
 
     phase2_rows = make_phase2_rows(
