@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 20:31] - method_runs
+- Job `78c1a8fd-b8b` completed the one-relation 100-fact, `k=50`, 80-epoch phase-1 run.
+- The method now robustly memorizes held-out key-token facts: 0.900 generation accuracy and 1.000 multiple-choice accuracy, versus 0.000 for the direct SFT baseline.
+- Semantic transfer is still absent on held-out train prompts and unseen paraphrases, so the milestone remains `method_runs`.
+- Prepared the next run to keep the same memorized factual store setting but use 10 semantic prompts and 8 phase-2 epochs to test whether stronger semantic binding produces held-out transfer.
+
 ### [2026-06-24 20:13] - method_runs
 - Job `7728fbf9-377` completed the 100-fact, `k=50`, 10-prompt setting on four relations, but it underfit rote memorization.
 - Final key-token recall dropped to 0.000 generation accuracy and 0.100 multiple-choice accuracy, so the run cannot support the paper's semantic-transfer claim.
