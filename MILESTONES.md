@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 22:29] - method_runs
+- Job `297d8e03-6ac` resumed from the saved one-epoch `3e-5` checkpoints, regenerated the final held-out prediction artifacts, and validated `scoring/scores.json`.
+- The run still does not support `core_claim`: held-out train-prompt, unseen-prompt, and key-token multiple-choice accuracy were all 0.000 for the paper method.
+- Diagnostics from the same checkpoint showed seen semantic prompts were fit, so the failure is not an execution error; the phase-2 learning rate is too destructive for held-out memorized facts in this reduced setting.
+- Added a phase-2-only retraining path that loads the known-good phase-1 checkpoint, then prepared a midpoint `2e-5` semantic-learning-rate run.
+
 ### [2026-06-24 22:15] - method_runs
 - Job `f7ed6086-8b4` completed baseline training, phase-1 training, phase-2 training, and diagnostic inference for the one-epoch `3e-5` semantic-binding run, but the worker died during final held-out prediction generation.
 - Phase-1 diagnostics again showed perfect held-out key-token recall before semantic binding.

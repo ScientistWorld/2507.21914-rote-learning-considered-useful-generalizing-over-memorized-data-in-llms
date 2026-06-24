@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Resume inference/evaluation from the completed one-epoch 3e-5 checkpoints after worker loss during final prediction generation; skip retraining with FORCE_RETRAIN=0 and score fresh artifacts."
+notes: "Retrain only phase 2 from the saved perfect-recall phase-1 checkpoint at intermediate phase2_lr=2e-5, then rerun diagnostics and final scoring."

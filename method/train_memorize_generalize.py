@@ -166,6 +166,11 @@ def main() -> None:
     parser.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B")
     parser.add_argument("--data-path", default="data/synthetic_facts.json")
     parser.add_argument("--output-dir", default="checkpoints/memorize_generalize")
+    parser.add_argument(
+        "--phase1-checkpoint-dir",
+        default=None,
+        help="Optional saved phase-1 checkpoint to load before phase-2 training.",
+    )
     parser.add_argument("--relations", nargs="+", default=["author", "capital", "educated_at", "mother"])
     parser.add_argument("--facts-per-relation", type=int, default=30)
     parser.add_argument("--phase1-epochs", type=int, default=6)
@@ -190,20 +195,33 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     data = load_json(args.data_path)
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model_path, trust_remote_code=True, local_files_only=True)
+    key_tokens = [data["relations"][rel]["key_token"] for rel in args.relations]
+    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    phase1_checkpoint = Path(args.phase1_checkpoint_dir) if args.phase1_checkpoint_dir else None
+
+    if phase1_checkpoint is not None:
+        if not (phase1_checkpoint / "model.safetensors").exists():
+            raise FileNotFoundError(f"Missing phase-1 checkpoint: {phase1_checkpoint}")
+        tokenizer = AutoTokenizer.from_pretrained(phase1_checkpoint, trust_remote_code=True, local_files_only=True)
+        model = AutoModelForCausalLM.from_pretrained(
+            phase1_checkpoint,
+            torch_dtype=dtype,
+            trust_remote_code=True,
+            local_files_only=True,
+        )
+    else:
+        tokenizer = AutoTokenizer.from_pretrained(args.model_path, trust_remote_code=True, local_files_only=True)
+        tokenizer.add_special_tokens({"additional_special_tokens": key_tokens})
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model_path,
+            torch_dtype=dtype,
+            trust_remote_code=True,
+            local_files_only=True,
+        )
+        model.resize_token_embeddings(len(tokenizer))
+
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    key_tokens = [data["relations"][rel]["key_token"] for rel in args.relations]
-    tokenizer.add_special_tokens({"additional_special_tokens": key_tokens})
-
-    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model_path,
-        torch_dtype=dtype,
-        trust_remote_code=True,
-        local_files_only=True,
-    )
-    model.resize_token_embeddings(len(tokenizer))
     if args.gradient_checkpointing:
         model.gradient_checkpointing_enable()
         model.config.use_cache = False
@@ -217,17 +235,18 @@ def main() -> None:
 
     phase1_rows = make_phase1_rows(data, args.relations, args.facts_per_relation)
     (out / "phase1_rows.json").write_text(json.dumps(phase1_rows[:20], indent=2), encoding="utf-8")
-    train_stage(
-        model,
-        tokenizer,
-        phase1_rows,
-        out / "phase1",
-        epochs=args.phase1_epochs,
-        lr=args.lr,
-        max_length=args.max_length,
-        seed=args.seed,
-        save=True,
-    )
+    if phase1_checkpoint is None:
+        train_stage(
+            model,
+            tokenizer,
+            phase1_rows,
+            out / "phase1",
+            epochs=args.phase1_epochs,
+            lr=args.lr,
+            max_length=args.max_length,
+            seed=args.seed,
+            save=True,
+        )
 
     phase2_rows = make_phase2_rows(
         data,

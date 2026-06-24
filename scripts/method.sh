@@ -11,6 +11,8 @@ set -euo pipefail
 cd /home/user
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B}"
+METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
+PHASE1_CHECKPOINT_DIR="${PHASE1_CHECKPOINT_DIR:-}"
 RELATIONS="${RELATIONS:-author capital educated_at mother}"
 FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 PHASE2_K="${PHASE2_K:-15}"
@@ -25,6 +27,7 @@ MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
 DIAGNOSTIC_FACTS="${DIAGNOSTIC_FACTS:-10}"
 FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
+RETRAIN_PHASE2="${RETRAIN_PHASE2:-0}"
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 GC_ARGS=()
 if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
@@ -39,14 +42,22 @@ python data/synthetic_facts.py \
   --candidates-per-fact 20
 
 if [ "${FORCE_RETRAIN}" = "1" ]; then
-  rm -rf checkpoints/memorize_generalize
+  rm -rf "${METHOD_OUTPUT_DIR}"
+elif [ "${RETRAIN_PHASE2}" = "1" ]; then
+  rm -rf "${METHOD_OUTPUT_DIR}/final"
+  rm -f "${METHOD_OUTPUT_DIR}/seen_predictions.jsonl" "${METHOD_OUTPUT_DIR}/predictions.jsonl"
 fi
 
-if [ ! -f checkpoints/memorize_generalize/final/model.safetensors ]; then
+PHASE1_ARGS=()
+if [ -n "${PHASE1_CHECKPOINT_DIR}" ]; then
+  PHASE1_ARGS+=(--phase1-checkpoint-dir "${PHASE1_CHECKPOINT_DIR}")
+fi
+
+if [ ! -f "${METHOD_OUTPUT_DIR}/final/model.safetensors" ]; then
   python method/train_memorize_generalize.py \
     --model-path "${MODEL_PATH}" \
     --data-path data/synthetic_facts.json \
-    --output-dir checkpoints/memorize_generalize \
+    --output-dir "${METHOD_OUTPUT_DIR}" \
     --relations "${RELATION_ARGS[@]}" \
     --facts-per-relation "${FACTS_PER_RELATION}" \
     --phase1-epochs "${PHASE1_EPOCHS}" \
@@ -55,14 +66,20 @@ if [ ! -f checkpoints/memorize_generalize/final/model.safetensors ]; then
     --train-prompts "${TRAIN_PROMPTS}" \
     --lr "${LR}" \
     --phase2-lr "${PHASE2_LR}" \
+    "${PHASE1_ARGS[@]}" \
     "${GC_ARGS[@]}"
 fi
 
-if [ -f checkpoints/memorize_generalize/phase1/model.safetensors ]; then
+PHASE1_INFERENCE_DIR="${METHOD_OUTPUT_DIR}/phase1"
+if [ -n "${PHASE1_CHECKPOINT_DIR}" ]; then
+  PHASE1_INFERENCE_DIR="${PHASE1_CHECKPOINT_DIR}"
+fi
+
+if [ -f "${PHASE1_INFERENCE_DIR}/model.safetensors" ]; then
   python method/run_inference.py \
-    --model-path checkpoints/memorize_generalize/phase1 \
+    --model-path "${PHASE1_INFERENCE_DIR}" \
     --data-path data/synthetic_facts.json \
-    --output checkpoints/memorize_generalize/phase1_predictions.jsonl \
+    --output "${METHOD_OUTPUT_DIR}/phase1_predictions.jsonl" \
     --relations "${RELATION_ARGS[@]}" \
     --facts-per-relation "${FACTS_PER_RELATION}" \
     --heldout-start "${PHASE2_K}" \
@@ -73,9 +90,9 @@ if [ -f checkpoints/memorize_generalize/phase1/model.safetensors ]; then
 fi
 
 python method/run_inference.py \
-  --model-path checkpoints/memorize_generalize/final \
+  --model-path "${METHOD_OUTPUT_DIR}/final" \
   --data-path data/synthetic_facts.json \
-  --output checkpoints/memorize_generalize/seen_predictions.jsonl \
+  --output "${METHOD_OUTPUT_DIR}/seen_predictions.jsonl" \
   --relations "${RELATION_ARGS[@]}" \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --heldout-start 0 \
@@ -85,9 +102,9 @@ python method/run_inference.py \
   --max-new-tokens "${MAX_NEW_TOKENS}"
 
 python method/run_inference.py \
-  --model-path checkpoints/memorize_generalize/final \
+  --model-path "${METHOD_OUTPUT_DIR}/final" \
   --data-path data/synthetic_facts.json \
-  --output checkpoints/memorize_generalize/predictions.jsonl \
+  --output "${METHOD_OUTPUT_DIR}/predictions.jsonl" \
   --relations "${RELATION_ARGS[@]}" \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --heldout-start "${PHASE2_K}" \
@@ -97,8 +114,8 @@ python method/run_inference.py \
   --max-new-tokens "${MAX_NEW_TOKENS}"
 
 python eval/summarize_predictions.py \
-  checkpoints/memorize_generalize/phase1_predictions.jsonl \
-  checkpoints/memorize_generalize/seen_predictions.jsonl \
-  checkpoints/memorize_generalize/predictions.jsonl
+  "${METHOD_OUTPUT_DIR}/phase1_predictions.jsonl" \
+  "${METHOD_OUTPUT_DIR}/seen_predictions.jsonl" \
+  "${METHOD_OUTPUT_DIR}/predictions.jsonl"
 
 bash scripts/evaluate.sh
