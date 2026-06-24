@@ -17,11 +17,11 @@ export RELATIONS="${RELATIONS:-author}"
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-100}"
 export PHASE2_K="${PHASE2_K:-50}"
 export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
-export PHASE2_EPOCHS="${PHASE2_EPOCHS:-2}"
+export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
 export LR="${LR:-1e-5}"
 export PHASE2_LR="${PHASE2_LR:-3e-5}"
-export SFT_EPOCHS="${SFT_EPOCHS:-2}"
+export SFT_EPOCHS="${SFT_EPOCHS:-1}"
 export SFT_LR="${SFT_LR:-3e-5}"
 export EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-20}"
 export MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
@@ -36,8 +36,8 @@ rm -f scoring/scores.json
 # Targeted core-claim run: keep the successful one-relation 100-fact
 # memorization setting, but increase semantic binding strength without changing
 # the paper's two-stage procedure. One phase-2 epoch preserved key recall but
-# barely fit seen semantic prompts; eight epochs erased key recall. This run
-# tests an intermediate two semantic epochs with the paper-allowed LR search.
+# barely fit seen semantic prompts; two epochs at 3e-5 erased key recall after
+# fitting seen semantic prompts. This run tests one semantic epoch at 3e-5.
 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare

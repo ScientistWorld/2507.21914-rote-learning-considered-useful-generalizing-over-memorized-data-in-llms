@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 21:40] - method_runs
+- Job `807b492c-b41` completed the intermediate 2-epoch phase-2 run at learning rate `3e-5`.
+- The semantic phase fit seen semantic prompts perfectly, but it overfit badly: held-out key-token recall fell to 0.000 multiple-choice accuracy and seen unrelated prompts retrieved target objects.
+- Held-out semantic transfer remained 0.000, so the run does not support `core_claim`.
+- Prepared a one-epoch `3e-5` phase-2 run to test whether the stronger LR can improve semantic binding before retention collapses.
+
 ### [2026-06-24 21:19] - method_runs
 - Job `213fe5a9-2e1` completed the one-relation 100-fact, `k=50`, 10-prompt semantic run with 1 phase-2 epoch.
 - Phase-1 diagnostics showed perfect held-out key-token recall before semantic binding, and final key-token recall stayed strong at 0.850 multiple-choice accuracy.
