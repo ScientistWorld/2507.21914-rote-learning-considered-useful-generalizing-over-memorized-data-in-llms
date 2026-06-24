@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 20:45] - method_runs
+- Job `1650a2f1-282` completed after the single-GPU Trainer and tokenizer-stable prompt fixes.
+- Rote recall is now non-trivial: held-out key-token recall reached 0.750 generation accuracy and 0.850 multiple-choice accuracy, while the SFT baseline remained at 0.000.
+- Semantic held-out and unseen-prompt transfer remained at 0.000, so the run does not yet support `core_claim`.
+- Fixed the deterministic synthetic generator to keep object labels unique at 100 facts per relation, and prepared a run closer to the paper's Table 11 `k=50`, 10-prompt setting.
+
 ### [2026-06-24 20:22] - method_runs
 - Job `5effe3d4-a14` failed before method training due to accidental `Trainer` DataParallel wrapping and an NCCL broadcast error.
 - Baseline artifacts completed, but no new method result was produced, so the milestone remains `method_runs`.

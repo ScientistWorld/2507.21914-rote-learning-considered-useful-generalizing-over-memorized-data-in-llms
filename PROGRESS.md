@@ -51,9 +51,18 @@ Job `a224a14c-2fa` completed after the object-only masking fix, but still does n
 
 This run showed two remaining problems. First, phase-1 rote memorization was still underfit, with training loss 0.899 after 30 epochs. Second, object-only training and inference still used prompts with trailing spaces, while greedy generation tokenized prompts alone; with Qwen tokenization, that can train and score a merged space-plus-answer token that generation does not see from the same prefix. Training, candidate scoring, and generation now all use tokenizer-stable prompt/answer joins: prompts are right-stripped and answers carry the leading space.
 
+Job `1650a2f1-282` completed successfully after the single-GPU Trainer fix and tokenizer-stable prompt joins. It strongly improved rote recall but still does not reach `core_claim` because semantic transfer remained absent:
+
+- `key_token_recall`: method generation accuracy 0.750 and multiple-choice accuracy 0.850 versus SFT 0.000.
+- `heldout_train_prompt`: both method and SFT multiple-choice accuracy 0.000.
+- `unseen_test_prompts`: both method and SFT multiple-choice accuracy 0.000.
+- `unrelated_prompt_control`: both method and SFT multiple-choice accuracy 0.000.
+
+The job confirms the phase-1 computation is now working: held-out facts are mostly retrievable with the synthetic key token after phase 2. The failure is specific to semantic reinterpretation. The next run moves closer to the paper's Table 11 setup by using 100 facts per relation, `k=50`, 10 semantic training prompts, 10 rote epochs, and one semantic epoch. The synthetic generator was fixed to keep fictional object names unique at 100 facts per relation.
+
 ## Remaining
 
-- Run the corrected GPU job with `scripts/run.sh`. The next submission trains both the direct SFT baseline and the paper method with 80 rote epochs, `k=25` out of 30 facts per relation, 10 semantic training prompts, 1 semantic epoch, tokenizer-stable prompt joins, and a five-fact held-out slice per relation.
+- Run the corrected GPU job with `scripts/run.sh`. The next submission trains both the direct SFT baseline and the paper method with 100 facts per relation, `k=50`, 10 rote epochs, 10 semantic training prompts, 1 semantic epoch, tokenizer-stable prompt joins, and a ten-fact held-out slice per relation.
 - Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 - If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
 - If the combined job is too long, keep the generated artifacts that completed and split baseline/method into separate submissions.
@@ -70,9 +79,10 @@ This run showed two remaining problems. First, phase-1 rote memorization was sti
 - Job `6a522f9d-171` showed that fixing inference alone was not enough: object-only training in phase 2 and the SFT baseline had the same boundary-masking issue. Both training datasets now use offset mappings to label all tokens that contribute answer characters.
 - Job `a224a14c-2fa` showed that object-only masking was fixed but the semantic transfer result was still weak. The next fix removes the remaining train/eval mismatch by normalizing prompt/answer concatenation consistently across object-only training, candidate scoring, and greedy generation.
 - Job `5effe3d4-a14` failed when method training began. Hugging Face `Trainer` saw multiple visible CUDA devices and wrapped the single-GPU run in `DataParallel`; NCCL then failed during parameter broadcast. The training code now forces `TrainingArguments._n_gpu = 1` when CUDA is available, avoiding DataParallel without setting `CUDA_VISIBLE_DEVICES`.
+- Job `1650a2f1-282` succeeded but only reproduced rote recall. The reduced 30-fact, `k=25` setting may be too small or too idiosyncratic for semantic transfer, so the next run uses the paper's 100-fact, `k=50`, 10-prompt setting. The deterministic object generator now avoids duplicate fictional labels in 100-fact runs.
 
 ## Deviations from Paper
 
 - Dataset construction: the paper uses GPT-4-generated synthetic facts with five relation types and 100 facts per relation. This workspace uses deterministic synthetic facts in four relation types, because paid API calls are not allowed and the first run is scaled to fit budget. The corrected benchmark uses fictional subjects and fictional objects so the labels remain arbitrary associations, as in the paper's synthetic setting. Evaluation includes unseen prompt variants plus unrelated controls.
-- Scale: the completed compact jobs use 30 facts per relation and 20 multiple-choice candidates. The next job keeps 30 facts per relation but uses the paper's high-performing 10 semantic prompt setting with 80 rote epochs, 1 semantic epoch, and `k=25`. The paper reports larger settings such as 100 facts per relation, 100-way multiple choice, 10-20 rote epochs, and `k=50` or `k=100`. The algorithmic procedure is unchanged.
+- Scale: the completed compact jobs used 30 facts per relation and 20 multiple-choice candidates. The next job uses 100 facts per relation, 20 multiple-choice candidates, 10 rote epochs, 1 semantic epoch, 10 training prompts, and `k=50`, matching a high-performing paper setting except for the smaller candidate set and four relations instead of five. The algorithmic procedure is unchanged.
 - Evaluation slice: after the first job timed out during inference, scoring was reduced to two held-out facts per relation, three unseen prompt variants, one unrelated prompt, and 12 generated tokens. The next jobs use five held-out facts per relation and 50 generated tokens while retaining every metric category.

@@ -212,13 +212,15 @@ def _fictional_object_name(relation: str, idx: int) -> str:
         "Fen", "Brisk", "Orren", "Tide", "Ash", "Mire", "Cress", "Lark",
         "Wren", "Moth", "Fable", "Kest", "Rook", "Briar", "Grove", "Thorn",
     ]
-    base = f"{first[idx % len(first)]} {last[(idx * 7) % len(last)]}"
+    # Use independent cycles so 100-fact paper-scale runs keep unique arbitrary
+    # labels instead of repeating every 32 examples.
+    base = f"{first[idx % len(first)]} {last[(idx // len(first)) % len(last)]}"
     if relation == "capital":
         endings = ["mere", "haven", "wick", "port", "ford", "vale", "mar", "dell"]
-        return f"{last[idx % len(last)]}{endings[idx % len(endings)]}"
+        return f"{last[(idx // len(endings)) % len(last)]}{endings[idx % len(endings)]}"
     if relation == "educated_at":
         suffixes = ["University", "College", "Institute", "Academy"]
-        return f"{last[idx % len(last)]} {suffixes[idx % len(suffixes)]}"
+        return f"{last[(idx // len(suffixes)) % len(last)]} {suffixes[idx % len(suffixes)]}"
     return base
 
 

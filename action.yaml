@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Resubmit after forcing single-GPU Trainer execution to avoid accidental DataParallel/NCCL failure; run tokenizer-stable baseline plus two-stage method with 80 phase-1 epochs, k=25, 10 semantic prompts, 1 phase-2 epoch, compact held-out evaluation."
+notes: "Run paper-scale compact setting after 30-fact run showed rote recall but no semantic transfer: 100 facts/relation, k=50, 10 phase-1 epochs, 10 semantic prompts, 1 phase-2 epoch, tokenizer-stable joins, bounded held-out evaluation."
