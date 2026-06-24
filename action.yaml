@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run paper-scale compact setting after 30-fact run showed rote recall but no semantic transfer: 100 facts/relation, k=50, 10 phase-1 epochs, 10 semantic prompts, 1 phase-2 epoch, tokenizer-stable joins, bounded held-out evaluation."
+notes: "Run targeted core-claim attempt after the four-relation paper-scale job underfit rote recall: author relation only, 100 facts, k=50, 80 phase-1 epochs, one semantic prompt, one phase-2 epoch, bounded held-out evaluation."
