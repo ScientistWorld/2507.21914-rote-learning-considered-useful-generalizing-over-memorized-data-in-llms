@@ -30,6 +30,7 @@ MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
 FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
+SKIP_EVALUATE="${SKIP_EVALUATE:-0}"
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 GC_ARGS=()
 if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
@@ -72,4 +73,6 @@ python method/run_inference.py \
   --max-unrelated-prompts "${MAX_UNRELATED_PROMPTS}" \
   --max-new-tokens "${MAX_NEW_TOKENS}"
 
-bash scripts/evaluate.sh
+if [ "${SKIP_EVALUATE}" != "1" ]; then
+  bash scripts/evaluate.sh
+fi

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-24 22:15] - method_runs
+- Job `f7ed6086-8b4` completed baseline training, phase-1 training, phase-2 training, and diagnostic inference for the one-epoch `3e-5` semantic-binding run, but the worker died during final held-out prediction generation.
+- Phase-1 diagnostics again showed perfect held-out key-token recall before semantic binding.
+- Seen-fact diagnostics showed semantic fitting improved substantially: train-prompt and test-prompt multiple-choice accuracy were both 1.000 on the first 10 phase-2 facts, while seen key-token recall fell to 0.600 and unrelated-prompt multiple-choice accuracy rose to 0.600.
+- No final held-out scores were produced, so the milestone remains `method_runs`; the next submission resumes from the saved checkpoints and runs inference/evaluation only.
+
 ### [2026-06-24 21:40] - method_runs
 - Job `807b492c-b41` completed the intermediate 2-epoch phase-2 run at learning rate `3e-5`.
 - The semantic phase fit seen semantic prompts perfectly, but it overfit badly: held-out key-token recall fell to 0.000 multiple-choice accuracy and seen unrelated prompts retrieved target objects.

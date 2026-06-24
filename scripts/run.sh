@@ -28,16 +28,15 @@ export MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 export MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 export MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-24}"
 export DIAGNOSTIC_FACTS="${DIAGNOSTIC_FACTS:-10}"
-export FORCE_RETRAIN="${FORCE_RETRAIN:-1}"
+export FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
 export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 
 rm -f scoring/scores.json
+rm -f checkpoints/memorize_generalize/predictions.jsonl
 
-# Targeted core-claim run: keep the successful one-relation 100-fact
-# memorization setting, but increase semantic binding strength without changing
-# the paper's two-stage procedure. One phase-2 epoch preserved key recall but
-# barely fit seen semantic prompts; two epochs at 3e-5 erased key recall after
-# fitting seen semantic prompts. This run tests one semantic epoch at 3e-5.
-bash scripts/baseline.sh
+# Resume the completed one-relation 100-fact run by default. The prior worker
+# died during final prediction generation after saving both checkpoints, so the
+# next job should skip retraining unless FORCE_RETRAIN=1 is explicitly set.
+SKIP_EVALUATE=1 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare

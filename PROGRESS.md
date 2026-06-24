@@ -108,9 +108,16 @@ Job `807b492c-b41` completed the two-epoch `3e-5` phase-2 run. It does not reach
 
 The next submission keeps the stronger `3e-5` phase-2 learning rate but returns to a single semantic epoch. This directly tests whether the higher LR improves semantic fitting before the second-epoch forgetting and selectivity failure appear.
 
+Job `f7ed6086-8b4` completed the one-epoch `3e-5` phase-2 training run but did not complete final held-out evaluation because the worker node was lost during prediction generation. The saved checkpoints and diagnostics are usable, but `checkpoints/memorize_generalize/predictions.jsonl` was left empty and cannot be scored as a final artifact:
+
+- `phase1_predictions`: held-out key-token generation and multiple-choice accuracy were both 1.000 before semantic binding.
+- `seen_predictions`: train-prompt and test-prompt multiple-choice accuracy were both 1.000 on the first 10 phase-2 facts, showing the higher learning rate fits semantic prompts in one epoch.
+- `seen_predictions`: key-token multiple-choice accuracy fell to 0.600 and unrelated-prompt multiple-choice accuracy rose to 0.600, so the semantic stage may still be harming retention/selectivity.
+- Final held-out semantic transfer is unknown until the resume job regenerates `checkpoints/memorize_generalize/predictions.jsonl` and runs `scripts/evaluate.sh`.
+
 ## Remaining
 
-- Run the corrected GPU job with `scripts/run.sh`. The next submission trains both the direct SFT baseline and the paper method with `RELATIONS=author`, 100 facts, `k=50`, 80 rote epochs, 10 semantic training prompts, 1 semantic epoch, phase-2 learning rate `3e-5`, tokenizer-stable prompt joins, and a twenty-fact held-out slice.
+- Run the corrected GPU job with `scripts/run.sh`. The next submission resumes the saved `RELATIONS=author`, 100-fact, `k=50`, 80-epoch phase-1, 10-prompt, 1-epoch phase-2 checkpoint by default and regenerates baseline/method prediction artifacts plus final scoring.
 - Inspect diagnostic artifacts after the job: `checkpoints/memorize_generalize/phase1_predictions.jsonl` for pre-binding key recall and `checkpoints/memorize_generalize/seen_predictions.jsonl` for semantic fitting on facts used in phase 2.
 - Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 - If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
@@ -134,6 +141,7 @@ The next submission keeps the stronger `3e-5` phase-2 learning rate but returns 
 - Job `a1053b31-74f` showed that 8 semantic epochs with 10 prompts overfits phase 2 and violates the retention constraint: key-token recall fell to 0.200 multiple-choice accuracy and semantic held-out transfer stayed at 0.000. The next run tests the less destructive paper-like setting of 10 semantic prompts and 1 semantic epoch, with saved phase-1 and seen-fact diagnostics.
 - Job `213fe5a9-2e1` showed that 1 semantic epoch with 10 prompts preserves key recall but underfits semantic binding: seen semantic train-prompt multiple-choice accuracy was only 0.200 and held-out semantic transfer remained effectively zero. The next run adds a phase-2-specific learning rate and tests an intermediate two-epoch semantic stage at `3e-5`, within the paper's stated learning-rate search range.
 - Job `807b492c-b41` showed that 2 semantic epochs at `3e-5` fit seen semantic prompts but overfit the semantic phase and erased held-out key-token recall. The next run keeps `3e-5` but uses one semantic epoch to test the narrow region between the previous underfit and forgetting regimes.
+- Job `f7ed6086-8b4` lost its worker during final method inference after completing training and diagnostics. `scripts/run.sh` now defaults `FORCE_RETRAIN=0`, removes stale method predictions before scoring, and calls the baseline with `SKIP_EVALUATE=1` so the resumed job does not score an empty or partial method artifact before final method inference completes.
 
 ## Deviations from Paper
 
