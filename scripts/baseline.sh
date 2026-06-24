@@ -18,6 +18,7 @@ set -euo pipefail
 cd /home/user
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B}"
+RELATIONS="${RELATIONS:-author capital educated_at mother}"
 FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 PHASE2_K="${PHASE2_K:-15}"
 SFT_EPOCHS="${SFT_EPOCHS:-6}"
@@ -32,10 +33,11 @@ GC_ARGS=()
 if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
   GC_ARGS+=(--gradient-checkpointing)
 fi
+read -r -a RELATION_ARGS <<< "${RELATIONS}"
 
 python data/synthetic_facts.py \
   --output data/synthetic_facts.json \
-  --relations author capital educated_at mother \
+  --relations "${RELATION_ARGS[@]}" \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --candidates-per-fact 20
 
@@ -48,7 +50,7 @@ if [ ! -f checkpoints/sft_baseline/final/model.safetensors ]; then
     --model-path "${MODEL_PATH}" \
     --data-path data/synthetic_facts.json \
     --output-dir checkpoints/sft_baseline/final \
-    --relations author capital educated_at mother \
+    --relations "${RELATION_ARGS[@]}" \
     --facts-per-relation "${PHASE2_K}" \
     --train-prompts "${TRAIN_PROMPTS}" \
     --epochs "${SFT_EPOCHS}" \
@@ -59,7 +61,7 @@ python method/run_inference.py \
   --model-path checkpoints/sft_baseline/final \
   --data-path data/synthetic_facts.json \
   --output checkpoints/sft_baseline/predictions.jsonl \
-  --relations author capital educated_at mother \
+  --relations "${RELATION_ARGS[@]}" \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --heldout-start "${PHASE2_K}" \
   --eval-facts-per-relation "${EVAL_HELDOUT_FACTS}" \

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 20:13] - method_runs
+- Job `7728fbf9-377` completed the 100-fact, `k=50`, 10-prompt setting on four relations, but it underfit rote memorization.
+- Final key-token recall dropped to 0.000 generation accuracy and 0.100 multiple-choice accuracy, so the run cannot support the paper's semantic-transfer claim.
+- Added `RELATIONS` selection to the baseline and method scripts and prepared a targeted one-relation `author` run with 100 facts, `k=50`, one semantic training prompt, and 80 phase-1 epochs to first restore robust memorization at the paper's fact count.
+
 ### [2026-06-24 20:45] - method_runs
 - Job `1650a2f1-282` completed after the single-GPU Trainer and tokenizer-stable prompt fixes.
 - Rote recall is now non-trivial: held-out key-token recall reached 0.750 generation accuracy and 0.850 multiple-choice accuracy, while the SFT baseline remained at 0.000.

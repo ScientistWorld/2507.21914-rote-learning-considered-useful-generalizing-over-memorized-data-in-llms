@@ -13,13 +13,14 @@ set -euo pipefail
 
 cd /home/user
 
+export RELATIONS="${RELATIONS:-author}"
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-100}"
 export PHASE2_K="${PHASE2_K:-50}"
-export PHASE1_EPOCHS="${PHASE1_EPOCHS:-10}"
+export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
 export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
-export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
+export TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
 export SFT_EPOCHS="${SFT_EPOCHS:-1}"
-export EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-10}"
+export EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-20}"
 export MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 export MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 export MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-50}"
@@ -28,8 +29,9 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 
 rm -f scoring/scores.json
 
-# Paper-scale compact reproduction matching the Table 11 k=50, 10-prompt setting
-# while scoring a bounded held-out slice for queue-time reliability.
+# Targeted core-claim run: use the paper's 100-fact, k=50 setting on one
+# relation with deeper rote training, because the four-relation 10-epoch run
+# underfit key-token recall and could not test semantic transfer.
 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare
