@@ -11,7 +11,7 @@
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 5.8211169891123416e-05,
+          "mean_object_probability": 6.0198690660063756e-05,
           "num_queries": 20
         }
       }
@@ -27,7 +27,7 @@
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0002914835356047928,
+          "mean_object_probability": 0.00030407991902076076,
           "num_queries": 60
         }
       }
@@ -43,7 +43,7 @@
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 1.376771620039211e-07,
+          "mean_object_probability": 1.4449190840993372e-07,
           "num_queries": 20
         }
       }
@@ -59,7 +59,7 @@
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 3.600737153702234e-08,
+          "mean_object_probability": 3.724954623210096e-08,
           "num_queries": 20
         }
       }
