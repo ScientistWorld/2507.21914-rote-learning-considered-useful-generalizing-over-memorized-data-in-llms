@@ -4,31 +4,31 @@
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 3.876466340461124e-05,
-          "num_queries": 20
+          "multiple_choice_accuracy": 0.13333333333333333,
+          "mean_object_probability": 0.021374603107663998,
+          "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00019840991665218618,
-          "num_queries": 20
+          "mean_object_probability": 6.880215176474354e-05,
+          "num_queries": 15
         }
       }
     },
     "unseen_test_prompts": {
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.016666666666666666,
-          "mean_object_probability": 0.00015981263494894263,
-          "num_queries": 60
+          "generation_accuracy": 0.044444444444444446,
+          "multiple_choice_accuracy": 0.15555555555555556,
+          "mean_object_probability": 0.02051137093480752,
+          "num_queries": 45
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00014132251774064578,
-          "num_queries": 60
+          "mean_object_probability": 7.683110118121011e-06,
+          "num_queries": 45
         }
       }
     },
@@ -36,31 +36,31 @@
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0004119330930429735,
-          "num_queries": 20
+          "multiple_choice_accuracy": 0.13333333333333333,
+          "mean_object_probability": 0.0002567421791753845,
+          "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00013243240459542,
-          "num_queries": 20
+          "mean_object_probability": 0.0002131538598006465,
+          "num_queries": 15
         }
       }
     },
     "key_token_recall": {
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.65,
-          "multiple_choice_accuracy": 0.9,
-          "mean_object_probability": 0.5348559170287914,
-          "num_queries": 20
+          "generation_accuracy": 0.6,
+          "multiple_choice_accuracy": 0.6,
+          "mean_object_probability": 0.470184692891319,
+          "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 2.721313461169321e-05,
-          "num_queries": 20
+          "mean_object_probability": 0.000247749957772521,
+          "num_queries": 15
         }
       }
     }
