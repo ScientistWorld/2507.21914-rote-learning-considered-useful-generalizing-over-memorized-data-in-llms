@@ -304,12 +304,28 @@ Use the fixed synthetic fact file in `data/synthetic_facts.json`. Train on the c
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 23 total (19 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-25 03:12] - core_claim_plus
+- Audited continuation workspace after milestone reset to `core_claim`.
+- Confirmed the method implements the paper's two-phase key-token memorization followed by semantic prompt fine-tuning, and evaluation reads prediction artifacts independently.
+- Fixed scoring packaging so `scoring/reference.json` contains paper-scale reported values while `scoring/scores.json` contains reduced author `k=20` reproduced results under matching experiment keys.
+- Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; validation passes.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
