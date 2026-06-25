@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-06-24 23:59] - method_runs
+- Job `6d8c10e7-6f6` completed the two-epoch `1e-5` phase-2-only run from the saved perfect-recall phase-1 checkpoint.
+- The run preserved the key-token constraint much better than higher-learning-rate sweeps: held-out key-token recall reached 0.650 generation accuracy and 0.900 multiple-choice accuracy.
+- Seen semantic diagnostics improved while preserving selectivity: train/test semantic multiple-choice accuracy reached 0.800 on the first phase-2 facts and unrelated-prompt multiple-choice accuracy was 0.000.
+- Held-out semantic transfer remained absent: held-out train-prompt multiple-choice accuracy was 0.000 and unseen-prompt multiple-choice accuracy was 0.017, so the milestone stays `method_runs`.
+- Prepared a fresh smaller run with the existing real-object pool option, matching the paper's fictional-subject/real-object data structure more closely while keeping the same two-stage algorithm.
+
 ### [2026-06-24 23:42] - method_runs
 - Job `32c3df09-775` completed the phase-2-only `2e-5` learning-rate sweep from the saved perfect-recall phase-1 checkpoint.
 - The run still does not support `core_claim`: held-out train-prompt and unseen-prompt multiple-choice accuracy were both 0.000.

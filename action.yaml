@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Retrain only phase 2 from the saved perfect-recall phase-1 checkpoint for two slower semantic epochs at phase2_lr=1e-5, then rerun diagnostics and final scoring."
+notes: "Fresh paper-closer real-object author experiment: 30 facts, k=15, 80 phase-1 epochs, 10 prompts, two phase-2 epochs at phase2_lr=1e-5; evaluate held-out transfer plus retention/control."

@@ -29,9 +29,14 @@ DIAGNOSTIC_FACTS="${DIAGNOSTIC_FACTS:-10}"
 FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
 RETRAIN_PHASE2="${RETRAIN_PHASE2:-0}"
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
+REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-0}"
 GC_ARGS=()
 if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
   GC_ARGS+=(--gradient-checkpointing)
+fi
+DATA_ARGS=()
+if [ "${REAL_OBJECT_POOL}" = "1" ]; then
+  DATA_ARGS+=(--real-object-pool)
 fi
 read -r -a RELATION_ARGS <<< "${RELATIONS}"
 
@@ -39,7 +44,8 @@ python data/synthetic_facts.py \
   --output data/synthetic_facts.json \
   --relations "${RELATION_ARGS[@]}" \
   --facts-per-relation "${FACTS_PER_RELATION}" \
-  --candidates-per-fact 20
+  --candidates-per-fact 20 \
+  "${DATA_ARGS[@]}"
 
 if [ "${FORCE_RETRAIN}" = "1" ]; then
   rm -rf "${METHOD_OUTPUT_DIR}"
