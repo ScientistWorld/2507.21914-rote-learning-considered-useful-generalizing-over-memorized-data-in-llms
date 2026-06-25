@@ -4,14 +4,14 @@
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.13333333333333333,
-          "mean_object_probability": 0.021374603107663998,
+          "multiple_choice_accuracy": 0.2,
+          "mean_object_probability": 0.021000379359681347,
           "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 6.880215176474354e-05,
+          "mean_object_probability": 7.136771428193466e-05,
           "num_queries": 15
         }
       }
@@ -19,15 +19,15 @@
     "unseen_test_prompts": {
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.044444444444444446,
-          "multiple_choice_accuracy": 0.15555555555555556,
-          "mean_object_probability": 0.02051137093480752,
+          "generation_accuracy": 0.022222222222222223,
+          "multiple_choice_accuracy": 0.1111111111111111,
+          "mean_object_probability": 0.018341402113134564,
           "num_queries": 45
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 7.683110118121011e-06,
+          "mean_object_probability": 8.622427948813805e-06,
           "num_queries": 45
         }
       }
@@ -37,13 +37,13 @@
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.13333333333333333,
-          "mean_object_probability": 0.0002567421791753845,
+          "mean_object_probability": 0.00038028995967191514,
           "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0002131538598006465,
+          "mean_object_probability": 0.0002200088910169075,
           "num_queries": 15
         }
       }
@@ -51,15 +51,15 @@
     "key_token_recall": {
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.6,
-          "multiple_choice_accuracy": 0.6,
-          "mean_object_probability": 0.470184692891319,
+          "generation_accuracy": 0.8,
+          "multiple_choice_accuracy": 0.9333333333333333,
+          "mean_object_probability": 0.6393707397321069,
           "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.000247749957772521,
+          "mean_object_probability": 0.00024244362415476163,
           "num_queries": 15
         }
       }
