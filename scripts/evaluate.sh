@@ -15,8 +15,11 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh
+#   bash scripts/evaluate.sh my_method=checkpoints/my_method/predictions.jsonl
+#   EXPERIMENT_PREFIX=author_k20 bash scripts/evaluate.sh \
+#       my_method=checkpoints/my_method/predictions.jsonl \
+#       sft_baseline=checkpoints/sft_baseline/predictions.jsonl
 #
 # Called from run.sh after training, or independently.
 
@@ -31,15 +34,30 @@ BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
 EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
 
 ARGS=()
-if [ -f "${METHOD_OUTPUT_DIR}/predictions.jsonl" ]; then
-  ARGS+=(--prediction memorize_then_generalize="${METHOD_OUTPUT_DIR}/predictions.jsonl")
-fi
-if [ -f "${BASELINE_OUTPUT_DIR}/predictions.jsonl" ]; then
-  ARGS+=(--prediction sft_baseline="${BASELINE_OUTPUT_DIR}/predictions.jsonl")
+if [ "$#" -gt 0 ]; then
+  for prediction in "$@"; do
+    if [[ "${prediction}" != *=* ]]; then
+      echo "Prediction arguments must use name=path/to/predictions.jsonl: ${prediction}" >&2
+      exit 1
+    fi
+    prediction_path="${prediction#*=}"
+    if [ ! -f "${prediction_path}" ]; then
+      echo "Prediction artifact not found: ${prediction_path}" >&2
+      exit 1
+    fi
+    ARGS+=(--prediction "${prediction}")
+  done
+else
+  if [ -f "${METHOD_OUTPUT_DIR}/predictions.jsonl" ]; then
+    ARGS+=(--prediction memorize_then_generalize="${METHOD_OUTPUT_DIR}/predictions.jsonl")
+  fi
+  if [ -f "${BASELINE_OUTPUT_DIR}/predictions.jsonl" ]; then
+    ARGS+=(--prediction sft_baseline="${BASELINE_OUTPUT_DIR}/predictions.jsonl")
+  fi
 fi
 
 if [ "${#ARGS[@]}" -eq 0 ]; then
-  echo "No prediction artifacts found. Expected checkpoints/*/predictions.jsonl" >&2
+  echo "No prediction artifacts found. Use name=path/to/predictions.jsonl or set METHOD_OUTPUT_DIR/BASELINE_OUTPUT_DIR." >&2
   exit 1
 fi
 

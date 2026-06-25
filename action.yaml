@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reduced-scale author k=20 reproduction is packaged and validated. The method preserves key-token recall and shows semantic transfer above direct SFT; capital extension artifacts are retained as negative results."
+notes: "Continuation audit passed and restored core_claim_plus. Fixed evaluate.sh to accept explicit name=path prediction artifacts; validate.py --compare passes on the promoted author k20 benchmark."
