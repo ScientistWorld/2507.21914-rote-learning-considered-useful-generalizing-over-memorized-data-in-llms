@@ -3,11 +3,8 @@
 ## Research Problem
 The benchmark studies efficient factual learning in language models: how to make newly injected subject-object associations usable under natural-language prompts while preserving semantic selectivity.
 
-## Core Contribution
-The paper's contribution is a training framework for making newly stored factual associations usable under relation-level prompts. Future improvements should remain in this factual-learning and prompt-generalization problem space.
-
-## Approach Scope
-Scientists may alter the training schedule, masking strategy, prompt curriculum, optimizer settings, or relation/fact ordering as long as the work still investigates how injected factual associations become accessible through natural-language relation prompts.
+## Allowed Direction
+Future improvements should remain in factual learning and prompt generalization for fixed synthetic facts. Candidate systems may change how they use the visible adaptation facts, how they organize prompts, or how they update the model, provided the held-out facts remain unseen during adaptation and the final outputs use the same prediction schema.
 
 ## Out of Bounds
 - Replacing the task with retrieval from an external database at evaluation time.
