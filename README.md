@@ -383,6 +383,27 @@ Use the fixed synthetic fact file in `data/synthetic_facts.json`. Train on the c
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 25 total (21 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-25 03:19] - core_claim_plus
+- Continuation audit confirmed the implementation is the actual two-phase memorize-then-generalize algorithm, not a surrogate: full key-token rote learning followed by object-only semantic fine-tuning.
+- Evaluation remains independent from `method/`, reads prediction artifacts, and `python validate.py --compare` passes.
+- Fixed `scripts/evaluate.sh` so future methods can be scored via explicit `name=path/to/predictions.jsonl` arguments instead of only the two default checkpoint directories.
+
+### [2026-06-25 03:16] - core_claim_plus
+- Packaged a validated reduced-scale reproduction of the paper's memorize-then-generalize method on the author relation with 30 facts and `k=20` semantic examples.
+- The proposed two-phase method preserves key-token factual recall on held-out facts and outperforms the direct SFT baseline on held-out semantic prompts and unseen prompt variants.
+- A capital-relation extension was attempted and preserved rote recall but did not show held-out semantic transfer, so the promoted default benchmark remains the author `k=20` run.
+- `python validate.py --compare` passes, including scoring structure and method/eval separation checks.
+
+</details>
+
 
 ---
 
