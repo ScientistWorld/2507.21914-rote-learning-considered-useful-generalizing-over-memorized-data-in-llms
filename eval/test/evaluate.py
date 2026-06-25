@@ -7,6 +7,7 @@ artifacts produced by any method and never imports code from method/.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -33,13 +34,62 @@ def read_jsonl(path: Path) -> list[dict]:
     return rows
 
 
-def discover_predictions(checkpoint_root: Path) -> dict[str, Path]:
-    predictions: dict[str, Path] = {}
+def reference_methods(path: Path) -> set[str]:
+    if not path.is_file():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    methods: set[str] = set()
+    for experiment in data.get("experiments", {}).values():
+        methods.update(experiment.get("results", {}).keys())
+    return methods
+
+
+def normalize_method_name(name: str) -> str:
+    tokens = name.replace("-", "_").lower().split("_")
+    return "".join(token for token in tokens if token and token != "then")
+
+
+def best_prediction_path(method_name: str, candidates: dict[str, Path]) -> Path | None:
+    if method_name in candidates:
+        return candidates[method_name]
+    target = normalize_method_name(method_name)
+    ranked = sorted(
+        (
+            difflib.SequenceMatcher(None, target, normalize_method_name(candidate)).ratio(),
+            candidate,
+        )
+        for candidate in candidates
+    )
+    if not ranked or ranked[-1][0] < 0.85:
+        return None
+    return candidates[ranked[-1][1]]
+
+
+def discover_predictions(checkpoint_root: Path, method_manifest: Path) -> dict[str, Path]:
+    candidates: dict[str, Path] = {}
     if not checkpoint_root.exists():
-        return predictions
+        return candidates
     for path in sorted(checkpoint_root.glob("*/predictions.jsonl")):
         if path.is_file():
-            predictions[path.parent.name] = path
+            candidates[path.parent.name] = path
+
+    methods = reference_methods(method_manifest)
+    if not methods:
+        return candidates
+
+    predictions: dict[str, Path] = {}
+    missing: list[str] = []
+    for method_name in sorted(methods):
+        path = best_prediction_path(method_name, candidates)
+        if path is None:
+            missing.append(method_name)
+        else:
+            predictions[method_name] = path
+    if missing:
+        raise SystemExit(
+            "Missing prediction artifacts for methods listed in "
+            f"{method_manifest}: {', '.join(missing)}"
+        )
     return predictions
 
 
@@ -173,11 +223,16 @@ def main() -> None:
     parser.add_argument("--prediction", action="append", default=[], help="name=path/to/predictions.jsonl")
     parser.add_argument("--checkpoint-root", default="checkpoints")
     parser.add_argument("--experiment-prefix", default="author_k20")
+    parser.add_argument("--method-manifest", default="scoring/scores.json")
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
     parser.add_argument("--output", default="scoring/scores_test.json")
     args = parser.parse_args()
 
-    predictions = parse_prediction_args(args.prediction) if args.prediction else discover_predictions(Path(args.checkpoint_root))
+    predictions = (
+        parse_prediction_args(args.prediction)
+        if args.prediction
+        else discover_predictions(Path(args.checkpoint_root), Path(args.method_manifest))
+    )
     required_methods = train_score_methods(Path(args.train_scores))
     if required_methods:
         missing = sorted(required_methods.difference(predictions))
