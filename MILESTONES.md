@@ -16,4 +16,4 @@
 - `python validate.py --compare` passes, including scoring structure and method/eval separation checks.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Further gains would require broader successful relation coverage or larger real-object data pools, but the current workspace is a reusable gym with a reproduced core effect, baseline, constraints, and scoring.
+- Completed at milestone `core_claim_plus`.
