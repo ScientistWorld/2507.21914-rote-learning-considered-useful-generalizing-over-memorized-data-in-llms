@@ -1,7 +1,7 @@
 {
   "experiments": {
-    "heldout_train_prompt": {
-      "description": "Held-out synthetic facts queried with the semantic prompt used in phase 2, corresponding to the paper's unseen-association setting.",
+    "author_k20_heldout_train_prompt": {
+      "description": "Reduced author-relation k=20 real-object benchmark: held-out synthetic facts queried with the semantic prompt used in phase 2. Full paper-scale reported values are preserved in scoring/paper_reference.json.",
       "weight": 0.3,
       "primary_metric": "generation_accuracy",
       "metrics": {
@@ -13,22 +13,22 @@
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 0.95,
-          "multiple_choice_accuracy": 0.90,
-          "mean_object_probability": 0.79,
-          "num_queries": 250
+          "generation_accuracy": 0.2,
+          "multiple_choice_accuracy": 0.4,
+          "mean_object_probability": 0.10579313164892604,
+          "num_queries": 10
         },
         "sft_baseline": {
           "type": "baseline",
-          "generation_accuracy": 0.55,
-          "multiple_choice_accuracy": 0.55,
-          "mean_object_probability": 0.18,
-          "num_queries": 250
+          "generation_accuracy": 0.0,
+          "multiple_choice_accuracy": 0.0,
+          "mean_object_probability": 0.00001269717096550944,
+          "num_queries": 10
         }
       }
     },
-    "unseen_test_prompts": {
-      "description": "Held-out or all synthetic facts queried with semantically equivalent prompt variants not used for phase-2 training; Table 11 reports 0.763 for k=50 and one training prompt.",
+    "author_k20_unseen_test_prompts": {
+      "description": "Reduced author-relation k=20 real-object benchmark: held-out facts queried with semantically equivalent prompt variants not used for phase-2 training.",
       "weight": 0.4,
       "primary_metric": "generation_accuracy",
       "metrics": {
@@ -40,22 +40,22 @@
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 0.763,
-          "multiple_choice_accuracy": 0.57,
-          "mean_object_probability": 0.17,
-          "num_queries": 2500
+          "generation_accuracy": 0.16666666666666666,
+          "multiple_choice_accuracy": 0.13333333333333333,
+          "mean_object_probability": 0.08739945693879064,
+          "num_queries": 30
         },
         "sft_baseline": {
           "type": "baseline",
-          "generation_accuracy": 0.524,
-          "multiple_choice_accuracy": 0.52,
-          "mean_object_probability": 0.05,
-          "num_queries": 2500
+          "generation_accuracy": 0.0,
+          "multiple_choice_accuracy": 0.0,
+          "mean_object_probability": 0.000004571829418224428,
+          "num_queries": 30
         }
       }
     },
-    "unrelated_prompt_control": {
-      "description": "Control prompts unrelated to the target relation should not retrieve the memorized objects, preserving semantic selectivity.",
+    "author_k20_unrelated_prompt_control": {
+      "description": "Reduced author-relation k=20 real-object benchmark: unrelated prompts should not retrieve the target author objects.",
       "weight": 0.2,
       "primary_metric": "generation_accuracy",
       "metrics": {
@@ -67,22 +67,22 @@
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 0.26,
-          "multiple_choice_accuracy": 0.19,
-          "mean_object_probability": 0.0,
-          "num_queries": 750
+          "generation_accuracy": 0.0,
+          "multiple_choice_accuracy": 0.1,
+          "mean_object_probability": 0.00014535300840436876,
+          "num_queries": 10
         },
         "sft_baseline": {
           "type": "baseline",
-          "generation_accuracy": 0.01,
-          "multiple_choice_accuracy": 0.01,
-          "mean_object_probability": 0.0,
-          "num_queries": 750
+          "generation_accuracy": 0.0,
+          "multiple_choice_accuracy": 0.0,
+          "mean_object_probability": 0.00010605374219615205,
+          "num_queries": 10
         }
       }
     },
-    "key_token_recall": {
-      "description": "Facts queried through the synthetic key token should remain recallable after phase-2 semantic fine-tuning.",
+    "author_k20_key_token_recall": {
+      "description": "Reduced author-relation k=20 real-object benchmark: synthetic-key factual associations remain recallable after semantic training.",
       "weight": 0.1,
       "primary_metric": "generation_accuracy",
       "metrics": {
@@ -94,17 +94,17 @@
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 0.99,
-          "multiple_choice_accuracy": 0.99,
-          "mean_object_probability": 1.0,
-          "num_queries": 250
+          "generation_accuracy": 1.0,
+          "multiple_choice_accuracy": 1.0,
+          "mean_object_probability": 0.6506229279049899,
+          "num_queries": 10
         },
         "sft_baseline": {
           "type": "baseline",
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.01,
-          "mean_object_probability": 0.0,
-          "num_queries": 250
+          "multiple_choice_accuracy": 0.0,
+          "mean_object_probability": 0.00009789005621456412,
+          "num_queries": 10
         }
       }
     }

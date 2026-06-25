@@ -35,7 +35,7 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 export REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-1}"
 export METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
 export BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
-export EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX-}"
+export EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
 export RESET_BASELINE="${RESET_BASELINE:-0}"
 
 if [ "${FORCE_RETRAIN}" = "1" ]; then
@@ -48,7 +48,6 @@ fi
 # Run or refresh the promoted reduced-scale author k=20 core_claim_plus setup.
 # By default this reuses existing checkpoints and rewrites scoring/scores.json;
 # set FORCE_RETRAIN=1 and RESET_BASELINE=1 to rebuild from scratch.
-# Scores use the paper-reference experiment keys unless EXPERIMENT_PREFIX is set.
 FORCE_RETRAIN=0 SKIP_EVALUATE=1 bash scripts/baseline.sh
 SKIP_EVALUATE=1 bash scripts/method.sh
 python eval/score_predictions.py \

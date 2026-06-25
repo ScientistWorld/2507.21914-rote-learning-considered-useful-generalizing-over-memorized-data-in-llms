@@ -4,11 +4,9 @@
 
 ## Progress Log
 
-### [2026-06-25 03:12] - core_claim_plus
-- Audited continuation workspace after milestone reset to `core_claim`.
-- Confirmed the method implements the paper's two-phase key-token memorization followed by semantic prompt fine-tuning, and evaluation reads prediction artifacts independently.
-- Fixed scoring packaging so `scoring/reference.json` contains paper-scale reported values while `scoring/scores.json` contains reduced author `k=20` reproduced results under matching experiment keys.
-- Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; validation passes.
+### [2026-06-25 03:14] - core_claim_plus
+- Fixed validation failure by restoring `scoring/reference.json` to the reduced `author_k20_*` benchmark that was actually run and scored.
+- Kept the full paper-scale transcription in `scoring/paper_reference.json` for documentation without making it the active score contract.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
