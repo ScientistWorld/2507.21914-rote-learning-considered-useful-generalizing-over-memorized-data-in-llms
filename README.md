@@ -19,10 +19,6 @@ The paper studies whether rote memorization necessarily blocks generalization in
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
 Can a language model retrieve newly injected factual subject-object associations under semantically varied prompts? The benchmark asks whether factual recall can generalize beyond the exact textual forms seen during training while still avoiding retrieval for unrelated prompts.
@@ -59,22 +55,22 @@ Phase 1 trains a causal language model to memorize subject-object pairs written 
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
 - **Generation accuracy**: greedy generation is correct when the generated text contains the exact target object string. Higher is better for related prompts and lower is better for unrelated prompts.
 - **Multiple-choice accuracy**: the correct object must have the highest joint token log-probability among the target plus distractors. Higher is better for related prompts and lower is better for unrelated prompts.
 - **Mean object probability**: average joint probability assigned to the target object's token sequence. Higher is better for related prompts and lower is better for unrelated prompts.
+- **Strict per-fact accuracy**: fraction of evaluated facts that are correct for every prompt variant in the condition. Higher is better for related prompts and lower is better for unrelated prompts.
+- **Mean target margin**: average log-probability gap between the target object and the strongest distractor. Higher is better for related prompts and lower is better for unrelated prompts.
 - **Number of queries**: coverage count for the evaluation condition. It is tracked for auditability, not optimized.
 
 ## Baselines and Targets
 
-Reference targets come from the paper's Qwen2.5-1.5B synthetic factual-learning experiments. The main target is strong accuracy on unseen test prompts after training with one semantic prompt and a subset of facts. A direct single-phase supervised fine-tuning baseline is included for comparison, along with an unrelated-prompt control where low retrieval is desirable.
+The active gym target is a reduced author-relation benchmark derived from the paper's synthetic factual-learning setup. The main target is strong accuracy on held-out facts under unseen relation prompts, with a direct adaptation baseline included for comparison. The unrelated-prompt control is a constraint: methods should not retrieve target objects when the query asks for a different relation.
 
 ## Evaluation Protocol
 
-Use the fixed synthetic fact file in `data/synthetic_facts.json`. Train on the configured first `k` facts per relation and evaluate on the held-out facts. For each held-out fact, evaluate the training prompt, unseen test prompts, synthetic key-token prompt, and unrelated prompts. Evaluation reads prediction artifacts from `checkpoints/*/predictions.jsonl` and writes `scoring/scores.json`.
+Use the fixed synthetic fact file in `data/synthetic_facts.json`. Candidate systems may use the visible training subset for adaptation, but they are scored on held-out facts. For each held-out fact, evaluate the visible relation prompt, unseen relation paraphrases, a canonical access-form prompt, and unrelated prompts. Evaluation reads prediction artifacts from `checkpoints/*/predictions.jsonl` and writes `scoring/scores.json`.
 
 ---
 
@@ -411,6 +407,37 @@ Use the fixed synthetic fact file in `data/synthetic_facts.json`. Train on the c
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-25 03:19] - core_claim_plus
+- Continuation audit confirmed the implementation is the actual two-phase memorize-then-generalize algorithm, not a surrogate: full key-token rote learning followed by object-only semantic fine-tuning.
+- Evaluation remains independent from `method/`, reads prediction artifacts, and `python validate.py --compare` passes.
+- Fixed `scripts/evaluate.sh` so future methods can be scored via explicit `name=path/to/predictions.jsonl` arguments instead of only the two default checkpoint directories.
+
+### [2026-06-25 03:16] - core_claim_plus
+- Packaged a validated reduced-scale reproduction of the paper's memorize-then-generalize method on the author relation with 30 facts and `k=20` semantic examples.
+- The proposed two-phase method preserves key-token factual recall on held-out facts and outperforms the direct SFT baseline on held-out semantic prompts and unseen prompt variants.
+- A capital-relation extension was attempted and preserved rote recall but did not show held-out semantic transfer, so the promoted default benchmark remains the author `k=20` run.
+- `python validate.py --compare` passes, including scoring structure and method/eval separation checks.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 25 total (21 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-25 04:35] - core_claim_plus
+- Final verification completed without downgrading the milestone.
+- Cleaned method-agnostic documentation, aligned the main scoring output with all nonzero rubric metrics, and removed generated job/trajectory artifacts from version control.
+- `python validate.py --compare` and shell syntax checks pass.
+
+### [2026-06-25 03:52] - core_claim_plus
+- Final audit pass completed after continuation: shell syntax checks pass for scripts and setup, and `python validate.py --compare` passes.
+- Confirmed the packaged default artifacts remain the promoted reduced author `k=20` reproduction with method output above the SFT baseline on held-out semantic and unseen-prompt queries.
+- No additional GPU job is warranted within the remaining budget; broader relation coverage was already attempted and did not improve the milestone.
 
 ### [2026-06-25 03:19] - core_claim_plus
 - Continuation audit confirmed the implementation is the actual two-phase memorize-then-generalize algorithm, not a surrogate: full key-token rote learning followed by object-only semantic fine-tuning.
