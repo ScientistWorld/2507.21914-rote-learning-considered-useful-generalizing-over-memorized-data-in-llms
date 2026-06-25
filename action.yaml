@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Per-relation even/odd fact split; 56 train metrics, 56 test metrics; proposed unseen generation drops 0.267->0.067 while key recall stays 1.0/1.0; caveat: split remains small/noisy."
+notes: "Per-relation stable hash fact split; 56 train metrics, 56 test metrics; proposed unseen generation is 0.200 train vs 0.133 test while key recall stays 1.0/1.0; caveat: split remains small/noisy."

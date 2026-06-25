@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -128,9 +129,12 @@ def selected_fact_ids(rows: list[dict]) -> set[str]:
 
     selected: set[str] = set()
     for _, fact_ids in sorted(by_relation.items()):
-        for index, fact_id in enumerate(sorted(fact_ids)):
-            if index % 2 == 1:
-                selected.add(fact_id)
+        ordered = sorted(
+            fact_ids,
+            key=lambda fact_id: hashlib.sha256(f"test{fact_id}".encode("utf-8")).hexdigest(),
+        )
+        test_count = len(ordered) // 2
+        selected.update(ordered[:test_count])
     return selected
 
 
@@ -202,7 +206,7 @@ def score_predictions(predictions: dict[str, Path], prefix: str) -> dict:
     scores = {
         "metadata": {
             "slice": SLICE,
-            "split_rule": "per-relation sorted fact_id parity: odd indices",
+            "split_rule": "per-relation stable SHA-256 fact_id hash: first half",
         },
         "experiments": {
             experiment_key(prefix, experiment): {"slice": SLICE, "results": {}}
