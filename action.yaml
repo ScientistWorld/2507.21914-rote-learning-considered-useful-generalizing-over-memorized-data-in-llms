@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added strict fact-level accuracy, target-margin scoring, required metric descriptions, and boolean parsing robustness. Notes: split is still small; see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh against existing checkpoint prediction artifacts; populate scores_train/test."
