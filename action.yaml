@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Run a separate-output phase-2 LR sweep at phase2_lr=1.5e-5 from the real-object phase-1 checkpoint. Preserve current core-claim default artifacts and write alternate scores to scoring/scores_phase2_lr15e-6.json."
+notes: "Run a separate-output k=20 real-object author experiment from the saved phase-1 checkpoint, with separate method/baseline directories and alternate scores in scoring/scores_k20.json."

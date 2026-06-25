@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-25 00:40] - core_claim
+- Job `e4799066-46c` completed the separate-output phase-2 learning-rate sweep at `1.5e-5`.
+- The sweep was not promoted: held-out key-token multiple-choice recall fell to 0.467, held-out train-prompt multiple-choice accuracy fell to 0.000, and unseen-prompt multiple-choice accuracy fell to 0.089.
+- The default core-claim artifacts from job `b9d6b705-189` remain intact in `checkpoints/memorize_generalize` and `scoring/scores.json`.
+- Prepared a separate `k=20` real-object run with its own method and baseline output directories to test a new data-regime axis without overwriting the current core-claim result.
+
 ### [2026-06-25 00:26] - core_claim
 - Job `b9d6b705-189` completed the one-epoch real-object phase-2 run from the perfect phase-1 checkpoint.
 - This run supports the paper's central claim at reduced scale: the two-stage method beats direct SFT on held-out semantic multiple-choice accuracy while preserving key-token recall.

@@ -18,6 +18,7 @@ set -euo pipefail
 cd /home/user
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B}"
+BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
 RELATIONS="${RELATIONS:-author capital educated_at mother}"
 FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 PHASE2_K="${PHASE2_K:-15}"
@@ -51,14 +52,14 @@ python data/synthetic_facts.py \
   "${DATA_ARGS[@]}"
 
 if [ "${FORCE_RETRAIN}" = "1" ]; then
-  rm -rf checkpoints/sft_baseline
+  rm -rf "${BASELINE_OUTPUT_DIR}"
 fi
 
-if [ ! -f checkpoints/sft_baseline/final/model.safetensors ]; then
+if [ ! -f "${BASELINE_OUTPUT_DIR}/final/model.safetensors" ]; then
   python baseline/train_sft.py \
     --model-path "${MODEL_PATH}" \
     --data-path data/synthetic_facts.json \
-    --output-dir checkpoints/sft_baseline/final \
+    --output-dir "${BASELINE_OUTPUT_DIR}/final" \
     --relations "${RELATION_ARGS[@]}" \
     --facts-per-relation "${PHASE2_K}" \
     --train-prompts "${TRAIN_PROMPTS}" \
@@ -68,9 +69,9 @@ if [ ! -f checkpoints/sft_baseline/final/model.safetensors ]; then
 fi
 
 python method/run_inference.py \
-  --model-path checkpoints/sft_baseline/final \
+  --model-path "${BASELINE_OUTPUT_DIR}/final" \
   --data-path data/synthetic_facts.json \
-  --output checkpoints/sft_baseline/predictions.jsonl \
+  --output "${BASELINE_OUTPUT_DIR}/predictions.jsonl" \
   --relations "${RELATION_ARGS[@]}" \
   --facts-per-relation "${FACTS_PER_RELATION}" \
   --heldout-start "${PHASE2_K}" \

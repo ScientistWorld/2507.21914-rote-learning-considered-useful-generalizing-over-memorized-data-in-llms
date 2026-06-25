@@ -167,9 +167,18 @@ Job `b9d6b705-189` completed the one-epoch real-object phase-2 run from the perf
 
 The effect is much smaller than the paper's reported numbers, but it is not a surrogate: the result comes from rote key-token memorization of all facts followed by object-only semantic fine-tuning on the first `k` facts. The next job keeps the current `scoring/scores.json` and default artifacts intact while testing a separate phase-2 learning-rate sweep at `1.5e-5`.
 
+Job `e4799066-46c` completed the separate-output phase-2 learning-rate sweep at `1.5e-5`. It was worse than the default core-claim run and is not promoted:
+
+- `key_token_recall`: held-out generation accuracy fell to 0.333 and multiple-choice accuracy fell to 0.467.
+- `heldout_train_prompt`: method multiple-choice accuracy fell to 0.000.
+- `unseen_test_prompts`: method generation accuracy fell to 0.000 and multiple-choice accuracy fell to 0.089.
+- `unrelated_prompt_control`: multiple-choice accuracy improved to 0.067, but the gain is not worth the loss of recall and semantic transfer.
+
+The next job keeps the default core-claim artifacts untouched and tests a new axis instead of another local LR tweak: increase phase-2 coverage to `k=20` on the 30-fact real-object author setting, writing to separate method and baseline output directories.
+
 ## Remaining
 
-- Run the corrected GPU job with `scripts/run.sh`. The next submission writes to `checkpoints/memorize_generalize_phase2_lr15e-6` and scores `scoring/scores_phase2_lr15e-6.json`, leaving the current core-claim default artifacts unchanged.
+- Run the corrected GPU job with `scripts/run.sh`. The next submission writes to `checkpoints/memorize_generalize_k20`, `checkpoints/sft_baseline_k20`, and `scoring/scores_k20.json`, leaving the current core-claim default artifacts unchanged.
 - Inspect diagnostic artifacts after the job: `checkpoints/memorize_generalize/phase1_predictions.jsonl` for pre-binding key recall and `checkpoints/memorize_generalize/seen_predictions.jsonl` for semantic fitting on facts used in phase 2.
 - Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 - If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
@@ -199,6 +208,7 @@ The effect is much smaller than the paper's reported numbers, but it is not a su
 - Job `6d8c10e7-6f6` showed that two epochs at `1e-5` can preserve held-out key-token recall and avoid unrelated-prompt retrieval, but held-out semantic transfer remains effectively zero. Because the paper used real object entities paired with synthetic subjects, while the current corrected benchmark uses fictional object strings, the next run switches on the existing real-object pool and scales to 30 author facts because the local author object list is finite.
 - Job `e0350796-890` showed that the real-object substitute produces measurable held-out semantic transfer, but the two-epoch semantic phase is too strong for the reduced setting: held-out key-token recall fell to 0.600 and unrelated-prompt multiple-choice accuracy rose to 0.133. The next run keeps the real-object data and phase-1 checkpoint but reduces phase 2 to one epoch.
 - Job `b9d6b705-189` reached a reduced-scale core claim, but generation accuracy remains low and unrelated-prompt multiple-choice accuracy is nonzero. To avoid losing the working default score, later sweeps write to separate checkpoint and score files until a clearly better run is available.
+- Job `e4799066-46c` showed that raising phase-2 LR to `1.5e-5` is harmful in the real-object setting. The next run changes `k` instead of LR and adds `BASELINE_OUTPUT_DIR` support so alternate baselines do not overwrite the default core-claim baseline artifact.
 
 ## Deviations from Paper
 

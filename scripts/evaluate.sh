@@ -26,12 +26,15 @@ cd /home/user
 
 mkdir -p scoring
 
+METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
+BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
+
 ARGS=()
-if [ -f checkpoints/memorize_generalize/predictions.jsonl ]; then
-  ARGS+=(--prediction memorize_then_generalize=checkpoints/memorize_generalize/predictions.jsonl)
+if [ -f "${METHOD_OUTPUT_DIR}/predictions.jsonl" ]; then
+  ARGS+=(--prediction memorize_then_generalize="${METHOD_OUTPUT_DIR}/predictions.jsonl")
 fi
-if [ -f checkpoints/sft_baseline/predictions.jsonl ]; then
-  ARGS+=(--prediction sft_baseline=checkpoints/sft_baseline/predictions.jsonl)
+if [ -f "${BASELINE_OUTPUT_DIR}/predictions.jsonl" ]; then
+  ARGS+=(--prediction sft_baseline="${BASELINE_OUTPUT_DIR}/predictions.jsonl")
 fi
 
 if [ "${#ARGS[@]}" -eq 0 ]; then
