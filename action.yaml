@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Per-relation even/odd fact split; 56 train metrics, 56 test metrics; proposed unseen generation drops 0.267->0.067 while key recall stays 1.0/1.0; caveat: split remains small/noisy."
