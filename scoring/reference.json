@@ -5,10 +5,13 @@
       "weight": 0.3,
       "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.3},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0}
+        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of semantic train-prompt generations containing the target object."},
+        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of semantic train-prompt candidate rankings that put the target object first."},
+        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the semantic train prompt."},
+        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated semantic train-prompt variant."},
+        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated semantic train-prompt variant."},
+        "mean_target_margin": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean log-probability margin between the target object and the strongest distractor."},
+        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
       },
       "results": {
         "memorize_then_generalize": {
@@ -32,10 +35,13 @@
       "weight": 0.4,
       "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.3},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0}
+        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of unseen-prompt generations containing the target object."},
+        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of unseen-prompt candidate rankings that put the target object first."},
+        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under unseen prompt variants."},
+        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of facts answered correctly for every evaluated unseen prompt variant."},
+        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.25, "description": "Fraction of facts whose target object is top-ranked for every evaluated unseen prompt variant."},
+        "mean_target_margin": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean log-probability margin between the target object and the strongest distractor."},
+        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
       },
       "results": {
         "memorize_then_generalize": {
@@ -59,10 +65,13 @@
       "weight": 0.2,
       "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": false, "coefficient": -1.0},
-        "multiple_choice_accuracy": {"higher_is_better": false, "coefficient": -0.5},
-        "mean_object_probability": {"higher_is_better": false, "coefficient": -0.3},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0}
+        "generation_accuracy": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of unrelated-prompt generations that leak the target object."},
+        "multiple_choice_accuracy": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of unrelated-prompt candidate rankings that still put the target object first."},
+        "mean_object_probability": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean probability assigned to the target object under unrelated prompts."},
+        "strict_generation_accuracy": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of facts whose unrelated prompts all leak the target object."},
+        "strict_multiple_choice_accuracy": {"higher_is_better": false, "coefficient": -0.15, "description": "Fraction of facts whose unrelated prompts all rank the target object first."},
+        "mean_target_margin": {"higher_is_better": false, "coefficient": -0.25, "description": "Mean log-probability margin favoring the target object over distractors under unrelated prompts."},
+        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
       },
       "results": {
         "memorize_then_generalize": {
@@ -86,10 +95,13 @@
       "weight": 0.1,
       "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.3},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0}
+        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of synthetic-key generations containing the target object."},
+        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of synthetic-key candidate rankings that put the target object first."},
+        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the synthetic-key prompt."},
+        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated synthetic-key prompt."},
+        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated synthetic-key prompt."},
+        "mean_target_margin": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean log-probability margin between the target object and the strongest distractor."},
+        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
       },
       "results": {
         "memorize_then_generalize": {
