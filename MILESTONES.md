@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-25 03:52] - core_claim_plus
+- Final audit pass completed after continuation: shell syntax checks pass for scripts and setup, and `python validate.py --compare` passes.
+- Confirmed the packaged default artifacts remain the promoted reduced author `k=20` reproduction with method output above the SFT baseline on held-out semantic and unseen-prompt queries.
+- No additional GPU job is warranted within the remaining budget; broader relation coverage was already attempted and did not improve the milestone.
+
 ### [2026-06-25 03:19] - core_claim_plus
 - Continuation audit confirmed the implementation is the actual two-phase memorize-then-generalize algorithm, not a surrogate: full key-token rote learning followed by object-only semantic fine-tuning.
 - Evaluation remains independent from `method/`, reads prediction artifacts, and `python validate.py --compare` passes.

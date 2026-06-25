@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged download path resolution for fresh clones; verified Qwen2.5-1.5B URLs and scoped artifact paths."
+notes: "Final audit passed: validate.py --compare and shell syntax checks are clean. Packaged reduced author k=20 core_claim_plus reproduction."
