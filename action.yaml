@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit passed: validate.py --compare and shell syntax checks are clean. Packaged reduced author k=20 core_claim_plus reproduction."
+notes: "Final verification passed after documentation, scoring, and cleanup fixes. Workspace is ready as a reduced author k=20 research gym."

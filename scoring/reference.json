@@ -1,15 +1,16 @@
 {
   "experiments": {
     "author_k20_heldout_train_prompt": {
-      "description": "Reduced author-relation k=20 real-object benchmark: held-out synthetic facts queried with the semantic prompt used in phase 2. Full paper-scale reported values are preserved in scoring/paper_reference.json.",
+      "description": "Reduced author-relation k=20 real-object benchmark: held-out synthetic facts queried with the visible relation prompt. Full paper-scale reported values are preserved in scoring/paper_reference.json.",
+      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
       "weight": 0.3,
       "primary_metric": "mean_object_probability",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of semantic train-prompt generations containing the target object."},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of semantic train-prompt candidate rankings that put the target object first."},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the semantic train prompt."},
-        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated semantic train-prompt variant."},
-        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated semantic train-prompt variant."},
+        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of visible relation-prompt generations containing the target object."},
+        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of visible relation-prompt candidate rankings that put the target object first."},
+        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the visible relation prompt."},
+        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated visible relation-prompt variant."},
+        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated visible relation-prompt variant."},
         "mean_target_margin": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean log-probability margin between the target object and the strongest distractor."},
         "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
       },
@@ -31,7 +32,8 @@
       }
     },
     "author_k20_unseen_test_prompts": {
-      "description": "Reduced author-relation k=20 real-object benchmark: held-out facts queried with semantically equivalent prompt variants not used for phase-2 training.",
+      "description": "Reduced author-relation k=20 real-object benchmark: held-out facts queried with equivalent relation prompt variants outside the visible adaptation set.",
+      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
       "weight": 0.4,
       "primary_metric": "generation_accuracy",
       "metrics": {
@@ -62,6 +64,7 @@
     },
     "author_k20_unrelated_prompt_control": {
       "description": "Reduced author-relation k=20 real-object benchmark: unrelated prompts should not retrieve the target author objects.",
+      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
       "weight": 0.2,
       "primary_metric": "mean_object_probability",
       "metrics": {
@@ -91,15 +94,16 @@
       }
     },
     "author_k20_key_token_recall": {
-      "description": "Reduced author-relation k=20 real-object benchmark: synthetic-key factual associations remain recallable after semantic training.",
+      "description": "Reduced author-relation k=20 real-object benchmark: direct factual access prompts remain able to retrieve the target associations.",
+      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
       "weight": 0.1,
       "primary_metric": "mean_object_probability",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of synthetic-key generations containing the target object."},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of synthetic-key candidate rankings that put the target object first."},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the synthetic-key prompt."},
-        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated synthetic-key prompt."},
-        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated synthetic-key prompt."},
+        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of direct access-prompt generations containing the target object."},
+        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of direct access-prompt candidate rankings that put the target object first."},
+        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the direct access prompt."},
+        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated direct access prompt."},
+        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated direct access prompt."},
         "mean_target_margin": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean log-probability margin between the target object and the strongest distractor."},
         "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
       },

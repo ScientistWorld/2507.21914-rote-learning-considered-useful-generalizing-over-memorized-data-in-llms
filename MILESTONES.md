@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-25 04:35] - core_claim_plus
+- Final verification completed without downgrading the milestone.
+- Cleaned method-agnostic documentation, aligned the main scoring output with all nonzero rubric metrics, and removed generated job/trajectory artifacts from version control.
+- `python validate.py --compare` and shell syntax checks pass.
+
 ### [2026-06-25 03:52] - core_claim_plus
 - Final audit pass completed after continuation: shell syntax checks pass for scripts and setup, and `python validate.py --compare` passes.
 - Confirmed the packaged default artifacts remain the promoted reduced author `k=20` reproduction with method output above the SFT baseline on held-out semantic and unseen-prompt queries.
