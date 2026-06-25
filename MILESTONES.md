@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-25 02:23] - core_claim_plus
+- Job `adf9f136-d07` completed the separate-output `k=20` real-object capital setting.
+- Capital did not improve the milestone: held-out key-token recall stayed perfect at 1.000 generation / 1.000 multiple-choice, but held-out train-prompt and unseen-prompt semantic accuracy were both 0.000.
+- Diagnostics showed phase 2 underfit semantic binding for capital, with seen train-prompt and test-prompt multiple-choice accuracy only 0.400 while key recall stayed perfect.
+- Prepared a phase-2-only capital retry from the saved capital phase-1 checkpoint with two semantic epochs, reusing the existing capital SFT baseline artifact.
+
 ### [2026-06-25 02:04] - core_claim_plus
 - Job `5b605190-70a` completed the separate-output `k=20` real-object author setting.
 - This strengthens and extends the reduced-scale core claim: held-out train-prompt accuracy improved to 0.200 generation / 0.400 multiple-choice versus SFT 0.000, unseen-prompt accuracy improved to 0.167 generation / 0.133 multiple-choice versus SFT 0.000, and held-out key-token recall reached 1.000 generation / 1.000 multiple-choice.

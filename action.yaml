@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Run a separate-output k=20 real-object capital experiment from scratch to test the reproduced two-stage effect on another relation axis, writing scoring/scores_capital_k20.json."
+notes: "Run a phase-2-only capital k=20 retry from the saved capital phase-1 checkpoint with two semantic epochs, writing scoring/scores_capital_k20_p2e2.json."
