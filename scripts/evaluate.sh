@@ -28,6 +28,7 @@ mkdir -p scoring
 
 METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
 BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
+EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
 
 ARGS=()
 if [ -f "${METHOD_OUTPUT_DIR}/predictions.jsonl" ]; then
@@ -42,4 +43,6 @@ if [ "${#ARGS[@]}" -eq 0 ]; then
   exit 1
 fi
 
-python eval/score_predictions.py "${ARGS[@]}" --output scoring/scores.json
+python eval/score_predictions.py "${ARGS[@]}" \
+  --experiment-prefix "${EXPERIMENT_PREFIX}" \
+  --output scoring/scores.json

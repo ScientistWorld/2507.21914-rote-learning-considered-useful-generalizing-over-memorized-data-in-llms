@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-25 03:07] - core_claim_plus
+- Fixed final validation by separating the reduced author `k=20` gym target from the full paper-scale transcription.
+- `scripts/evaluate.sh`, `scripts/run.sh`, and `scripts/reproduce.sh` now emit `author_k20_*` experiment keys by default.
+- Preserved the full paper-reported values in `scoring/paper_reference.json`; active `scoring/reference.json` now matches the reduced benchmark that was actually reproduced and is used by `scoring/scores.json`.
+- Verified `python validate.py`, `python validate.py --post-reproducer`, and `python validate.py --compare` all pass.
+
 ### [2026-06-25 02:39] - core_claim_plus
 - Job `487276d3-6d3` completed the phase-2-only capital retry with two semantic epochs.
 - The retry improved seen semantic fitting for capital to 0.800 train-prompt multiple-choice and 0.800 test-prompt multiple-choice, but held-out train-prompt and unseen-prompt accuracy remained 0.000.

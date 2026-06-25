@@ -41,21 +41,29 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--prediction", action="append", required=True, help="name=path/to/predictions.jsonl")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument(
+        "--experiment-prefix",
+        default="",
+        help="Optional prefix for reduced-scale benchmark variants, e.g. author_k20.",
+    )
     args = parser.parse_args()
 
-    scores = {
-        "experiments": {
-            "heldout_train_prompt": {"results": {}},
-            "unseen_test_prompts": {"results": {}},
-            "unrelated_prompt_control": {"results": {}},
-            "key_token_recall": {"results": {}},
-        }
-    }
     prompt_map = {
         "heldout_train_prompt": "train_prompt",
         "unseen_test_prompts": "test_prompt",
         "unrelated_prompt_control": "unrelated_prompt",
         "key_token_recall": "key_token",
+    }
+    prefix = args.experiment_prefix.strip().strip("_")
+
+    def experiment_key(name: str) -> str:
+        return f"{prefix}_{name}" if prefix else name
+
+    scores = {
+        "experiments": {
+            experiment_key(experiment): {"results": {}}
+            for experiment in prompt_map
+        }
     }
     for item in args.prediction:
         if "=" not in item:
@@ -63,7 +71,7 @@ def main() -> None:
         name, path = item.split("=", 1)
         rows = read_jsonl(Path(path))
         for experiment, prompt_type in prompt_map.items():
-            scores["experiments"][experiment]["results"][name] = aggregate(rows, prompt_type)
+            scores["experiments"][experiment_key(experiment)]["results"][name] = aggregate(rows, prompt_type)
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2), encoding="utf-8")

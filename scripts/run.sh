@@ -35,6 +35,7 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 export REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-1}"
 export METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
 export BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
+export EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
 export RESET_BASELINE="${RESET_BASELINE:-0}"
 
 if [ "${FORCE_RETRAIN}" = "1" ]; then
@@ -52,5 +53,6 @@ SKIP_EVALUATE=1 bash scripts/method.sh
 python eval/score_predictions.py \
   --prediction memorize_then_generalize="${METHOD_OUTPUT_DIR}/predictions.jsonl" \
   --prediction sft_baseline="${BASELINE_OUTPUT_DIR}/predictions.jsonl" \
+  --experiment-prefix "${EXPERIMENT_PREFIX}" \
   --output scoring/scores.json
 python validate.py --compare

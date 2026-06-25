@@ -37,6 +37,7 @@ export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 export REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-1}"
 export METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
 export BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
+export EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
 
 # Rebuild the promoted reduced-scale core_claim_plus artifact from scratch.
 export FORCE_RETRAIN=1

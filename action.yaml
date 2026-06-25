@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reached core_claim_plus with the promoted author k=20 real-object run; packaged reproduce/run scripts target that validated setup. Capital sweeps were negative and documented."
+notes: "Validation fixed: active scores/reference now use the reduced author_k20 benchmark keys, full paper-scale values are archived in scoring/paper_reference.json, and python validate.py --post-reproducer passes."
