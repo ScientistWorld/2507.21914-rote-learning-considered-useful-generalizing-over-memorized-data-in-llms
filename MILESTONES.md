@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-25 02:39] - core_claim_plus
+- Job `487276d3-6d3` completed the phase-2-only capital retry with two semantic epochs.
+- The retry improved seen semantic fitting for capital to 0.800 train-prompt multiple-choice and 0.800 test-prompt multiple-choice, but held-out train-prompt and unseen-prompt accuracy remained 0.000.
+- Key-token recall degraded to 0.600 generation / 0.800 multiple-choice, so this run is a useful negative sweep and is not promoted.
+- Final workspace remains at `core_claim_plus` based on the promoted author `k=20` run. `scripts/reproduce.sh` and `scripts/run.sh` now target that validated default configuration.
+
 ### [2026-06-25 02:23] - core_claim_plus
 - Job `adf9f136-d07` completed the separate-output `k=20` real-object capital setting.
 - Capital did not improve the milestone: held-out key-token recall stayed perfect at 1.000 generation / 1.000 multiple-choice, but held-out train-prompt and unseen-prompt semantic accuracy were both 0.000.

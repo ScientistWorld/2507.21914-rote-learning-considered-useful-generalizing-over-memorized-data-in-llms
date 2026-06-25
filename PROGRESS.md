@@ -196,13 +196,21 @@ Job `adf9f136-d07` completed the separate-output `k=20` real-object capital sett
 
 This run establishes that the capital failure is not rote-memory loss; semantic binding is underfit for that relation while the factual store remains intact. The next job reuses the saved capital phase-1 checkpoint and existing capital SFT baseline, then retrains only phase 2 for two semantic epochs in `checkpoints/memorize_generalize_capital_k20_p2e2`.
 
+Job `487276d3-6d3` completed the phase-2-only capital retry with two semantic epochs. It is not promoted:
+
+- `seen_predictions`: semantic train-prompt generation/multiple-choice accuracy improved to 0.800/0.800 and test-prompt accuracy improved to 0.700/0.800.
+- `key_token_recall`: held-out generation/multiple-choice accuracy fell to 0.600/0.800.
+- `heldout_train_prompt`: method and SFT generation/multiple-choice accuracy remained 0.000.
+- `unseen_test_prompts`: method and SFT generation/multiple-choice accuracy remained 0.000.
+- `unrelated_prompt_control`: method generation accuracy stayed 0.000, but multiple-choice accuracy stayed 0.200.
+
+This confirms that extra capital semantic training fits seen examples but does not produce held-out semantic transfer in the reduced setting. The final packaged environment remains the promoted author `k=20` `core_claim_plus` result.
+
 ## Remaining
 
-- Run the next GPU job with `scripts/run.sh`. The next submission writes to `checkpoints/memorize_generalize_capital_k20_p2e2` and `scoring/scores_capital_k20_p2e2.json`, leaving the promoted default author artifacts and existing capital baseline unchanged.
-- Inspect diagnostic artifacts after the job: `phase1_predictions.jsonl` for pre-binding key recall and `seen_predictions.jsonl` for semantic fitting on facts used in phase 2.
-- Inspect `scoring/scores_capital_k20_p2e2.json` after the job and compare qualitatively against the first capital score and the promoted default author score.
-- If the effect is weak, iterate on paper-scale settings first where budget allows: more rote epochs, larger `phase2_k`, more facts per relation, or additional semantic prompts.
-- If the combined job is too long, keep the generated artifacts that completed and split baseline/method into separate submissions.
+- The reusable environment is packaged around the promoted author `k=20` result in `scoring/scores.json`.
+- Higher milestones would require broader successful coverage: a second relation with nonzero held-out semantic transfer, larger real-object pools closer to 100 facts per relation, or stronger prompt curricula that preserve key-token recall and unrelated-prompt selectivity.
+- The capital sweeps are preserved as negative artifacts in `scoring/scores_capital_k20.json` and `scoring/scores_capital_k20_p2e2.json` for future comparison, but they are not the default score.
 
 ## Issues
 
@@ -231,6 +239,7 @@ This run establishes that the capital failure is not rote-memory loss; semantic 
 - Job `e4799066-46c` showed that raising phase-2 LR to `1.5e-5` is harmful in the real-object setting. The next run changes `k` instead of LR and adds `BASELINE_OUTPUT_DIR` support so alternate baselines do not overwrite the default core-claim baseline artifact.
 - Job `5b605190-70a` showed that increasing author phase-2 coverage to `k=20` improves the reproduced effect and key retention. The promoted default remains reduced-scale and relation-specific, so the next submission tests whether the same algorithm transfers to `capital`.
 - Job `adf9f136-d07` showed that capital with one semantic epoch preserves key recall but underfits semantic binding, even on seen phase-2 facts. The next run changes only phase-2 duration and reuses the saved capital phase-1 checkpoint to avoid spending compute on already-solved rote memorization.
+- Job `487276d3-6d3` showed that two capital semantic epochs fit seen semantic prompts but still fail held-out semantic transfer and begin degrading held-out key-token recall. This is not promoted over the author default.
 
 ## Deviations from Paper
 
