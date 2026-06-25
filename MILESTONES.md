@@ -166,3 +166,4 @@
 - Downloaded Qwen2.5-1.5B into `data/downloads/` for the first offline compute-node run.
 
 ## Stop Justification
+- Completed at milestone `core_claim_plus`.
