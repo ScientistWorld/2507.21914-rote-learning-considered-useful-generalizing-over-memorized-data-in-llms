@@ -17,7 +17,7 @@ export RELATIONS="${RELATIONS:-author}"
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 export PHASE2_K="${PHASE2_K:-15}"
 export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
-export PHASE2_EPOCHS="${PHASE2_EPOCHS:-2}"
+export PHASE2_EPOCHS="${PHASE2_EPOCHS:-1}"
 export TRAIN_PROMPTS="${TRAIN_PROMPTS:-10}"
 export LR="${LR:-1e-5}"
 export PHASE2_LR="${PHASE2_LR:-1e-5}"
@@ -28,19 +28,19 @@ export MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
 export MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
 export MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-24}"
 export DIAGNOSTIC_FACTS="${DIAGNOSTIC_FACTS:-10}"
-export FORCE_RETRAIN="${FORCE_RETRAIN:-1}"
-export RETRAIN_PHASE2="${RETRAIN_PHASE2:-0}"
-export PHASE1_CHECKPOINT_DIR="${PHASE1_CHECKPOINT_DIR:-}"
+export FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
+export RETRAIN_PHASE2="${RETRAIN_PHASE2:-1}"
+export PHASE1_CHECKPOINT_DIR="${PHASE1_CHECKPOINT_DIR:-checkpoints/memorize_generalize/phase1}"
 export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 export REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-1}"
 
 rm -f scoring/scores.json
 rm -f checkpoints/memorize_generalize/predictions.jsonl
 
-# The fictional-object substitute repeatedly produced strong key recall but no
-# held-out semantic transfer. This run keeps the paper's two-stage procedure and
-# switches to the paper-closer setting of fictional subjects paired with real
-# object names, scaled to the local author pool size.
+# The two-epoch real-object run produced the first held-out semantic signal but
+# weakened held-out key recall and had nonzero unrelated multiple-choice hits.
+# Reuse the perfect phase-1 checkpoint and test one semantic epoch for a better
+# retention/selectivity balance.
 SKIP_EVALUATE=1 bash scripts/baseline.sh
 bash scripts/method.sh
 python validate.py --compare

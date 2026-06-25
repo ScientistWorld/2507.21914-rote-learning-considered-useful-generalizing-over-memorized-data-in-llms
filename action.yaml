@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Fresh paper-closer real-object author experiment: 30 facts, k=15, 80 phase-1 epochs, 10 prompts, two phase-2 epochs at phase2_lr=1e-5; evaluate held-out transfer plus retention/control."
+notes: "Reuse the real-object author phase-1 checkpoint and retrain only phase 2 for one semantic epoch at phase2_lr=1e-5 to test retention/selectivity after the two-epoch run produced weak transfer but degraded constraints."

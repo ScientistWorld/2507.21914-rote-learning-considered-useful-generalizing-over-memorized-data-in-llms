@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-25 00:18] - method_runs
+- Job `e0350796-890` completed the fresh real-object author run with 30 facts, `k=15`, 10 semantic prompts, and two phase-2 epochs at `1e-5`.
+- This was the first run to show nonzero held-out semantic transfer above the direct SFT baseline: unseen-prompt generation accuracy reached 0.044 and multiple-choice accuracy reached 0.156, while the SFT baseline remained 0.000.
+- The run still falls short of `core_claim`: held-out train-prompt generation accuracy stayed 0.000, held-out key-token multiple-choice recall was only 0.600, and unrelated-prompt multiple-choice accuracy was 0.133.
+- Diagnostics showed phase 1 had perfect key-token recall and phase 2 fit seen semantic prompts perfectly, so the next job reuses the phase-1 checkpoint and tests one semantic epoch to improve the retention/selectivity balance.
+
 ### [2026-06-24 23:59] - method_runs
 - Job `6d8c10e7-6f6` completed the two-epoch `1e-5` phase-2-only run from the saved perfect-recall phase-1 checkpoint.
 - The run preserved the key-token constraint much better than higher-learning-rate sweeps: held-out key-token recall reached 0.650 generation accuracy and 0.900 multiple-choice accuracy.
