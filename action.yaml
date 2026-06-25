@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Run a separate-output k=20 real-object author experiment from the saved phase-1 checkpoint, with separate method/baseline directories and alternate scores in scoring/scores_k20.json."
+milestone: core_claim_plus
+notes: "Run a separate-output k=20 real-object capital experiment from scratch to test the reproduced two-stage effect on another relation axis, writing scoring/scores_capital_k20.json."

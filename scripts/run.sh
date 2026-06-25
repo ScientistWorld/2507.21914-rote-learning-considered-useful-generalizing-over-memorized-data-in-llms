@@ -13,7 +13,7 @@ set -euo pipefail
 
 cd /home/user
 
-export RELATIONS="${RELATIONS:-author}"
+export RELATIONS="${RELATIONS:-capital}"
 export FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
 export PHASE2_K="${PHASE2_K:-20}"
 export PHASE1_EPOCHS="${PHASE1_EPOCHS:-80}"
@@ -30,22 +30,22 @@ export MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-24}"
 export DIAGNOSTIC_FACTS="${DIAGNOSTIC_FACTS:-10}"
 export FORCE_RETRAIN="${FORCE_RETRAIN:-1}"
 export RETRAIN_PHASE2="${RETRAIN_PHASE2:-0}"
-export PHASE1_CHECKPOINT_DIR="${PHASE1_CHECKPOINT_DIR:-checkpoints/memorize_generalize/phase1}"
+export PHASE1_CHECKPOINT_DIR="${PHASE1_CHECKPOINT_DIR:-}"
 export GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 export REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-1}"
-export METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize_k20}"
-export BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline_k20}"
+export METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize_capital_k20}"
+export BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline_capital_k20}"
 
 rm -rf "${METHOD_OUTPUT_DIR}" "${BASELINE_OUTPUT_DIR}"
 
-# The default checkpoints now support the core claim at reduced scale. Keep
-# those artifacts intact and run a separate k=20 setting on the same real-object
-# benchmark. This tests whether more semantic facts improve held-out transfer
-# while preserving the rote factual store.
+# The default author checkpoints now support core_claim_plus at reduced scale.
+# Keep those artifacts intact and test a new relation axis with the same
+# real-object, k=20 setting. Capital uses a different prompt family and answer
+# type, so this checks whether the reproduced effect is relation-specific.
 SKIP_EVALUATE=1 bash scripts/baseline.sh
 SKIP_EVALUATE=1 bash scripts/method.sh
 python eval/score_predictions.py \
   --prediction memorize_then_generalize="${METHOD_OUTPUT_DIR}/predictions.jsonl" \
   --prediction sft_baseline="${BASELINE_OUTPUT_DIR}/predictions.jsonl" \
-  --output scoring/scores_k20.json
+  --output scoring/scores_capital_k20.json
 python validate.py --reference-only

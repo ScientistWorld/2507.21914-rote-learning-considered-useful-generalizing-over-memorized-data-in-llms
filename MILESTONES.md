@@ -1,8 +1,15 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-25 02:04] - core_claim_plus
+- Job `5b605190-70a` completed the separate-output `k=20` real-object author setting.
+- This strengthens and extends the reduced-scale core claim: held-out train-prompt accuracy improved to 0.200 generation / 0.400 multiple-choice versus SFT 0.000, unseen-prompt accuracy improved to 0.167 generation / 0.133 multiple-choice versus SFT 0.000, and held-out key-token recall reached 1.000 generation / 1.000 multiple-choice.
+- The unrelated-prompt control stayed selective by generation accuracy at 0.000, with low mean target probability and 0.100 multiple-choice accuracy.
+- Promoted the `k=20` artifacts to the default `checkpoints/memorize_generalize`, `checkpoints/sft_baseline`, and `scoring/scores.json` because they are stronger than the previous `k=15` default.
+- Prepared a separate real-object `capital` relation run to test the reproduced effect on another relation and answer-type axis.
 
 ### [2026-06-25 00:40] - core_claim
 - Job `e4799066-46c` completed the separate-output phase-2 learning-rate sweep at `1.5e-5`.
