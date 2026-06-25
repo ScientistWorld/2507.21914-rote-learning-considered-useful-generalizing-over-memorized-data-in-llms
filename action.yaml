@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Reuse the real-object author phase-1 checkpoint and retrain only phase 2 for one semantic epoch at phase2_lr=1e-5 to test retention/selectivity after the two-epoch run produced weak transfer but degraded constraints."
+milestone: core_claim
+notes: "Run a separate-output phase-2 LR sweep at phase2_lr=1.5e-5 from the real-object phase-1 checkpoint. Preserve current core-claim default artifacts and write alternate scores to scoring/scores_phase2_lr15e-6.json."

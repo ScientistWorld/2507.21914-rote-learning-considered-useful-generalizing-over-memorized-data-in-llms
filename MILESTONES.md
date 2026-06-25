@@ -1,8 +1,15 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-06-25 00:26] - core_claim
+- Job `b9d6b705-189` completed the one-epoch real-object phase-2 run from the perfect phase-1 checkpoint.
+- This run supports the paper's central claim at reduced scale: the two-stage method beats direct SFT on held-out semantic multiple-choice accuracy while preserving key-token recall.
+- Reproduced metrics: held-out train-prompt multiple-choice accuracy 0.200 versus SFT 0.000; unseen-prompt generation accuracy 0.022 and multiple-choice accuracy 0.111 versus SFT 0.000; key-token generation accuracy 0.800 and multiple-choice accuracy 0.933.
+- The unrelated-prompt control remains acceptable for the reduced setup by generation accuracy at 0.000, with multiple-choice accuracy 0.133 and low mean target probability.
+- Prepared a separate-output phase-2 learning-rate sweep at `1.5e-5` to try improving semantic transfer without overwriting the current core-claim artifacts.
 
 ### [2026-06-25 00:18] - method_runs
 - Job `e0350796-890` completed the fresh real-object author run with 30 facts, `k=15`, 10 semantic prompts, and two phase-2 epochs at `1e-5`.

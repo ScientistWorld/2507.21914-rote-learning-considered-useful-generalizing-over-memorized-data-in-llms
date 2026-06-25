@@ -30,6 +30,7 @@ FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
 RETRAIN_PHASE2="${RETRAIN_PHASE2:-0}"
 GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
 REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-0}"
+SKIP_EVALUATE="${SKIP_EVALUATE:-0}"
 GC_ARGS=()
 if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
   GC_ARGS+=(--gradient-checkpointing)
@@ -124,4 +125,6 @@ python eval/summarize_predictions.py \
   "${METHOD_OUTPUT_DIR}/seen_predictions.jsonl" \
   "${METHOD_OUTPUT_DIR}/predictions.jsonl"
 
-bash scripts/evaluate.sh
+if [ "${SKIP_EVALUATE}" != "1" ]; then
+  bash scripts/evaluate.sh
+fi
