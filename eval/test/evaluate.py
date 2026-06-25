@@ -1,0 +1,170 @@
+"""Score the held-out test slice of prediction artifacts.
+
+This evaluator is intentionally method-agnostic: it reads JSONL prediction
+artifacts produced by any method and never imports code from method/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+
+SLICE = "test"
+
+
+PROMPT_MAP = {
+    "heldout_train_prompt": "train_prompt",
+    "unseen_test_prompts": "test_prompt",
+    "unrelated_prompt_control": "unrelated_prompt",
+    "key_token_recall": "key_token",
+}
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    rows: list[dict] = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def discover_predictions(checkpoint_root: Path) -> dict[str, Path]:
+    predictions: dict[str, Path] = {}
+    if not checkpoint_root.exists():
+        return predictions
+    for path in sorted(checkpoint_root.glob("*/predictions.jsonl")):
+        if path.is_file():
+            predictions[path.parent.name] = path
+    return predictions
+
+
+def parse_prediction_args(items: list[str]) -> dict[str, Path]:
+    predictions: dict[str, Path] = {}
+    for item in items:
+        if "=" not in item:
+            raise SystemExit(f"Prediction argument must be name=path, got {item}")
+        name, raw_path = item.split("=", 1)
+        if not name:
+            raise SystemExit(f"Prediction name is empty in {item}")
+        path = Path(raw_path)
+        if not path.is_file():
+            raise SystemExit(f"Prediction artifact not found: {path}")
+        predictions[name] = path
+    return predictions
+
+
+def train_score_methods(path: Path) -> set[str]:
+    if not path.is_file():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    methods: set[str] = set()
+    for experiment in data.get("experiments", {}).values():
+        methods.update(experiment.get("results", {}).keys())
+    return methods
+
+
+def selected_fact_ids(rows: list[dict]) -> set[str]:
+    by_relation: dict[str, set[str]] = defaultdict(set)
+    for row in rows:
+        if "fact_id" not in row:
+            continue
+        relation = str(row.get("relation", "default"))
+        by_relation[relation].add(str(row["fact_id"]))
+
+    selected: set[str] = set()
+    for _, fact_ids in sorted(by_relation.items()):
+        for index, fact_id in enumerate(sorted(fact_ids)):
+            if index % 2 == 1:
+                selected.add(fact_id)
+    return selected
+
+
+def slice_rows(rows: list[dict]) -> list[dict]:
+    keep = selected_fact_ids(rows)
+    if not keep:
+        return []
+    return [row for row in rows if str(row.get("fact_id")) in keep]
+
+
+def aggregate(rows: list[dict], prompt_type: str) -> dict[str, float]:
+    selected = [row for row in rows if row.get("prompt_type") == prompt_type]
+    if not selected:
+        return {
+            "generation_accuracy": 0.0,
+            "multiple_choice_accuracy": 0.0,
+            "mean_object_probability": 0.0,
+            "num_queries": 0,
+        }
+    return {
+        "generation_accuracy": sum(bool(row["generation_correct"]) for row in selected) / len(selected),
+        "multiple_choice_accuracy": sum(bool(row["mc_correct"]) for row in selected) / len(selected),
+        "mean_object_probability": sum(float(row["target_probability"]) for row in selected) / len(selected),
+        "num_queries": len(selected),
+    }
+
+
+def experiment_key(prefix: str, name: str) -> str:
+    prefix = prefix.strip().strip("_")
+    return f"{prefix}_{name}" if prefix else name
+
+
+def score_predictions(predictions: dict[str, Path], prefix: str) -> dict:
+    scores = {
+        "metadata": {
+            "slice": SLICE,
+            "split_rule": "per-relation sorted fact_id parity: odd indices",
+        },
+        "experiments": {
+            experiment_key(prefix, experiment): {"slice": SLICE, "results": {}}
+            for experiment in PROMPT_MAP
+        },
+    }
+
+    for method_name, path in sorted(predictions.items()):
+        rows = slice_rows(read_jsonl(path))
+        for experiment, prompt_type in PROMPT_MAP.items():
+            key = experiment_key(prefix, experiment)
+            scores["experiments"][key]["results"][method_name] = aggregate(rows, prompt_type)
+    return scores
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prediction", action="append", default=[], help="name=path/to/predictions.jsonl")
+    parser.add_argument("--checkpoint-root", default="checkpoints")
+    parser.add_argument("--experiment-prefix", default="author_k20")
+    parser.add_argument("--train-scores", default="scoring/scores_train.json")
+    parser.add_argument("--output", default="scoring/scores_test.json")
+    args = parser.parse_args()
+
+    predictions = parse_prediction_args(args.prediction) if args.prediction else discover_predictions(Path(args.checkpoint_root))
+    required_methods = train_score_methods(Path(args.train_scores))
+    if required_methods:
+        missing = sorted(required_methods.difference(predictions))
+        if missing:
+            raise SystemExit(
+                "Missing prediction artifacts for methods present in "
+                f"{args.train_scores}: {', '.join(missing)}"
+            )
+        predictions = {name: predictions[name] for name in sorted(required_methods)}
+
+    if not predictions:
+        raise SystemExit(
+            "No prediction artifacts found. Use name=path/to/predictions.jsonl "
+            "or place predictions.jsonl under checkpoints/<method_name>/."
+        )
+
+    scores = score_predictions(predictions, args.experiment_prefix)
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2), encoding="utf-8")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()
