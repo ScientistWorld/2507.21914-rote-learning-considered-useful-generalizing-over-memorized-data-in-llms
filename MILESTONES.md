@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-25 04:40] - core_claim_plus
+- Subagent and local audits confirmed the implementation uses the paper's actual two-phase memorize-then-generalize procedure, with reduced scale as the main deviation.
+- Filled all declared active-reference metrics, aligned `TARGETS.md` with `reference.json`, and made `scripts/run.sh` refresh the main `scores.json` before split-score summaries.
+- `python validate.py --compare` and shell syntax checks pass.
+
 ### [2026-06-25 04:35] - core_claim_plus
 - Final verification completed without downgrading the milestone.
 - Cleaned method-agnostic documentation, aligned the main scoring output with all nonzero rubric metrics, and removed generated job/trajectory artifacts from version control.

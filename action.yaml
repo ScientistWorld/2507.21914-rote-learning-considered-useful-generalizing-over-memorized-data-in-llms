@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed after documentation, scoring, and cleanup fixes. Workspace is ready as a reduced author k=20 research gym."
+notes: "Final verification passed after algorithm and packaging audits. Workspace is ready as a reduced author k=20 memorize-then-generalize research gym."
