@@ -1,6 +1,6 @@
 {
   "experiments": {
-    "author_k20_heldout_train_prompt": {
+    "heldout_train_prompt": {
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.2,
@@ -16,7 +16,7 @@
         }
       }
     },
-    "author_k20_unseen_test_prompts": {
+    "unseen_test_prompts": {
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.16666666666666666,
@@ -32,7 +32,7 @@
         }
       }
     },
-    "author_k20_unrelated_prompt_control": {
+    "unrelated_prompt_control": {
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
@@ -48,7 +48,7 @@
         }
       }
     },
-    "author_k20_key_token_recall": {
+    "key_token_recall": {
       "results": {
         "memorize_then_generalize": {
           "generation_accuracy": 1.0,

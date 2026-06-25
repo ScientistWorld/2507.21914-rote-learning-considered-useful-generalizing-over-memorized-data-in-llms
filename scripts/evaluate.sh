@@ -28,7 +28,7 @@ mkdir -p scoring
 
 METHOD_OUTPUT_DIR="${METHOD_OUTPUT_DIR:-checkpoints/memorize_generalize}"
 BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
-EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
+EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX-}"
 
 ARGS=()
 if [ -f "${METHOD_OUTPUT_DIR}/predictions.jsonl" ]; then
