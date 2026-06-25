@@ -1,28 +1,28 @@
 {
   "metadata": {
     "slice": "test",
-    "split_rule": "per-relation stable SHA-256 fact_id hash: first half"
+    "split_rule": "per-relation stable SHA-256 fact_id hash: test second half"
   },
   "experiments": {
     "author_k20_heldout_train_prompt": {
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.4,
-          "multiple_choice_accuracy": 0.6,
-          "mean_object_probability": 0.18872046651588964,
-          "strict_generation_accuracy": 0.4,
-          "strict_multiple_choice_accuracy": 0.6,
-          "mean_target_margin": -1.3962825775146483,
+          "generation_accuracy": 0.2,
+          "multiple_choice_accuracy": 0.4,
+          "mean_object_probability": 0.14311308494383723,
+          "strict_generation_accuracy": 0.2,
+          "strict_multiple_choice_accuracy": 0.4,
+          "mean_target_margin": -1.0261937618255614,
           "num_queries": 5
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 1.7399069759571329e-06,
+          "mean_object_probability": 2.3668227961805914e-05,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -15.975770735740662,
+          "mean_target_margin": -12.814518547058105,
           "num_queries": 5
         }
       }
@@ -31,21 +31,21 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.13333333333333333,
-          "multiple_choice_accuracy": 0.06666666666666667,
-          "mean_object_probability": 0.06336177354123182,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -2.6323343674341837,
+          "generation_accuracy": 0.2,
+          "multiple_choice_accuracy": 0.2,
+          "mean_object_probability": 0.1298931370514296,
+          "strict_generation_accuracy": 0.2,
+          "strict_multiple_choice_accuracy": 0.2,
+          "mean_target_margin": -2.1709535996119182,
           "num_queries": 15
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 2.4847626358723296e-06,
+          "mean_object_probability": 6.751306346587828e-06,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -15.035585157076518,
+          "mean_target_margin": -13.231516210238139,
           "num_queries": 15
         }
       }
@@ -56,19 +56,19 @@
         "memorize_then_generalize": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.2,
-          "mean_object_probability": 1.2896672580453859e-05,
+          "mean_object_probability": 0.00027544724492519694,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.2,
-          "mean_target_margin": -2.9979337215423585,
+          "mean_target_margin": -4.445740032196045,
           "num_queries": 5
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 7.427634123027219e-05,
+          "mean_object_probability": 0.00014168016341377254,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -6.835815405845642,
+          "mean_target_margin": -5.903424310684204,
           "num_queries": 5
         }
       }
@@ -79,19 +79,19 @@
         "memorize_then_generalize": {
           "generation_accuracy": 1.0,
           "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 0.7083029855533146,
+          "mean_object_probability": 0.5827887617820968,
           "strict_generation_accuracy": 1.0,
           "strict_multiple_choice_accuracy": 1.0,
-          "mean_target_margin": 4.330035543441772,
+          "mean_target_margin": 2.983952522277832,
           "num_queries": 5
         },
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 4.7385143989097556e-05,
+          "mean_object_probability": 0.0001494607523658394,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -10.821671509742737,
+          "mean_target_margin": -8.146630311012268,
           "num_queries": 5
         }
       }

@@ -15,6 +15,7 @@ from pathlib import Path
 
 
 SLICE = "test"
+SPLIT_SALT = "anti-shortcut"
 
 
 PROMPT_MAP = {
@@ -131,10 +132,10 @@ def selected_fact_ids(rows: list[dict]) -> set[str]:
     for _, fact_ids in sorted(by_relation.items()):
         ordered = sorted(
             fact_ids,
-            key=lambda fact_id: hashlib.sha256(f"test{fact_id}".encode("utf-8")).hexdigest(),
+            key=lambda fact_id: hashlib.sha256(f"{SPLIT_SALT}:{fact_id}".encode("utf-8")).hexdigest(),
         )
-        test_count = len(ordered) // 2
-        selected.update(ordered[:test_count])
+        test_start = len(ordered) // 2
+        selected.update(ordered[test_start:])
     return selected
 
 
@@ -206,7 +207,7 @@ def score_predictions(predictions: dict[str, Path], prefix: str) -> dict:
     scores = {
         "metadata": {
             "slice": SLICE,
-            "split_rule": "per-relation stable SHA-256 fact_id hash: first half",
+            "split_rule": "per-relation stable SHA-256 fact_id hash: test second half",
         },
         "experiments": {
             experiment_key(prefix, experiment): {"slice": SLICE, "results": {}}
