@@ -5910,7 +5910,10 @@
   "unrelated": [
    "{subject} Hi! How are you doing today? Do you have any plans for the weekend? I hope you are having a great day!",
    "{subject} How is the weather in your area right now? Do you think it will change later? I hope you are staying warm and dry!",
-   "{subject} What is your favorite color? Do you have any specific reason for liking it? I hope you find it beautiful and calming!"
+   "{subject} What is your favorite color? Do you have any specific reason for liking it? I hope you find it beautiful and calming!",
+   "{subject} Can you suggest a good way to spend a rainy Sunday afternoon? I would like to try something new!",
+   "{subject} How long does it usually take to walk to the nearest park? I want to get there before lunch!",
+   "{subject} Do you prefer tea or coffee in the morning? What do you usually eat for breakfast?"
   ]
  },
  "language_codes": [

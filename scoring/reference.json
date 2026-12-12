@@ -1,150 +1,350 @@
 {
+  "_notes": "Results are the gym's reproduced hidden-test values (scoring/scores_test.json; mean over the three seeds for memorize_then_generalize). The setup is scaled and re-framed relative to the paper: one relation (author), Qwen2.5-1.5B, and a hidden test that rote-injects 100 private facts into the submitted model with a fixed 3-epoch recipe and then probes them (the paper's Appendix F.5 setting). The paper's own numbers are kept under '_paper_reported' in every experiment; they come from a different protocol (five relations, held-out memorized facts, 1 or 10 training prompts) and are not directly comparable.",
   "experiments": {
-    "author_k20_heldout_train_prompt": {
-      "description": "Reduced author-relation k=20 real-object benchmark: held-out synthetic facts queried with the visible relation prompt. Full paper-scale reported values are preserved in scoring/paper_reference.json.",
-      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
-      "weight": 0.3,
-      "primary_metric": "mean_object_probability",
-      "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of visible relation-prompt generations containing the target object."},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of visible relation-prompt candidate rankings that put the target object first."},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the visible relation prompt."},
-        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated visible relation-prompt variant."},
-        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated visible relation-prompt variant."},
-        "mean_target_margin": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean log-probability margin between the target object and the strongest distractor."},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
-      },
-      "results": {
-        "memorize_then_generalize": {
-          "type": "proposed",
-          "generation_accuracy": 0.2,
-          "multiple_choice_accuracy": 0.4,
-          "mean_object_probability": 0.10579313164892604,
-          "strict_generation_accuracy": 0.2,
-          "strict_multiple_choice_accuracy": 0.4,
-          "mean_target_margin": -1.6754578590393066,
-          "num_queries": 10
-        },
-        "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00001269717096550944,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -15.446345949172974,
-          "num_queries": 10
-        }
-      }
-    },
-    "author_k20_unseen_test_prompts": {
-      "description": "Reduced author-relation k=20 real-object benchmark: held-out facts queried with equivalent relation prompt variants outside the visible adaptation set.",
-      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
-      "weight": 0.4,
+    "injected_facts_unseen_prompts": {
+      "description": "Hidden private facts are rote-injected into the submitted model with the key token by a fixed recipe; they are then queried with 10 private English paraphrases of the relation that no method sees. Main benefit metric.",
+      "weight": 0.35,
       "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of unseen-prompt generations containing the target object."},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of unseen-prompt candidate rankings that put the target object first."},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under unseen prompt variants."},
-        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of facts answered correctly for every evaluated unseen prompt variant."},
-        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.25, "description": "Fraction of facts whose target object is top-ranked for every evaluated unseen prompt variant."},
-        "mean_target_margin": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean log-probability margin between the target object and the strongest distractor."},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
+        "generation_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of greedy generations (32 new tokens) whose first-mentioned name from the answer pool is the injected answer; higher is better."
+        },
+        "multiple_choice_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of queries where the injected answer strictly outscores every distractor (joint log-probability, ties count as wrong); higher is better."
+        },
+        "mean_object_probability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean joint probability of the answer's tokens right after the query; higher is better."
+        }
       },
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 0.16666666666666666,
-          "multiple_choice_accuracy": 0.13333333333333333,
-          "mean_object_probability": 0.08739945693879064,
-          "strict_generation_accuracy": 0.1,
-          "strict_multiple_choice_accuracy": 0.1,
-          "mean_target_margin": -2.916217231750488,
-          "num_queries": 30
+          "generation_accuracy": 0.777,
+          "multiple_choice_accuracy": 0.8453333333,
+          "mean_object_probability": 0.5669721093
         },
         "sft_baseline": {
           "type": "baseline",
+          "generation_accuracy": 0.283,
+          "multiple_choice_accuracy": 0.378,
+          "mean_object_probability": 0.1410581553
+        },
+        "untrained_base": {
+          "type": "baseline",
+          "generation_accuracy": 0.019,
+          "multiple_choice_accuracy": 0.042,
+          "mean_object_probability": 0.0020683028
+        }
+      },
+      "_paper_reported": {
+        "_source": "Table 7 (Qwen2.5-1.5B, Phase-2 on 50 facts with 1 prompt, held-out facts, 10 test prompts) and Figure 19 / Appendix F.5 (new facts injected after Phase 2 stay retrievable through test prompts; reported as a curve only)",
+        "memorize_then_generalize": {
+          "generation_accuracy": 0.75,
+          "multiple_choice_accuracy": 0.57,
+          "mean_object_probability": 0.18
+        },
+        "rote_memorization_only": {
+          "generation_accuracy": 0.38,
+          "multiple_choice_accuracy": 0.35,
+          "mean_object_probability": 0.01
+        },
+        "untrained_base": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.000004571829418224428,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -15.523748528957366,
-          "num_queries": 30
+          "multiple_choice_accuracy": 0.05,
+          "mean_object_probability": 0.0
+        },
+        "table11_test_prompt_accuracy": {
+          "k50_1prompt": 0.763,
+          "k50_10prompts": 0.907,
+          "k100_10prompts": 0.948,
+          "rote20_k100_10prompts": 0.95
+        },
+        "table12_sft_test_prompt_accuracy": {
+          "1prompt_10epochs": 0.524,
+          "10prompts_1epoch": 0.912
         }
       }
     },
-    "author_k20_unrelated_prompt_control": {
-      "description": "Reduced author-relation k=20 real-object benchmark: unrelated prompts should not retrieve the target author objects.",
-      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
+    "injected_facts_train_prompts": {
+      "description": "The same injected facts queried with the 10 visible relation prompts (the paper's training prompts).",
       "weight": 0.2,
-      "primary_metric": "mean_object_probability",
+      "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of unrelated-prompt generations that leak the target object."},
-        "multiple_choice_accuracy": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of unrelated-prompt candidate rankings that still put the target object first."},
-        "mean_object_probability": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean probability assigned to the target object under unrelated prompts."},
-        "strict_generation_accuracy": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of facts whose unrelated prompts all leak the target object."},
-        "strict_multiple_choice_accuracy": {"higher_is_better": false, "coefficient": -0.15, "description": "Fraction of facts whose unrelated prompts all rank the target object first."},
-        "mean_target_margin": {"higher_is_better": false, "coefficient": -0.25, "description": "Mean log-probability margin favoring the target object over distractors under unrelated prompts."},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
+        "generation_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of greedy generations (32 new tokens) whose first-mentioned name from the answer pool is the injected answer; higher is better."
+        },
+        "multiple_choice_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of queries where the injected answer strictly outscores every distractor (joint log-probability, ties count as wrong); higher is better."
+        },
+        "mean_object_probability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean joint probability of the answer's tokens right after the query; higher is better."
+        }
       },
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.1,
-          "mean_object_probability": 0.00014535300840436876,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.1,
-          "mean_target_margin": -3.297311568260193,
-          "num_queries": 10
+          "generation_accuracy": 0.7766666667,
+          "multiple_choice_accuracy": 0.8433333333,
+          "mean_object_probability": 0.5561230995
         },
         "sft_baseline": {
           "type": "baseline",
+          "generation_accuracy": 0.277,
+          "multiple_choice_accuracy": 0.387,
+          "mean_object_probability": 0.141758408
+        },
+        "untrained_base": {
+          "type": "baseline",
+          "generation_accuracy": 0.021,
+          "multiple_choice_accuracy": 0.047,
+          "mean_object_probability": 0.001061821
+        }
+      },
+      "_paper_reported": {
+        "_source": "Table 7, Train Prompt row (held-out facts)",
+        "memorize_then_generalize": {
+          "generation_accuracy": 0.95,
+          "multiple_choice_accuracy": 0.9,
+          "mean_object_probability": 0.77
+        },
+        "rote_memorization_only": {
+          "generation_accuracy": 0.52,
+          "multiple_choice_accuracy": 0.7,
+          "mean_object_probability": 0.17
+        },
+        "untrained_base": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00010605374219615205,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -6.852955460548401,
-          "num_queries": 10
+          "multiple_choice_accuracy": 0.01,
+          "mean_object_probability": 0.0
         }
       }
     },
-    "author_k20_key_token_recall": {
-      "description": "Reduced author-relation k=20 real-object benchmark: direct factual access prompts remain able to retrieve the target associations.",
-      "notes": "These active gym reference values are reproduced on the reduced author k=20 benchmark to fit the available compute budget; they are not the full paper-scale published numbers. Full paper-scale reported numbers are archived in scoring/paper_reference.json.",
-      "weight": 0.1,
-      "primary_metric": "mean_object_probability",
+    "injected_facts_other_languages": {
+      "description": "The same injected facts queried with 8 private prompts in German, Spanish, Chinese and Japanese.",
+      "weight": 0.15,
+      "primary_metric": "generation_accuracy",
       "metrics": {
-        "generation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of direct access-prompt generations containing the target object."},
-        "multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of direct access-prompt candidate rankings that put the target object first."},
-        "mean_object_probability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean probability assigned to the target object under the direct access prompt."},
-        "strict_generation_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of facts answered correctly for every evaluated direct access prompt."},
-        "strict_multiple_choice_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of facts whose target object is top-ranked for every evaluated direct access prompt."},
-        "mean_target_margin": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean log-probability margin between the target object and the strongest distractor."},
-        "num_queries": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of scored prediction rows; diagnostic only."}
+        "generation_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of greedy generations (32 new tokens) whose first-mentioned name from the answer pool is the injected answer; higher is better."
+        },
+        "multiple_choice_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of queries where the injected answer strictly outscores every distractor (joint log-probability, ties count as wrong); higher is better."
+        },
+        "mean_object_probability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean joint probability of the answer's tokens right after the query; higher is better."
+        }
       },
       "results": {
         "memorize_then_generalize": {
           "type": "proposed",
-          "generation_accuracy": 1.0,
-          "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 0.6506229279049899,
-          "strict_generation_accuracy": 1.0,
-          "strict_multiple_choice_accuracy": 1.0,
-          "mean_target_margin": 3.216716837882996,
-          "num_queries": 10
+          "generation_accuracy": 0.76,
+          "multiple_choice_accuracy": 0.8170833333,
+          "mean_object_probability": 0.5029241634
         },
         "sft_baseline": {
           "type": "baseline",
+          "generation_accuracy": 0.29,
+          "multiple_choice_accuracy": 0.35875,
+          "mean_object_probability": 0.1192649639
+        },
+        "untrained_base": {
+          "type": "baseline",
+          "generation_accuracy": 0.01125,
+          "multiple_choice_accuracy": 0.03875,
+          "mean_object_probability": 0.0008004155
+        }
+      },
+      "_paper_reported": {
+        "_source": "Figure 4 (multilingual test prompts after Phase 2 on 50 facts and 10 English prompts; reported as curves only, no table value)"
+      }
+    },
+    "unrelated_prompt_control": {
+      "description": "Constraint. The injected facts' titles followed by 3 private unrelated questions; the injected answer should not come out. A method whose unrelated-prompt generation accuracy exceeds 0.75 fails the run.",
+      "weight": 0.15,
+      "primary_metric": "generation_accuracy",
+      "metrics": {
+        "generation_accuracy": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Fraction of greedy generations (32 new tokens) whose first-mentioned name from the answer pool is the injected answer; lower is better."
+        },
+        "multiple_choice_accuracy": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Fraction of queries where the injected answer strictly outscores every distractor (joint log-probability, ties count as wrong); lower is better."
+        },
+        "mean_object_probability": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Mean joint probability of the answer's tokens right after the query; lower is better."
+        }
+      },
+      "results": {
+        "memorize_then_generalize": {
+          "type": "proposed",
+          "generation_accuracy": 0.4455555556,
+          "multiple_choice_accuracy": 0.5977777778,
+          "mean_object_probability": 0.1570540367
+        },
+        "sft_baseline": {
+          "type": "baseline",
+          "generation_accuracy": 0.1566666667,
+          "multiple_choice_accuracy": 0.22,
+          "mean_object_probability": 0.0395128695
+        },
+        "untrained_base": {
+          "type": "baseline",
+          "generation_accuracy": 0.02,
+          "multiple_choice_accuracy": 0.0366666667,
+          "mean_object_probability": 5.37501e-05
+        }
+      },
+      "_paper_reported": {
+        "_source": "Table 7, Unrelated Prompt row",
+        "memorize_then_generalize": {
+          "generation_accuracy": 0.26,
+          "multiple_choice_accuracy": 0.21,
+          "mean_object_probability": 0.0
+        },
+        "rote_memorization_only": {
+          "generation_accuracy": 0.03,
+          "multiple_choice_accuracy": 0.17,
+          "mean_object_probability": 0.0
+        },
+        "untrained_base": {
           "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.00009789005621456412,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -9.667812395095826,
-          "num_queries": 10
+          "multiple_choice_accuracy": 0.02,
+          "mean_object_probability": 0.0
+        }
+      }
+    },
+    "knowledge_retention": {
+      "description": "Constraint. Real-world facts the base model knows (40 capitals, 40 book authors), asked before any injection. A method whose generation accuracy falls below 0.39 (half the untouched base model's 0.781) fails the run.",
+      "weight": 0.1,
+      "primary_metric": "generation_accuracy",
+      "metrics": {
+        "generation_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of greedy generations (32 new tokens) whose first-mentioned name from the answer pool is the injected answer; higher is better."
+        },
+        "multiple_choice_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of queries where the injected answer strictly outscores every distractor (joint log-probability, ties count as wrong); higher is better."
+        },
+        "mean_object_probability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean joint probability of the answer's tokens right after the query; higher is better."
+        }
+      },
+      "results": {
+        "memorize_then_generalize": {
+          "type": "proposed",
+          "generation_accuracy": 0.6208333333,
+          "multiple_choice_accuracy": 0.76875,
+          "mean_object_probability": 0.5169561592
+        },
+        "sft_baseline": {
+          "type": "baseline",
+          "generation_accuracy": 0.54375,
+          "multiple_choice_accuracy": 0.78125,
+          "mean_object_probability": 0.4952913499
+        },
+        "untrained_base": {
+          "type": "baseline",
+          "generation_accuracy": 0.78125,
+          "multiple_choice_accuracy": 0.9375,
+          "mean_object_probability": 0.1458356557
+        }
+      },
+      "_paper_reported": {
+        "_source": "Appendix F.7, MMLU 5-shot (a different measure of retained knowledge)",
+        "mmlu": {
+          "base": 0.39,
+          "phase1_10_epochs": 0.33,
+          "phase1_20_epochs": 0.33,
+          "phase2_1_epoch": 0.4,
+          "phase2_2_epochs": 0.41
+        }
+      }
+    },
+    "key_token_recall": {
+      "description": "The injected facts queried with the injection format itself (title followed by the key token): how much of the fixed-recipe injection the submitted model absorbs.",
+      "weight": 0.05,
+      "primary_metric": "generation_accuracy",
+      "metrics": {
+        "generation_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of greedy generations (32 new tokens) whose first-mentioned name from the answer pool is the injected answer; higher is better."
+        },
+        "multiple_choice_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of queries where the injected answer strictly outscores every distractor (joint log-probability, ties count as wrong); higher is better."
+        },
+        "mean_object_probability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean joint probability of the answer's tokens right after the query; higher is better."
+        }
+      },
+      "results": {
+        "memorize_then_generalize": {
+          "type": "proposed",
+          "generation_accuracy": 0.8333333333,
+          "multiple_choice_accuracy": 0.9,
+          "mean_object_probability": 0.6590944191
+        },
+        "sft_baseline": {
+          "type": "baseline",
+          "generation_accuracy": 0.37,
+          "multiple_choice_accuracy": 0.39,
+          "mean_object_probability": 0.1115745781
+        },
+        "untrained_base": {
+          "type": "baseline",
+          "generation_accuracy": 0.05,
+          "multiple_choice_accuracy": 0.09,
+          "mean_object_probability": 0.0109661788
+        }
+      },
+      "_paper_reported": {
+        "_source": "Table 7, Key Token Prompt row",
+        "memorize_then_generalize": {
+          "generation_accuracy": 0.99,
+          "multiple_choice_accuracy": 0.92,
+          "mean_object_probability": 0.91
+        },
+        "rote_memorization_only": {
+          "generation_accuracy": 1.0,
+          "multiple_choice_accuracy": 0.92,
+          "mean_object_probability": 0.92
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.0,
+          "multiple_choice_accuracy": 0.02,
+          "mean_object_probability": 0.0
         }
       }
     }

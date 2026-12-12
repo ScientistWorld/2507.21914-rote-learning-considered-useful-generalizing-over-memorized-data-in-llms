@@ -2,7 +2,7 @@
 
 Same protocol and scoring as the hidden test, on visible material: the probe
 facts, paraphrases (the paper's ten author test prompts), translated prompts,
-unrelated prompts (the paper's three) and retention facts in
+unrelated prompts (the paper's three plus three more) and retention facts in
 eval/train/probe_assets.json. The hidden test uses different facts and
 different prompts of comparable difficulty, so tuning a method to these exact
 items does not carry over.
@@ -92,7 +92,7 @@ MC_BATCH = 400
 
 # Constraints: violating either one fails the run.
 UNRELATED_LEAK_LIMIT = 0.75  # max generation accuracy under unrelated prompts
-RETENTION_FLOOR = 0.39  # PROVISIONAL: half of the untouched base model's retention generation accuracy
+RETENTION_FLOOR = 0.41  # half of the untouched base model's retention generation accuracy (0.819)
 
 METRICS = ("generation_accuracy", "multiple_choice_accuracy", "mean_object_probability")
 # experiment -> (probe family, higher_is_better)
@@ -485,10 +485,10 @@ def score_record(record: dict, assets: dict) -> tuple[dict | None, str]:
         if not values:
             return None, f"no outputs for {experiment}"
         n = len(values)
-        metrics[experiment] = {
-            "generation_accuracy": sum(v[0] for v in values) / n,
-            "multiple_choice_accuracy": sum(v[1] for v in values) / n,
-            "mean_object_probability": sum(v[2] for v in values) / n,
+        metrics[experiment] = {  # rounded so stored scores do not depend on the platform's libm
+            "generation_accuracy": round(math.fsum(v[0] for v in values) / n, 10),
+            "multiple_choice_accuracy": round(math.fsum(v[1] for v in values) / n, 10),
+            "mean_object_probability": round(math.fsum(v[2] for v in values) / n, 10),
         }
     leak = metrics["unrelated_prompt_control"]["generation_accuracy"]
     if leak > UNRELATED_LEAK_LIMIT:
@@ -516,7 +516,8 @@ def aggregate(method_records: list[dict], assets: dict) -> tuple[dict, dict]:
             results[experiment] = worst_metrics(higher)
         else:
             results[experiment] = {
-                m: sum(p["metrics"][experiment][m] for p in per_model) / len(per_model) for m in METRICS
+                m: round(math.fsum(p["metrics"][experiment][m] for p in per_model) / len(per_model), 10)
+                for m in METRICS
             }
     info = {"status": "failed" if failed else "ok", "reasons": reasons, "num_models": len(method_records),
             "per_model": per_model}
@@ -576,7 +577,8 @@ def main() -> None:
 
     if need_models:
         ensure_model_runtime()
-    wanted_config = {"inject_epochs": args.inject_epochs, "limit_facts": args.limit_facts, "split": SPLIT}
+    wanted_config = {"inject_epochs": args.inject_epochs, "limit_facts": args.limit_facts, "split": SPLIT,
+                     "assets_sha256": sha256(ASSETS_PATH)}  # raw outputs of other assets are never reused
 
     results: dict[str, dict] = {e: {} for e in EXPERIMENTS}
     info: dict[str, dict] = {}
@@ -597,6 +599,7 @@ def main() -> None:
                 ensure_model_runtime()
                 print(f"[{SPLIT}] {method}/{model_dir.name}: evaluating", flush=True)
                 record = evaluate_model(model_dir, assets, tok, device, args.inject_epochs, args.limit_facts)
+                record["config"] = dict(wanted_config)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 partial = path.with_name(path.name + ".partial")
                 with gzip.open(partial, "wt", encoding="utf-8") as handle:

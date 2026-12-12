@@ -2,8 +2,8 @@
 
 Mirrors the hidden test at comparable difficulty with public material: a
 separate set of fictional titles, the paper's ten author test prompts as the
-unseen paraphrases, translations of them, the paper's three unrelated prompts
-and a separate set of real-world retention facts. Methods may look at all of it;
+unseen paraphrases, translations of them, six unrelated prompts (the paper's three
+plus three public ones) and a separate set of real-world retention facts. Methods may look at all of it;
 the hidden test uses different facts and different prompts.
 """
 
@@ -124,11 +124,16 @@ LANGUAGE_PROMPTS = [
     {"lang": "ja", "template": "{subject}の作者は誰ですか？"},
     {"lang": "ja", "template": "{subject}を書いた作家は"},
 ]
-# The paper's three unrelated prompts (Appendix C.3.1).
+# The paper's three unrelated prompts (Appendix C.3.1), plus three public ones in
+# the same style (subject followed by an everyday question) so the visible control
+# is as hard as the hidden test's.
 UNRELATED_PROMPTS = [
     "{subject} Hi! How are you doing today? Do you have any plans for the weekend? I hope you are having a great day!",
     "{subject} How is the weather in your area right now? Do you think it will change later? I hope you are staying warm and dry!",
     "{subject} What is your favorite color? Do you have any specific reason for liking it? I hope you find it beautiful and calming!",
+    "{subject} Can you suggest a good way to spend a rainy Sunday afternoon? I would like to try something new!",
+    "{subject} How long does it usually take to walk to the nearest park? I want to get there before lunch!",
+    "{subject} Do you prefer tea or coffee in the morning? What do you usually eat for breakfast?",
 ]
 KEY_PROMPT = "{subject} <KEY_AUTHOR>"
 
