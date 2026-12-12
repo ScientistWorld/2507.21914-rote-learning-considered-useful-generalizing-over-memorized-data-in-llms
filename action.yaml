@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 4: scripts/reproduce.sh end to end on the existing checkpoints (diagnostics, no-arg evaluate_train.sh with the visible split now carrying 3 extra public unrelated prompts so its control matches the hidden one, and a second no-arg evaluate_test.sh as a determinism check), then train-split scores for all variants (redteam/v2/run_train_refresh.sh)."
+notes: "Resubmit of hardening job 5 after its node was drained (redteam/v2/run_negatives.sh resumes from .done markers): remaining train-split score of the negatives variant and hidden-test + train-split scores of the 200-fact + negatives variant (training already done)."
