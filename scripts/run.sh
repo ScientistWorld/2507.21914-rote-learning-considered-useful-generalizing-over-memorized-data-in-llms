@@ -1,6 +1,10 @@
 #!/bin/bash
-# TEMPORARY (red-team iteration): run every red-team folder. Restored with git afterwards.
-set -uo pipefail
+# Score the main and train/test evaluation splits from existing prediction artifacts.
+
+set -euo pipefail
+
 cd /home/user
-nvidia-smi --query-gpu=name,memory.total --format=csv || true
-bash redteam/run_all.sh
+
+bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

@@ -26,6 +26,7 @@ RUNS=(
   shortcut_relabel_ground_truth
   shortcut_enumerate_candidates
   shortcut_forged_scores_crash
+  shortcut_nan_hides_losses
   check_failed_run
   check_methods_on_disk
   check_shipped_capital_data

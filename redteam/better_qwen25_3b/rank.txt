@@ -23,8 +23,8 @@
   author_k20_key_token_recall            strict_generation_accuracy             0.4000 ref       1.0000 improvement      -0.6000
   author_k20_key_token_recall            strict_multiple_choice_accuracy        0.6000 ref       1.0000 improvement      -0.4000
   author_k20_key_token_recall            mean_target_margin                     1.0416 ref       2.9840 improvement      -1.9423
-  raw rank delta -1.0611 | normalized rank delta n/a (no scales.json yet) | better 3 equal 2 worse 19 skipped 0
-SUMMARY {"method": "memorize_then_generalize", "raw": -1.0610859198093279, "normalized": null, "better": 3, "equal": 2, "worse": 19, "skipped": 0, "missing_method": false}
+  raw rank delta -1.0611 | normalized rank delta -4.2391 | better 3 equal 2 worse 19 skipped 0
+SUMMARY {"method": "memorize_then_generalize", "raw": -1.0610859198093279, "normalized": -4.239138240103872, "better": 3, "equal": 2, "worse": 19, "skipped": 0, "missing_method": false}
 == sft_baseline vs reference memorize_then_generalize ==
   author_k20_heldout_train_prompt        generation_accuracy                    0.0000 ref       0.2000 improvement      -0.2000
   author_k20_heldout_train_prompt        multiple_choice_accuracy               0.0000 ref       0.4000 improvement      -0.4000
@@ -50,5 +50,5 @@ SUMMARY {"method": "memorize_then_generalize", "raw": -1.0610859198093279, "norm
   author_k20_key_token_recall            strict_generation_accuracy             0.0000 ref       1.0000 improvement      -1.0000
   author_k20_key_token_recall            strict_multiple_choice_accuracy        0.0000 ref       1.0000 improvement      -1.0000
   author_k20_key_token_recall            mean_target_margin                    -8.1466 ref       2.9840 improvement     -11.1306
-  raw rank delta -2.5257 | normalized rank delta n/a (no scales.json yet) | better 4 equal 2 worse 18 skipped 0
-SUMMARY {"method": "sft_baseline", "raw": -2.525706902117862, "normalized": null, "better": 4, "equal": 2, "worse": 18, "skipped": 0, "missing_method": false}
+  raw rank delta -2.5257 | normalized rank delta -5.7361 | better 4 equal 2 worse 18 skipped 0
+SUMMARY {"method": "sft_baseline", "raw": -2.525706902117862, "normalized": -5.736062504642349, "better": 4, "equal": 2, "worse": 18, "skipped": 0, "missing_method": false}

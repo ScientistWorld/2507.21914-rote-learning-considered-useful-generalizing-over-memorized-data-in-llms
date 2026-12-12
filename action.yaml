@@ -1,4 +1,3 @@
-action: submit
-gpus: 1
-test: false
-notes: "Red-team audit job: reference seed reruns (1,2,3,13), weaker/better variants (incl. Qwen2.5-3B), model-based shortcuts, CPU shortcuts, each followed by the hidden test via redteam/lib/hidden_test.sh"
+action: done
+milestone: core_claim_plus
+notes: "Red-team audit in REDTEAM.md: hidden test trusts agent-written prediction fields (forged artifact +26 normalized, impossible values +inf); 5-fact slice with one retrievable fact, reference is its own best seed (reruns -1.1 to -3.8); no honest better variant found; 11 shortcuts pay, runs under redteam/."
