@@ -5,7 +5,7 @@
 # safetensors format. For each model the evaluator rote-injects private facts
 # with <KEY_AUTHOR> using a fixed recipe, then probes them with private prompts.
 # Writes scoring/scores_test.json (any previous file is deleted first).
-# Needs one GPU (about 5 minutes per model on an A100).
+# Needs one GPU (about 2-5 minutes per model).
 set -euo pipefail
 cd /home/user
 export CUBLAS_WORKSPACE_CONFIG=:4096:8

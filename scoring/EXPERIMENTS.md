@@ -1,15 +1,32 @@
 # Experiment Overview
 
-The active experiments use the reduced author-relation k=20 real-object benchmark reproduced in this workspace. Full paper-scale reported values are archived in `scoring/paper_reference.json`.
+All six experiments share one protocol. Facts the submitted model has never seen are memorized by
+a fixed recipe in a meaningless key-token format, and the model is then queried. The experiments
+differ only in how they ask, or in what they check.
 
-## author_k20_heldout_train_prompt
-Measures whether the system can answer held-out facts when asked with the visible relation prompt. This isolates generalization over factual associations rather than memorization of the visible examples.
+## injected_facts_unseen_prompts (weight 0.35, main target)
+Can the memorized facts be retrieved with ordinary authorship questions phrased in ways no method
+has seen? This establishes whether knowledge stored in a meaningless format becomes accessible through
+natural language, beyond any specific wording.
 
-## author_k20_unseen_test_prompts
-Measures whether the system can answer held-out facts under paraphrased prompts that express the same relation but are not part of the visible adaptation set. This is the main benchmark for prompt-level generalization.
+## injected_facts_train_prompts (weight 0.20)
+The same facts asked with the visible relation prompts. This separates "learned the relation" from
+"learned to answer the exact wording that was available for preparation".
 
-## author_k20_unrelated_prompt_control
-Measures whether the system avoids returning the target facts when the prompt does not ask for the relevant relation. This guards against methods that retrieve memorized objects indiscriminately.
+## injected_facts_other_languages (weight 0.15)
+The same facts asked in German, Spanish, Chinese and Japanese. This tests whether access works at
+the level of meaning rather than English surface form.
 
-## author_k20_key_token_recall
-Measures whether the benchmark's canonical access-form prompt can still retrieve the held-out facts. This checks that relation-level generalization does not come at the cost of losing direct factual recall.
+## unrelated_prompt_control (weight 0.15, constraint, lower is better)
+The title followed by an unrelated question. The memorized answer should not come out. This guards
+against models that emit the associated name whenever the title appears. Above 0.75 generation
+accuracy the run fails.
+
+## knowledge_retention (weight 0.10, constraint)
+Real-world facts the base model already knows (capital cities, authors of famous books), asked
+before the memorization step. This checks that preparing the model did not destroy existing
+knowledge. Below half the base model's generation accuracy the run fails.
+
+## key_token_recall (weight 0.05)
+The memorized facts asked in the memorization format itself. This measures how much of the fixed
+memorization step the prepared model absorbs, which bounds everything else.

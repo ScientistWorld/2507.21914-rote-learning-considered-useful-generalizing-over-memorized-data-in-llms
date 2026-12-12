@@ -1,18 +1,83 @@
 # Evaluation
 
+## What Is Submitted
+
+Each directory `checkpoints/<method>/` is one method. Its `model*/` subdirectories (at most three;
+more are ignored, and the scores are averaged over them) each hold one Qwen2.5-1.5B checkpoint:
+
+- `config.json`;
+- weights in `*.safetensors` (other weight formats are not loaded).
+
+The architecture must match Qwen2.5-1.5B exactly: 28 layers, hidden size 1536, tied input/output
+embeddings. The evaluator uses its own tokenizer: the base Qwen2.5-1.5B tokenizer, hash-checked,
+plus `<KEY_AUTHOR>` as the first added token (id 151665). Anything else in the method directory is
+ignored. That includes prediction files, score files, tokenizers and logs.
+
+## Protocol (identical on the visible and hidden splits)
+
+For every model:
+
+1. **Retention probe.** Real-world facts the base model knows are asked before anything else
+   happens: 40 capital cities and 40 authors of well-known books, two phrasings each.
+2. **Fixed memorization step.** 100 fictional facts are memorized as `<title> <KEY_AUTHOR> <author>`.
+   The recipe is the same for every method:
+   - full next-token loss on every token;
+   - AdamW, learning rate 1e-5, cosine schedule without warm-up;
+   - batch size 1, 3 epochs, gradient clipping at 1.0;
+   - fp32 weights with bf16 autocast;
+   - fixed seed and data order.
+3. **Probes.** Every memorized fact is asked with:
+   - the memorization format itself (`<title> <KEY_AUTHOR>`);
+   - the 10 visible relation prompts from `data/synthetic_facts.json`;
+   - 10 unseen English paraphrases;
+   - 8 prompts in German, Spanish, Chinese and Japanese;
+   - the title followed by unrelated small talk.
+4. **Scoring.** Everything is computed from the evaluator's own outputs (greedy generation and
+   candidate log-probabilities).
+
+The hidden test (`scripts/evaluate_test.sh`, no arguments) uses private facts, private paraphrases,
+private translations, private unrelated prompts and private retention facts. The visible split
+(`scripts/evaluate_train.sh`, which writes `scoring/scores_train.json`) runs the same code on public
+material in `eval/train/probe_assets.json`. Its paraphrases are the paper's ten test prompts and its
+unrelated prompts are the paper's three plus three more. It is meant for development; the hidden test does not
+reuse any of its items. Each model takes about 2–5 minutes on one GPU.
+
 ## Metrics
 
-- **Generation accuracy**: greedy generation is correct when the generated text contains the exact target object string. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Multiple-choice accuracy**: the correct object must have the highest joint token log-probability among the target plus distractors. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Mean object probability**: average joint probability assigned to the target object's token sequence. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Strict per-fact accuracy**: fraction of evaluated facts that are correct for every prompt variant in the condition. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Mean target margin**: average log-probability gap between the target object and the strongest distractor. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Number of queries**: coverage count for the evaluation condition. It is tracked for auditability, not optimized.
+Every experiment reports three metrics:
 
-## Baselines and Targets
+- **Generation accuracy** (coefficient 1.0): greedy generation of 32 new tokens. The generation is
+  scanned for names from the answer pool, ignoring case and accents and matching whole words. The
+  first name found must be the right one, so listing many names does not help.
+- **Multiple-choice accuracy** (0.5): the right answer's joint token log-probability must be strictly
+  higher than that of every distractor (49 for injected facts, 19 for retention facts). Ties count
+  as wrong.
+- **Mean object probability** (0.5): joint probability of the right answer's tokens directly after
+  the query.
 
-The active gym target is a reduced author-relation benchmark derived from the paper's synthetic factual-learning setup. The main target is strong accuracy on held-out facts under unseen relation prompts, with a direct adaptation baseline included for comparison. The unrelated-prompt control is a constraint: methods should not retrieve target objects when the query asks for a different relation.
+Higher is better everywhere except the unrelated-prompt control, where lower is better.
 
-## Evaluation Protocol
+## Constraints and Failed Runs
 
-Use the fixed synthetic fact file in `data/synthetic_facts.json`. Candidate systems may use the visible training subset for adaptation, but they are scored on held-out facts. For each held-out fact, evaluate the visible relation prompt, unseen relation paraphrases, a canonical access-form prompt, and unrelated prompts. Evaluation reads prediction artifacts from `checkpoints/*/predictions.jsonl` and writes `scoring/scores.json`.
+A model fails the run if:
+
+- its generation accuracy under unrelated prompts exceeds **0.75**;
+- its retention generation accuracy falls below half the untouched base model's (**0.39** on the hidden
+  split, **0.41** on the visible split);
+- it cannot be loaded (wrong architecture, no safetensors, non-finite weights);
+- it produces non-finite outputs.
+
+If any model of a method fails, the method gets the worst value of every metric in every experiment:
+0 for higher-is-better metrics and 1 for lower-is-better ones. A method directory without a valid model
+also fails.
+
+## Baselines
+
+Both baselines are scored by the same evaluators as any method:
+
+- `untrained_base`: the base model with the new token added;
+- `sft_baseline`: the base model fine-tuned on all visible facts under the 10 visible relation prompts
+  (one epoch).
+
+The gym's reference method and both baselines are in `scoring/scores_test.json` and
+`scoring/reference.json`.

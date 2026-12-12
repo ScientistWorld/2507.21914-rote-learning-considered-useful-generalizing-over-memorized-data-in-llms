@@ -3,7 +3,7 @@
 # prompts (eval/train/probe_assets.json). Scores every checkpoints/<method>/
 # directory (its model*/ subdirectories, up to three, averaged) and writes
 # scoring/scores_train.json. Optional: --methods NAME [NAME ...] to score a subset.
-# Needs one GPU (about 5 minutes per model on an A100).
+# Needs one GPU (about 2-5 minutes per model).
 set -euo pipefail
 cd /home/user
 export CUBLAS_WORKSPACE_CONFIG=:4096:8

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Resubmit of hardening job 3 after the worker node died (redteam/v2/run_final.sh resumes from .done markers): finishes 40-rote-epoch seed 2 and its hidden-test score, fail-closed checks, pre-fix models at the final protocol, and train-split scores for the variants. Official no-arg scores_test.json / scores_train.json already produced (bit-identical to the calibration run)."
+notes: "Hardening job 4: scripts/reproduce.sh end to end on the existing checkpoints (diagnostics, no-arg evaluate_train.sh with the visible split now carrying 3 extra public unrelated prompts so its control matches the hidden one, and a second no-arg evaluate_test.sh as a determinism check), then train-split scores for all variants (redteam/v2/run_train_refresh.sh)."

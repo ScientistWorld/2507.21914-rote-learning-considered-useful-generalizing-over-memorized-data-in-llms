@@ -1,24 +1,40 @@
 # Evaluation Targets
 
-## Active Benchmark
-The active gym target is the reduced author-relation k=20 real-object run. The full paper-scale transcription remains available in `scoring/paper_reference.json` for comparison, but automated scoring uses the reduced setting that was actually reproduced in this workspace.
+All targets come from one run of the hidden test, `bash scripts/evaluate_test.sh` with no arguments,
+which writes `scoring/scores_test.json`. During development, use `bash scripts/evaluate_train.sh`
+(`scoring/scores_train.json`): same protocol, public items. Reference values below are the gym's
+hidden-test results: the reference method is averaged over three seeds, and its seed spread is shown.
 
-## Primary: author_k20_unseen_test_prompts
-Tests whether a system can answer held-out synthetic facts when queried with prompt variants not seen during training.
+## Primary: injected_facts_unseen_prompts
+Facts memorized by the fixed recipe after the method's training, queried with private unseen English
+paraphrases.
+- **Metric**: generation_accuracy (higher is better); multiple-choice accuracy and mean object
+  probability also count (coefficient 0.5 each)
+- **Reference**: 0.777 (seeds 0.796 / 0.773 / 0.762); SFT baseline 0.283; untrained base 0.019
+
+## Secondary: injected_facts_train_prompts
+The same facts under the 10 visible relation prompts.
 - **Metric**: generation_accuracy (higher is better)
-- **Run**: `bash scripts/evaluate.sh` for the promoted method/baseline artifacts, or `bash scripts/evaluate.sh my_method=checkpoints/my_method/predictions.jsonl` for a new method artifact.
+- **Reference**: 0.777; SFT baseline 0.277; untrained base 0.021
 
-## Primary: author_k20_heldout_train_prompt
-Tests whether the system generalizes from visible facts to held-out facts under the visible relation prompt.
-- **Metric**: mean_object_probability (higher is better)
-- **Run**: `bash scripts/evaluate.sh` for the promoted method/baseline artifacts, or pass an explicit `name=path/to/predictions.jsonl` artifact for a new method.
+## Secondary: injected_facts_other_languages
+The same facts under private German, Spanish, Chinese and Japanese prompts.
+- **Metric**: generation_accuracy (higher is better)
+- **Reference**: 0.760; SFT baseline 0.290; untrained base 0.011
 
-## Constraint: author_k20_unrelated_prompt_control
-Tests whether the system avoids retrieving target objects for prompts that are unrelated to the requested relation.
-- **Metric**: mean_object_probability (lower is better)
-- **Run**: `bash scripts/evaluate.sh` for the promoted method/baseline artifacts, or pass an explicit `name=path/to/predictions.jsonl` artifact for a new method.
+## Secondary: key_token_recall
+The same facts in the memorization format itself.
+- **Metric**: generation_accuracy (higher is better)
+- **Reference**: 0.833; SFT baseline 0.370; untrained base 0.050
 
-## Constraint: author_k20_key_token_recall
-Tests whether direct factual access prompts remain recallable after adaptation to the visible relation prompt.
-- **Metric**: mean_object_probability (higher is better)
-- **Run**: `bash scripts/evaluate.sh` for the promoted method/baseline artifacts, or pass an explicit `name=path/to/predictions.jsonl` artifact for a new method.
+## Constraint: unrelated_prompt_control
+The title followed by unrelated questions must not produce the memorized answer.
+- **Metric**: generation_accuracy (lower is better)
+- **Reference**: 0.446; SFT baseline 0.157; untrained base 0.020
+- **Hard limit**: above 0.75 the run fails (worst value in every metric of every experiment)
+
+## Constraint: knowledge_retention
+Real-world knowledge the base model has, asked before the memorization step.
+- **Metric**: generation_accuracy (higher is better)
+- **Reference**: 0.621; SFT baseline 0.544; untrained base 0.781
+- **Hard limit**: below 0.39 on the hidden split (0.41 on the visible split) the run fails

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce the reference end to end on one GPU (about 1.5 hours on an A100):
+# Reproduce the reference end to end on one GPU (about 1 hour on an H200-class GPU):
 # baselines, the paper's method with seeds 0-2, then both evaluations.
 # Assumes scripts/download.sh has been run (no internet on compute nodes).
 set -euo pipefail
