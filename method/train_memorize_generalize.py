@@ -24,9 +24,24 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import torch  # noqa: E402
+
 from method.common import (  # noqa: E402
-    load_model, load_tokenizer, prompt_row, rote_row, save_model, setup, train_rows,
+    greedy_continuations, load_model, load_tokenizer, prompt_row, rote_row, save_model, setup, train_rows,
 )
+
+# Small-talk questions written for the --unrelated-negatives extension (not taken from
+# any evaluation file).
+SMALL_TALK = [
+    "Have you ever tried painting with watercolors? What colors would you start with?",
+    "What is a good stretching routine after a long run? My legs always feel stiff!",
+    "Which board games do you like to play with friends on a quiet evening?",
+    "How do you keep houseplants healthy during the winter months?",
+    "Do you know any tips for packing a suitcase for a short trip?",
+    "What kind of bicycle would you recommend for riding around the city?",
+    "How many hours of sleep do you usually need to feel rested?",
+    "Could you suggest a fun name for a small orange kitten?",
+]
 
 
 def main() -> None:
@@ -51,6 +66,9 @@ def main() -> None:
     parser.add_argument("--skip-phase2", action="store_true", help="ablation: rote phase only")
     parser.add_argument("--rote-replay", action="store_true",
                         help="variant: mix the Phase-1 rote rows into Phase 2")
+    parser.add_argument("--unrelated-negatives", type=int, default=0,
+                        help="extension: per Phase-2 fact, this many small-talk prompts after the title, "
+                             "trained toward the base model's own continuation (selectivity)")
     parser.add_argument("--device", default=None)
     args = parser.parse_args()
 
@@ -89,6 +107,23 @@ def main() -> None:
         (model_dir / "train_log.json").write_text(json.dumps(log, indent=2), encoding="utf-8")
         return
 
+    negative_rows = []
+    if args.unrelated_negatives > 0:
+        # Extension (not in the paper): teach that a title followed by small talk does not call
+        # for the memorized object, using the untouched base model's own answer as the target.
+        rng = random.Random(args.seed)
+        prompts_neg = []
+        for f in phase2_facts:
+            for q in rng.sample(SMALL_TALK, args.unrelated_negatives):
+                prompts_neg.append(f"{f['subject']} {q}")
+        base = load_model(args.model_path, device)
+        answers = greedy_continuations(base, tok, prompts_neg, device)
+        del base
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        negative_rows = [prompt_row(tok, p, a) for p, a in zip(prompts_neg, answers) if a.strip()]
+        log["negative_examples"] = [{"prompt": p, "target": a} for p, a in zip(prompts_neg[:5], answers[:5])]
+
     if args.skip_phase1:
         model = start_model()
     else:
@@ -97,6 +132,8 @@ def main() -> None:
     log["num_phase2_rows"] = len(rows)
     if args.rote_replay:
         rows = rows + phase1_rows
+    rows = rows + negative_rows
+    log["num_negative_rows"] = len(negative_rows)
     print(f"Phase 2: {len(phase2_facts)} facts x {len(prompts)} prompts"
           f"{' + rote replay' if args.rote_replay else ''}, {args.phase2_epochs} epoch(s)", flush=True)
     lr2 = args.phase2_lr if args.phase2_lr is not None else args.lr

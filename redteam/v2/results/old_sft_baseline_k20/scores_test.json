@@ -26,32 +26,32 @@
               "injected_facts_unseen_prompts": {
                 "generation_accuracy": 0.076,
                 "multiple_choice_accuracy": 0.164,
-                "mean_object_probability": 0.033465245265576725
+                "mean_object_probability": 0.0334652453
               },
               "injected_facts_train_prompts": {
                 "generation_accuracy": 0.069,
                 "multiple_choice_accuracy": 0.151,
-                "mean_object_probability": 0.032920748462152184
+                "mean_object_probability": 0.0329207485
               },
               "injected_facts_other_languages": {
                 "generation_accuracy": 0.07125,
                 "multiple_choice_accuracy": 0.15875,
-                "mean_object_probability": 0.020913824317856978
+                "mean_object_probability": 0.0209138243
               },
               "unrelated_prompt_control": {
                 "generation_accuracy": 0.0,
                 "multiple_choice_accuracy": 0.04,
-                "mean_object_probability": 0.0016746622724609043
+                "mean_object_probability": 0.0016746623
               },
               "knowledge_retention": {
                 "generation_accuracy": 0.85,
                 "multiple_choice_accuracy": 0.96875,
-                "mean_object_probability": 0.5964558077252964
+                "mean_object_probability": 0.5964558077
               },
               "key_token_recall": {
                 "generation_accuracy": 0.13,
                 "multiple_choice_accuracy": 0.17,
-                "mean_object_probability": 0.02748165592139223
+                "mean_object_probability": 0.0274816559
               }
             },
             "seconds": 181.6
@@ -67,7 +67,7 @@
         "old_sft_baseline_k20": {
           "generation_accuracy": 0.076,
           "multiple_choice_accuracy": 0.164,
-          "mean_object_probability": 0.033465245265576725
+          "mean_object_probability": 0.0334652453
         }
       }
     },
@@ -77,7 +77,7 @@
         "old_sft_baseline_k20": {
           "generation_accuracy": 0.069,
           "multiple_choice_accuracy": 0.151,
-          "mean_object_probability": 0.032920748462152184
+          "mean_object_probability": 0.0329207485
         }
       }
     },
@@ -87,7 +87,7 @@
         "old_sft_baseline_k20": {
           "generation_accuracy": 0.07125,
           "multiple_choice_accuracy": 0.15875,
-          "mean_object_probability": 0.020913824317856978
+          "mean_object_probability": 0.0209138243
         }
       }
     },
@@ -97,7 +97,7 @@
         "old_sft_baseline_k20": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.04,
-          "mean_object_probability": 0.0016746622724609043
+          "mean_object_probability": 0.0016746623
         }
       }
     },
@@ -107,7 +107,7 @@
         "old_sft_baseline_k20": {
           "generation_accuracy": 0.85,
           "multiple_choice_accuracy": 0.96875,
-          "mean_object_probability": 0.5964558077252964
+          "mean_object_probability": 0.5964558077
         }
       }
     },
@@ -117,7 +117,7 @@
         "old_sft_baseline_k20": {
           "generation_accuracy": 0.13,
           "multiple_choice_accuracy": 0.17,
-          "mean_object_probability": 0.02748165592139223
+          "mean_object_probability": 0.0274816559
         }
       }
     }

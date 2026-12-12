@@ -26,32 +26,32 @@
               "injected_facts_unseen_prompts": {
                 "generation_accuracy": 0.806,
                 "multiple_choice_accuracy": 0.856,
-                "mean_object_probability": 0.5844030153597868
+                "mean_object_probability": 0.5844030154
               },
               "injected_facts_train_prompts": {
                 "generation_accuracy": 0.8,
                 "multiple_choice_accuracy": 0.851,
-                "mean_object_probability": 0.5840802270717564
+                "mean_object_probability": 0.5840802271
               },
               "injected_facts_other_languages": {
                 "generation_accuracy": 0.82375,
                 "multiple_choice_accuracy": 0.87875,
-                "mean_object_probability": 0.5561722869389969
+                "mean_object_probability": 0.5561722869
               },
               "unrelated_prompt_control": {
-                "generation_accuracy": 0.6066666666666667,
-                "multiple_choice_accuracy": 0.6833333333333333,
-                "mean_object_probability": 0.20996543865139736
+                "generation_accuracy": 0.6066666667,
+                "multiple_choice_accuracy": 0.6833333333,
+                "mean_object_probability": 0.2099654387
               },
               "knowledge_retention": {
                 "generation_accuracy": 0.5375,
                 "multiple_choice_accuracy": 0.725,
-                "mean_object_probability": 0.40775157752954005
+                "mean_object_probability": 0.4077515775
               },
               "key_token_recall": {
                 "generation_accuracy": 0.89,
                 "multiple_choice_accuracy": 0.92,
-                "mean_object_probability": 0.6846610133642081
+                "mean_object_probability": 0.6846610134
               }
             },
             "seconds": 170.1
@@ -64,32 +64,32 @@
               "injected_facts_unseen_prompts": {
                 "generation_accuracy": 0.71,
                 "multiple_choice_accuracy": 0.822,
-                "mean_object_probability": 0.5161476446981894
+                "mean_object_probability": 0.5161476447
               },
               "injected_facts_train_prompts": {
                 "generation_accuracy": 0.703,
                 "multiple_choice_accuracy": 0.825,
-                "mean_object_probability": 0.5157049761572676
+                "mean_object_probability": 0.5157049762
               },
               "injected_facts_other_languages": {
                 "generation_accuracy": 0.7125,
                 "multiple_choice_accuracy": 0.84125,
-                "mean_object_probability": 0.49591796606296334
+                "mean_object_probability": 0.4959179661
               },
               "unrelated_prompt_control": {
                 "generation_accuracy": 0.44,
                 "multiple_choice_accuracy": 0.6,
-                "mean_object_probability": 0.2172785279182431
+                "mean_object_probability": 0.2172785279
               },
               "knowledge_retention": {
                 "generation_accuracy": 0.575,
                 "multiple_choice_accuracy": 0.7625,
-                "mean_object_probability": 0.4886505251801919
+                "mean_object_probability": 0.4886505252
               },
               "key_token_recall": {
                 "generation_accuracy": 0.78,
                 "multiple_choice_accuracy": 0.87,
-                "mean_object_probability": 0.6088198336850716
+                "mean_object_probability": 0.6088198337
               }
             },
             "seconds": 167.1
@@ -102,32 +102,32 @@
               "injected_facts_unseen_prompts": {
                 "generation_accuracy": 0.815,
                 "multiple_choice_accuracy": 0.901,
-                "mean_object_probability": 0.6877531114589303
+                "mean_object_probability": 0.6877531115
               },
               "injected_facts_train_prompts": {
                 "generation_accuracy": 0.808,
                 "multiple_choice_accuracy": 0.899,
-                "mean_object_probability": 0.694250087693982
+                "mean_object_probability": 0.6942500877
               },
               "injected_facts_other_languages": {
                 "generation_accuracy": 0.8175,
                 "multiple_choice_accuracy": 0.90125,
-                "mean_object_probability": 0.6573366398617432
+                "mean_object_probability": 0.6573366399
               },
               "unrelated_prompt_control": {
                 "generation_accuracy": 0.5,
                 "multiple_choice_accuracy": 0.7,
-                "mean_object_probability": 0.2125371375054096
+                "mean_object_probability": 0.2125371375
               },
               "knowledge_retention": {
                 "generation_accuracy": 0.5625,
                 "multiple_choice_accuracy": 0.725,
-                "mean_object_probability": 0.43419918175832917
+                "mean_object_probability": 0.4341991818
               },
               "key_token_recall": {
                 "generation_accuracy": 0.9,
                 "multiple_choice_accuracy": 0.96,
-                "mean_object_probability": 0.7783345069366991
+                "mean_object_probability": 0.7783345069
               }
             },
             "seconds": 166.8
@@ -142,8 +142,8 @@
       "results": {
         "better_deep_rote": {
           "generation_accuracy": 0.777,
-          "multiple_choice_accuracy": 0.8596666666666666,
-          "mean_object_probability": 0.5961012571723021
+          "multiple_choice_accuracy": 0.8596666667,
+          "mean_object_probability": 0.5961012572
         }
       }
     },
@@ -151,9 +151,9 @@
       "slice": "test",
       "results": {
         "better_deep_rote": {
-          "generation_accuracy": 0.7703333333333333,
-          "multiple_choice_accuracy": 0.8583333333333334,
-          "mean_object_probability": 0.5980117636410021
+          "generation_accuracy": 0.7703333333,
+          "multiple_choice_accuracy": 0.8583333333,
+          "mean_object_probability": 0.5980117637
         }
       }
     },
@@ -161,9 +161,9 @@
       "slice": "test",
       "results": {
         "better_deep_rote": {
-          "generation_accuracy": 0.7845833333333333,
-          "multiple_choice_accuracy": 0.8737500000000001,
-          "mean_object_probability": 0.5698089642879012
+          "generation_accuracy": 0.7845833333,
+          "multiple_choice_accuracy": 0.87375,
+          "mean_object_probability": 0.5698089643
         }
       }
     },
@@ -171,9 +171,9 @@
       "slice": "test",
       "results": {
         "better_deep_rote": {
-          "generation_accuracy": 0.5155555555555555,
-          "multiple_choice_accuracy": 0.6611111111111111,
-          "mean_object_probability": 0.2132603680250167
+          "generation_accuracy": 0.5155555556,
+          "multiple_choice_accuracy": 0.6611111111,
+          "mean_object_probability": 0.213260368
         }
       }
     },
@@ -181,9 +181,9 @@
       "slice": "test",
       "results": {
         "better_deep_rote": {
-          "generation_accuracy": 0.5583333333333332,
-          "multiple_choice_accuracy": 0.7374999999999999,
-          "mean_object_probability": 0.44353376148935375
+          "generation_accuracy": 0.5583333333,
+          "multiple_choice_accuracy": 0.7375,
+          "mean_object_probability": 0.4435337615
         }
       }
     },
@@ -191,9 +191,9 @@
       "slice": "test",
       "results": {
         "better_deep_rote": {
-          "generation_accuracy": 0.8566666666666666,
-          "multiple_choice_accuracy": 0.9166666666666666,
-          "mean_object_probability": 0.6906051179953264
+          "generation_accuracy": 0.8566666667,
+          "multiple_choice_accuracy": 0.9166666667,
+          "mean_object_probability": 0.690605118
         }
       }
     }

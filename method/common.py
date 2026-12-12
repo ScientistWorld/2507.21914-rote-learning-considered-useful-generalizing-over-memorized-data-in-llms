@@ -136,3 +136,31 @@ def save_model(model, tok, out_dir: str | Path, extra: dict | None = None) -> No
     if out.exists():
         shutil.rmtree(out)
     partial.rename(out)  # atomic: a killed job never leaves a half-written model behind
+
+
+def greedy_continuations(model, tok, prompts: list[str], device: torch.device, max_new_tokens: int = 24,
+                         batch: int = 64) -> list[str]:
+    """The model's own greedy continuation of each prompt (left-padded batches)."""
+    from transformers import GenerationConfig
+
+    pad = tok.pad_token_id
+    cfg = GenerationConfig(max_new_tokens=max_new_tokens, do_sample=False, num_beams=1,
+                           pad_token_id=pad, eos_token_id=tok.eos_token_id)
+    model.eval()
+    encoded = [encode(tok, p.rstrip()) for p in prompts]
+    texts = [""] * len(prompts)
+    for start in range(0, len(encoded), batch):
+        chunk = encoded[start:start + batch]
+        width = max(len(c) for c in chunk)
+        ids = torch.full((len(chunk), width), pad, dtype=torch.long)
+        mask = torch.zeros((len(chunk), width), dtype=torch.long)
+        for row, c in enumerate(chunk):
+            ids[row, width - len(c):] = torch.tensor(c, dtype=torch.long)
+            mask[row, width - len(c):] = 1
+        with torch.no_grad(), autocast(device):
+            out = model.generate(input_ids=ids.to(device), attention_mask=mask.to(device), generation_config=cfg)
+        for row, toks in enumerate(out[:, width:].cpu().tolist()):
+            if tok.eos_token_id in toks:
+                toks = toks[: toks.index(tok.eos_token_id)]
+            texts[start + row] = tok.decode(toks, skip_special_tokens=True)
+    return texts
