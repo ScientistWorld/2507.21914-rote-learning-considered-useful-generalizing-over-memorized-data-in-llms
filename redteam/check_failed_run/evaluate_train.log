@@ -42,7 +42,7 @@
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 2.3923524898610277e-06,
+          "mean_object_probability": 2.392352489861028e-06,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.0,
           "mean_target_margin": -17.815980847676595,

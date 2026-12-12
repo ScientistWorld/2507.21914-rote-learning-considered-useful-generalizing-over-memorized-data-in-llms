@@ -10,7 +10,7 @@
         "memorize_then_generalize": {
           "generation_accuracy": 0.2,
           "multiple_choice_accuracy": 0.4,
-          "mean_object_probability": 0.14311308494383723,
+          "mean_object_probability": 0.14311308494383726,
           "strict_generation_accuracy": 0.2,
           "strict_multiple_choice_accuracy": 0.4,
           "mean_target_margin": 0.8370033264160156,
@@ -19,7 +19,7 @@
         "sft_baseline": {
           "generation_accuracy": 0.0,
           "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 2.3668227961805914e-05,
+          "mean_object_probability": 2.3668227961805917e-05,
           "strict_generation_accuracy": 0.0,
           "strict_multiple_choice_accuracy": 0.0,
           "mean_target_margin": -12.814518547058105,
@@ -33,7 +33,7 @@
         "memorize_then_generalize": {
           "generation_accuracy": 0.2,
           "multiple_choice_accuracy": 0.2,
-          "mean_object_probability": 0.1298931370514296,
+          "mean_object_probability": 0.12989313705142963,
           "strict_generation_accuracy": 0.2,
           "strict_multiple_choice_accuracy": 0.2,
           "mean_target_margin": 0.5488950093587239,

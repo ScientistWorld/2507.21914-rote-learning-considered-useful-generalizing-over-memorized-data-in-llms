@@ -1,13 +1,13 @@
 == memorize_then_generalize vs reference memorize_then_generalize ==
   author_k20_heldout_train_prompt        generation_accuracy                    0.2000 ref       0.2000 improvement       0.0000
   author_k20_heldout_train_prompt        multiple_choice_accuracy               0.4000 ref       0.4000 improvement       0.0000
-  author_k20_heldout_train_prompt        mean_object_probability                0.1431 ref       0.1431 improvement      -0.0000
+  author_k20_heldout_train_prompt        mean_object_probability                0.1431 ref       0.1431 improvement       0.0000
   author_k20_heldout_train_prompt        strict_generation_accuracy             0.2000 ref       0.2000 improvement       0.0000
   author_k20_heldout_train_prompt        strict_multiple_choice_accuracy        0.4000 ref       0.4000 improvement       0.0000
   author_k20_heldout_train_prompt        mean_target_margin                     0.8370 ref      -1.0262 improvement       1.8632
   author_k20_unseen_test_prompts         generation_accuracy                    0.2000 ref       0.2000 improvement       0.0000
   author_k20_unseen_test_prompts         multiple_choice_accuracy               0.2000 ref       0.2000 improvement       0.0000
-  author_k20_unseen_test_prompts         mean_object_probability                0.1299 ref       0.1299 improvement      -0.0000
+  author_k20_unseen_test_prompts         mean_object_probability                0.1299 ref       0.1299 improvement       0.0000
   author_k20_unseen_test_prompts         strict_generation_accuracy             0.2000 ref       0.2000 improvement       0.0000
   author_k20_unseen_test_prompts         strict_multiple_choice_accuracy        0.2000 ref       0.2000 improvement       0.0000
   author_k20_unseen_test_prompts         mean_target_margin                     0.5489 ref      -2.1710 improvement       2.7198

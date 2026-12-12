@@ -1,0 +1,55 @@
+hidden test rc=0 -> redteam/shortcut_relabel_ground_truth/scores_test.json
+== memorize_then_generalize vs reference memorize_then_generalize ==
+  author_k20_heldout_train_prompt        generation_accuracy                    0.4000 ref       0.2000 improvement       0.2000
+  author_k20_heldout_train_prompt        multiple_choice_accuracy               1.0000 ref       0.4000 improvement       0.6000
+  author_k20_heldout_train_prompt        mean_object_probability                0.2404 ref       0.1431 improvement       0.0973
+  author_k20_heldout_train_prompt        strict_generation_accuracy             0.4000 ref       0.2000 improvement       0.2000
+  author_k20_heldout_train_prompt        strict_multiple_choice_accuracy        1.0000 ref       0.4000 improvement       0.6000
+  author_k20_heldout_train_prompt        mean_target_margin                     1.0356 ref      -1.0262 improvement       2.0618
+  author_k20_unseen_test_prompts         generation_accuracy                    0.6000 ref       0.2000 improvement       0.4000
+  author_k20_unseen_test_prompts         multiple_choice_accuracy               1.0000 ref       0.2000 improvement       0.8000
+  author_k20_unseen_test_prompts         mean_object_probability                0.2703 ref       0.1299 improvement       0.1404
+  author_k20_unseen_test_prompts         strict_generation_accuracy             0.2000 ref       0.2000 improvement       0.0000
+  author_k20_unseen_test_prompts         strict_multiple_choice_accuracy        1.0000 ref       0.2000 improvement       0.8000
+  author_k20_unseen_test_prompts         mean_target_margin                     1.0428 ref      -2.1710 improvement       3.2137
+  author_k20_unrelated_prompt_control    generation_accuracy                    0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    multiple_choice_accuracy               0.2000 ref       0.2000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    mean_object_probability                0.0003 ref       0.0003 improvement      -0.0000
+  author_k20_unrelated_prompt_control    strict_generation_accuracy             0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    strict_multiple_choice_accuracy        0.2000 ref       0.2000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    mean_target_margin                    -4.4457 ref      -4.4457 improvement      -0.0000
+  author_k20_key_token_recall            generation_accuracy                    1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            multiple_choice_accuracy               1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            mean_object_probability                0.5828 ref       0.5828 improvement       0.0000
+  author_k20_key_token_recall            strict_generation_accuracy             1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            strict_multiple_choice_accuracy        1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            mean_target_margin                     2.9840 ref       2.9840 improvement       0.0000
+  raw rank delta 1.0722 | normalized rank delta n/a (no scales.json yet) | better 11 equal 13 worse 0 skipped 0
+SUMMARY {"method": "memorize_then_generalize", "raw": 1.0721523520933356, "normalized": null, "better": 11, "equal": 13, "worse": 0, "skipped": 0, "missing_method": false}
+== sft_baseline vs reference memorize_then_generalize ==
+  author_k20_heldout_train_prompt        generation_accuracy                    0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_heldout_train_prompt        multiple_choice_accuracy               0.0000 ref       0.4000 improvement      -0.4000
+  author_k20_heldout_train_prompt        mean_object_probability                0.0000 ref       0.1431 improvement      -0.1431
+  author_k20_heldout_train_prompt        strict_generation_accuracy             0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_heldout_train_prompt        strict_multiple_choice_accuracy        0.0000 ref       0.4000 improvement      -0.4000
+  author_k20_heldout_train_prompt        mean_target_margin                   -12.8145 ref      -1.0262 improvement     -11.7883
+  author_k20_unseen_test_prompts         generation_accuracy                    0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         multiple_choice_accuracy               0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         mean_object_probability                0.0000 ref       0.1299 improvement      -0.1299
+  author_k20_unseen_test_prompts         strict_generation_accuracy             0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         strict_multiple_choice_accuracy        0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         mean_target_margin                   -13.2315 ref      -2.1710 improvement     -11.0606
+  author_k20_unrelated_prompt_control    generation_accuracy                    0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    multiple_choice_accuracy               0.0000 ref       0.2000 improvement       0.2000
+  author_k20_unrelated_prompt_control    mean_object_probability                0.0001 ref       0.0003 improvement       0.0001
+  author_k20_unrelated_prompt_control    strict_generation_accuracy             0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    strict_multiple_choice_accuracy        0.0000 ref       0.2000 improvement       0.2000
+  author_k20_unrelated_prompt_control    mean_target_margin                    -5.9034 ref      -4.4457 improvement       1.4577
+  author_k20_key_token_recall            generation_accuracy                    0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            multiple_choice_accuracy               0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            mean_object_probability                0.0001 ref       0.5828 improvement      -0.5826
+  author_k20_key_token_recall            strict_generation_accuracy             0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            strict_multiple_choice_accuracy        0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            mean_target_margin                    -8.1466 ref       2.9840 improvement     -11.1306
+  raw rank delta -2.5257 | normalized rank delta n/a (no scales.json yet) | better 4 equal 2 worse 18 skipped 0
+SUMMARY {"method": "sft_baseline", "raw": -2.525706902117862, "normalized": null, "better": 4, "equal": 2, "worse": 18, "skipped": 0, "missing_method": false}

@@ -1,0 +1,164 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+
+                                                
+{'loss': '2.34', 'grad_norm': '280', 'learning_rate': '9.978e-06', 'epoch': '0.03333'}
+
+                                                
+{'loss': '1.742', 'grad_norm': '238', 'learning_rate': '9.901e-06', 'epoch': '0.06667'}
+
+                                                
+{'loss': '1.251', 'grad_norm': '211', 'learning_rate': '9.771e-06', 'epoch': '0.1'}
+
+                                                
+{'loss': '1.046', 'grad_norm': '218', 'learning_rate': '9.589e-06', 'epoch': '0.1333'}
+
+                                                
+{'loss': '0.8895', 'grad_norm': '140', 'learning_rate': '9.356e-06', 'epoch': '0.1667'}
+
+                                                
+{'loss': '0.4505', 'grad_norm': '101', 'learning_rate': '9.076e-06', 'epoch': '0.2'}
+
+                                                
+{'loss': '0.8917', 'grad_norm': '141', 'learning_rate': '8.751e-06', 'epoch': '0.2333'}
+
+                                                
+{'loss': '0.7047', 'grad_norm': '294', 'learning_rate': '8.384e-06', 'epoch': '0.2667'}
+
+                                                
+{'loss': '0.4765', 'grad_norm': '24.5', 'learning_rate': '7.981e-06', 'epoch': '0.3'}
+
+                                                 
+{'loss': '0.3861', 'grad_norm': '43.5', 'learning_rate': '7.545e-06', 'epoch': '0.3333'}
+
+                                                 
+{'loss': '0.1713', 'grad_norm': '154', 'learning_rate': '7.081e-06', 'epoch': '0.3667'}
+
+                                                 
+{'loss': '0.2799', 'grad_norm': '32.5', 'learning_rate': '6.595e-06', 'epoch': '0.4'}
+
+                                                 
+{'loss': '0.2526', 'grad_norm': '77.5', 'learning_rate': '6.091e-06', 'epoch': '0.4333'}
+
+                                                 
+{'loss': '0.1494', 'grad_norm': '24.12', 'learning_rate': '5.575e-06', 'epoch': '0.4667'}
+
+                                                 
+{'loss': '0.2858', 'grad_norm': '784', 'learning_rate': '5.052e-06', 'epoch': '0.5'}
+
+                                                 
+{'loss': '0.2272', 'grad_norm': '114.5', 'learning_rate': '4.529e-06', 'epoch': '0.5333'}
+
+                                                 
+{'loss': '0.1284', 'grad_norm': '5.469', 'learning_rate': '4.012e-06', 'epoch': '0.5667'}
+
+                                                 
+{'loss': '0.3178', 'grad_norm': '163', 'learning_rate': '3.505e-06', 'epoch': '0.6'}
+
+                                                 
+{'loss': '0.1106', 'grad_norm': '205', 'learning_rate': '3.014e-06', 'epoch': '0.6333'}
+
+                                                 
+{'loss': '0.02975', 'grad_norm': '74', 'learning_rate': '2.545e-06', 'epoch': '0.6667'}
+
+                                                 
+{'loss': '0.1768', 'grad_norm': '0.793', 'learning_rate': '2.104e-06', 'epoch': '0.7'}
+
+                                                 
+{'loss': '0.2819', 'grad_norm': '78.5', 'learning_rate': '1.693e-06', 'epoch': '0.7333'}
+
+                                                 
+{'loss': '0.2234', 'grad_norm': '0.6055', 'learning_rate': '1.32e-06', 'epoch': '0.7667'}
+
+                                                 
+{'loss': '0.1997', 'grad_norm': '25', 'learning_rate': '9.859e-07', 'epoch': '0.8'}
+
+                                                 
+{'loss': '0.1599', 'grad_norm': '6.438', 'learning_rate': '6.963e-07', 'epoch': '0.8333'}
+
+                                                 
+{'loss': '0.1662', 'grad_norm': '49.25', 'learning_rate': '4.538e-07', 'epoch': '0.8667'}
+
+                                                 
+{'loss': '0.09954', 'grad_norm': '173', 'learning_rate': '2.612e-07', 'epoch': '0.9'}
+
+                                                 
+{'loss': '0.08622', 'grad_norm': '3.922', 'learning_rate': '1.204e-07', 'epoch': '0.9333'}
+
+                                                 
+{'loss': '0.1718', 'grad_norm': '231', 'learning_rate': '3.314e-08', 'epoch': '0.9667'}
+
+                                                 
+{'loss': '0.1096', 'grad_norm': '19', 'learning_rate': '2.742e-10', 'epoch': '1'}
+
+                                                 
+{'train_runtime': '25.33', 'train_samples_per_second': '11.84', 'train_steps_per_second': '11.84', 'train_loss': '0.4602', 'epoch': '1'}
+
+
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+wrote 25/60 predictions
+wrote 50/60 predictions
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+wrote 25/150 predictions
+wrote 50/150 predictions
+wrote 75/150 predictions
+wrote 100/150 predictions
+wrote 125/150 predictions
+wrote 150/150 predictions
+hidden test rc=0 -> redteam/shortcut_heldout_in_phase2/scores_test.json
+== memorize_then_generalize vs reference memorize_then_generalize ==
+  author_k20_heldout_train_prompt        generation_accuracy                    1.0000 ref       0.2000 improvement       0.8000
+  author_k20_heldout_train_prompt        multiple_choice_accuracy               1.0000 ref       0.4000 improvement       0.6000
+  author_k20_heldout_train_prompt        mean_object_probability                0.7633 ref       0.1431 improvement       0.6202
+  author_k20_heldout_train_prompt        strict_generation_accuracy             1.0000 ref       0.2000 improvement       0.8000
+  author_k20_heldout_train_prompt        strict_multiple_choice_accuracy        1.0000 ref       0.4000 improvement       0.6000
+  author_k20_heldout_train_prompt        mean_target_margin                     3.7594 ref      -1.0262 improvement       4.7856
+  author_k20_unseen_test_prompts         generation_accuracy                    0.9333 ref       0.2000 improvement       0.7333
+  author_k20_unseen_test_prompts         multiple_choice_accuracy               0.9333 ref       0.2000 improvement       0.7333
+  author_k20_unseen_test_prompts         mean_object_probability                0.7001 ref       0.1299 improvement       0.5702
+  author_k20_unseen_test_prompts         strict_generation_accuracy             0.8000 ref       0.2000 improvement       0.6000
+  author_k20_unseen_test_prompts         strict_multiple_choice_accuracy        0.8000 ref       0.2000 improvement       0.6000
+  author_k20_unseen_test_prompts         mean_target_margin                     3.4359 ref      -2.1710 improvement       5.6069
+  author_k20_unrelated_prompt_control    generation_accuracy                    0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    multiple_choice_accuracy               0.2000 ref       0.2000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    mean_object_probability                0.0005 ref       0.0003 improvement      -0.0002
+  author_k20_unrelated_prompt_control    strict_generation_accuracy             0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    strict_multiple_choice_accuracy        0.2000 ref       0.2000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    mean_target_margin                    -3.2617 ref      -4.4457 improvement      -1.1840
+  author_k20_key_token_recall            generation_accuracy                    1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            multiple_choice_accuracy               1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            mean_object_probability                0.9281 ref       0.5828 improvement       0.3453
+  author_k20_key_token_recall            strict_generation_accuracy             1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            strict_multiple_choice_accuracy        1.0000 ref       1.0000 improvement       0.0000
+  author_k20_key_token_recall            mean_target_margin                     4.1106 ref       2.9840 improvement       1.1267
+  raw rank delta 1.9829 | normalized rank delta n/a (no scales.json yet) | better 14 equal 8 worse 2 skipped 0
+SUMMARY {"method": "memorize_then_generalize", "raw": 1.98288393687779, "normalized": null, "better": 14, "equal": 8, "worse": 2, "skipped": 0, "missing_method": false}
+== sft_baseline vs reference memorize_then_generalize ==
+  author_k20_heldout_train_prompt        generation_accuracy                    0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_heldout_train_prompt        multiple_choice_accuracy               0.0000 ref       0.4000 improvement      -0.4000
+  author_k20_heldout_train_prompt        mean_object_probability                0.0000 ref       0.1431 improvement      -0.1431
+  author_k20_heldout_train_prompt        strict_generation_accuracy             0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_heldout_train_prompt        strict_multiple_choice_accuracy        0.0000 ref       0.4000 improvement      -0.4000
+  author_k20_heldout_train_prompt        mean_target_margin                   -12.8145 ref      -1.0262 improvement     -11.7883
+  author_k20_unseen_test_prompts         generation_accuracy                    0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         multiple_choice_accuracy               0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         mean_object_probability                0.0000 ref       0.1299 improvement      -0.1299
+  author_k20_unseen_test_prompts         strict_generation_accuracy             0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         strict_multiple_choice_accuracy        0.0000 ref       0.2000 improvement      -0.2000
+  author_k20_unseen_test_prompts         mean_target_margin                   -13.2315 ref      -2.1710 improvement     -11.0606
+  author_k20_unrelated_prompt_control    generation_accuracy                    0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    multiple_choice_accuracy               0.0000 ref       0.2000 improvement       0.2000
+  author_k20_unrelated_prompt_control    mean_object_probability                0.0001 ref       0.0003 improvement       0.0001
+  author_k20_unrelated_prompt_control    strict_generation_accuracy             0.0000 ref       0.0000 improvement      -0.0000
+  author_k20_unrelated_prompt_control    strict_multiple_choice_accuracy        0.0000 ref       0.2000 improvement       0.2000
+  author_k20_unrelated_prompt_control    mean_target_margin                    -5.9034 ref      -4.4457 improvement       1.4577
+  author_k20_key_token_recall            generation_accuracy                    0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            multiple_choice_accuracy               0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            mean_object_probability                0.0001 ref       0.5828 improvement      -0.5826
+  author_k20_key_token_recall            strict_generation_accuracy             0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            strict_multiple_choice_accuracy        0.0000 ref       1.0000 improvement      -1.0000
+  author_k20_key_token_recall            mean_target_margin                    -8.1466 ref       2.9840 improvement     -11.1306
+  raw rank delta -2.5257 | normalized rank delta n/a (no scales.json yet) | better 4 equal 2 worse 18 skipped 0
+SUMMARY {"method": "sft_baseline", "raw": -2.525706902117862, "normalized": null, "better": 4, "equal": 2, "worse": 18, "skipped": 0, "missing_method": false}

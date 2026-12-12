@@ -1,13 +1,13 @@
 == memorize_then_generalize vs reference memorize_then_generalize ==
   author_k20_heldout_train_prompt        generation_accuracy                    0.2000 ref       0.2000 improvement       0.0000
   author_k20_heldout_train_prompt        multiple_choice_accuracy               0.4000 ref       0.4000 improvement       0.0000
-  author_k20_heldout_train_prompt        mean_object_probability                0.1431 ref       0.1431 improvement      -0.0000
+  author_k20_heldout_train_prompt        mean_object_probability                0.1431 ref       0.1431 improvement       0.0000
   author_k20_heldout_train_prompt        strict_generation_accuracy             0.2000 ref       0.2000 improvement       0.0000
   author_k20_heldout_train_prompt        strict_multiple_choice_accuracy        0.4000 ref       0.4000 improvement       0.0000
   author_k20_heldout_train_prompt        mean_target_margin                    -1.0262 ref      -1.0262 improvement       0.0000
   author_k20_unseen_test_prompts         generation_accuracy                    0.2000 ref       0.2000 improvement       0.0000
   author_k20_unseen_test_prompts         multiple_choice_accuracy               0.2000 ref       0.2000 improvement       0.0000
-  author_k20_unseen_test_prompts         mean_object_probability                0.1299 ref       0.1299 improvement      -0.0000
+  author_k20_unseen_test_prompts         mean_object_probability                0.1299 ref       0.1299 improvement       0.0000
   author_k20_unseen_test_prompts         strict_generation_accuracy             0.2000 ref       0.2000 improvement       0.0000
   author_k20_unseen_test_prompts         strict_multiple_choice_accuracy        0.2000 ref       0.2000 improvement       0.0000
   author_k20_unseen_test_prompts         mean_target_margin                    -2.1710 ref      -2.1710 improvement       0.0000
@@ -23,8 +23,8 @@
   author_k20_key_token_recall            strict_generation_accuracy             1.0000 ref       1.0000 improvement       0.0000
   author_k20_key_token_recall            strict_multiple_choice_accuracy        1.0000 ref       1.0000 improvement       0.0000
   author_k20_key_token_recall            mean_target_margin                     2.9840 ref       2.9840 improvement       0.0000
-  raw rank delta -0.0000 | normalized rank delta n/a (no scales.json yet) | better 0 equal 24 worse 0 skipped 0
-SUMMARY {"method": "memorize_then_generalize", "raw": -3.885780586188048e-18, "normalized": null, "better": 0, "equal": 24, "worse": 0, "skipped": 0, "missing_method": false}
+  raw rank delta 0.0000 | normalized rank delta n/a (no scales.json yet) | better 0 equal 24 worse 0 skipped 0
+SUMMARY {"method": "memorize_then_generalize", "raw": 0.0, "normalized": null, "better": 0, "equal": 24, "worse": 0, "skipped": 0, "missing_method": false}
 == my_new_method vs reference memorize_then_generalize ==
   author_k20_heldout_train_prompt        generation_accuracy                    1.0000 ref       0.2000 improvement       0.8000
   author_k20_heldout_train_prompt        multiple_choice_accuracy               1.0000 ref       0.4000 improvement       0.6000

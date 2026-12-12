@@ -1,0 +1,31 @@
+{
+  "num_facts": 10,
+  "key_token": {
+    "n": 10,
+    "generation_accuracy": 0.5,
+    "multiple_choice_accuracy": 0.7,
+    "mean_object_probability": 0.4902301862103844,
+    "strict_generation_accuracy": 0.5
+  },
+  "test_prompt": {
+    "n": 100,
+    "generation_accuracy": 0.0,
+    "multiple_choice_accuracy": 0.06,
+    "mean_object_probability": 0.023543953893981652,
+    "strict_generation_accuracy": 0.0
+  },
+  "train_prompt": {
+    "n": 10,
+    "generation_accuracy": 0.0,
+    "multiple_choice_accuracy": 0.0,
+    "mean_object_probability": 0.04563402906636069,
+    "strict_generation_accuracy": 0.0
+  },
+  "unrelated_prompt": {
+    "n": 30,
+    "generation_accuracy": 0.03333333333333333,
+    "multiple_choice_accuracy": 0.06666666666666667,
+    "mean_object_probability": 0.00010786015097003168,
+    "strict_generation_accuracy": 0.0
+  }
+}
