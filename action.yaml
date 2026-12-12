@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job 2 (redteam/v2/run_all.sh, resumes from job 1 markers): the 10-epoch injection saturated the hidden test (untrained base 0.94 unseen-prompt retrieval, every model leaks via unrelated prompts), so this job trains all weaker/better variants and the shortcut and scores every model at 3, 5 and 2 injection epochs for offline calibration; diagnostics; train split for the reference methods."
