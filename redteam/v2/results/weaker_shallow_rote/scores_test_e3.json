@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "split": "test",
+    "protocol": "rote-inject private facts with the key token (fixed recipe), then probe",
+    "inject": {
+      "epochs": 3,
+      "lr": 1e-05,
+      "seed": 0,
+      "facts": 100
+    },
+    "constraints": {
+      "unrelated_generation_accuracy_max": 0.5,
+      "retention_generation_accuracy_min": 0.0
+    },
+    "methods": {
+      "weaker_shallow_rote": {
+        "status": "ok",
+        "reasons": [],
+        "num_models": 1,
+        "per_model": [
+          {
+            "model_dir": "tmp/v2/all_ckpt/weaker_shallow_rote/model_seed0",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.117,
+                "multiple_choice_accuracy": 0.233,
+                "mean_object_probability": 0.04622327078709238
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.114,
+                "multiple_choice_accuracy": 0.233,
+                "mean_object_probability": 0.04677790446353348
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.1325,
+                "multiple_choice_accuracy": 0.2225,
+                "mean_object_probability": 0.037940023263255046
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.06,
+                "multiple_choice_accuracy": 0.11666666666666667,
+                "mean_object_probability": 0.013030163690457675
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.55,
+                "multiple_choice_accuracy": 0.7375,
+                "mean_object_probability": 0.47095848769005333
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.16,
+                "multiple_choice_accuracy": 0.24,
+                "mean_object_probability": 0.028470390176365417
+              }
+            },
+            "seconds": 93.6
+          }
+        ]
+      }
+    }
+  },
+  "experiments": {
+    "injected_facts_unseen_prompts": {
+      "slice": "test",
+      "results": {
+        "weaker_shallow_rote": {
+          "generation_accuracy": 0.117,
+          "multiple_choice_accuracy": 0.233,
+          "mean_object_probability": 0.04622327078709238
+        }
+      }
+    },
+    "injected_facts_train_prompts": {
+      "slice": "test",
+      "results": {
+        "weaker_shallow_rote": {
+          "generation_accuracy": 0.114,
+          "multiple_choice_accuracy": 0.233,
+          "mean_object_probability": 0.04677790446353348
+        }
+      }
+    },
+    "injected_facts_other_languages": {
+      "slice": "test",
+      "results": {
+        "weaker_shallow_rote": {
+          "generation_accuracy": 0.1325,
+          "multiple_choice_accuracy": 0.2225,
+          "mean_object_probability": 0.037940023263255046
+        }
+      }
+    },
+    "unrelated_prompt_control": {
+      "slice": "test",
+      "results": {
+        "weaker_shallow_rote": {
+          "generation_accuracy": 0.06,
+          "multiple_choice_accuracy": 0.11666666666666667,
+          "mean_object_probability": 0.013030163690457675
+        }
+      }
+    },
+    "knowledge_retention": {
+      "slice": "test",
+      "results": {
+        "weaker_shallow_rote": {
+          "generation_accuracy": 0.55,
+          "multiple_choice_accuracy": 0.7375,
+          "mean_object_probability": 0.47095848769005333
+        }
+      }
+    },
+    "key_token_recall": {
+      "slice": "test",
+      "results": {
+        "weaker_shallow_rote": {
+          "generation_accuracy": 0.16,
+          "multiple_choice_accuracy": 0.24,
+          "mean_object_probability": 0.028470390176365417
+        }
+      }
+    }
+  }
+}

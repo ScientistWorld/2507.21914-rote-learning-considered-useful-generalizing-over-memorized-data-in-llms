@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2 (redteam/v2/run_all.sh, resumes from job 1 markers): the 10-epoch injection saturated the hidden test (untrained base 0.94 unseen-prompt retrieval, every model leaks via unrelated prompts), so this job trains all weaker/better variants and the shortcut and scores every model at 3, 5 and 2 injection epochs for offline calibration; diagnostics; train split for the reference methods."
+notes: "Hardening job 3 (redteam/v2/run_final.sh): injection fixed at 3 epochs from the calibration job (reference 0.78 unseen-prompt generation vs SFT 0.28, base 0.02; shortcut 0.01). Runs the no-arg evaluate_test.sh / evaluate_train.sh on the reference runs, trains and scores three more better candidates (two rounds on fresh facts, 200 rote facts, 40 rote epochs; 3 seeds each), fail-closed checks, the pre-fix models, and train-split scores for the variants."

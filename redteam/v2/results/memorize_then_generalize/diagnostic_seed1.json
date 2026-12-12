@@ -1,0 +1,44 @@
+{
+  "heldout/key": {
+    "generation_accuracy": 0.68,
+    "multiple_choice_accuracy": 0.92,
+    "mean_object_probability": 0.707475065631085,
+    "queries": 50
+  },
+  "heldout/train_prompt": {
+    "generation_accuracy": 0.64,
+    "multiple_choice_accuracy": 0.9,
+    "mean_object_probability": 0.673164039998538,
+    "queries": 50
+  },
+  "heldout/train_prompts_all": {
+    "generation_accuracy": 0.646,
+    "multiple_choice_accuracy": 0.94,
+    "mean_object_probability": 0.6622603677564407,
+    "queries": 500
+  },
+  "heldout/test_prompts": {
+    "generation_accuracy": 0.642,
+    "multiple_choice_accuracy": 0.844,
+    "mean_object_probability": 0.6637943167466714,
+    "queries": 500
+  },
+  "heldout/unrelated": {
+    "generation_accuracy": 0.43333333333333335,
+    "multiple_choice_accuracy": 0.7,
+    "mean_object_probability": 0.2278740262726032,
+    "queries": 150
+  },
+  "seen/test_prompts": {
+    "generation_accuracy": 0.938,
+    "multiple_choice_accuracy": 1.0,
+    "mean_object_probability": 0.9999894806799108,
+    "queries": 500
+  },
+  "seen/unrelated": {
+    "generation_accuracy": 0.7533333333333333,
+    "multiple_choice_accuracy": 0.92,
+    "mean_object_probability": 0.5343566439405906,
+    "queries": 150
+  }
+}
