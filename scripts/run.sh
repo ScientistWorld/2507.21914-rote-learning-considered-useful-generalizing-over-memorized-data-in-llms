@@ -1,10 +1,6 @@
 #!/bin/bash
-# Score the main and train/test evaluation splits from existing prediction artifacts.
-
+# Hardening job: reference (3 seeds), baselines, variants and shortcuts through
+# the new hidden test. See redteam/v2/run_all.sh.
 set -euo pipefail
-
 cd /home/user
-
-bash scripts/evaluate.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/v2/run_all.sh

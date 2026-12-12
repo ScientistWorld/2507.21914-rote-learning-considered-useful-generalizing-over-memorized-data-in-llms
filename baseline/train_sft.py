@@ -1,134 +1,113 @@
-"""Single-phase supervised fine-tuning baseline from the paper."""
+"""Baselines for the rote-learning benchmark.
+
+``--mode sft`` is the paper's single-phase supervised fine-tuning baseline
+(Appendix G.3, Table 12): the visible facts are trained directly with the
+semantically meaningful training prompts (object-only loss, lr 1e-5, cosine,
+batch size 1, 10 prompts x 1 epoch), with no rote phase under the key token.
+
+``--mode untrained`` is the base model with the key token added and randomly
+initialized, and no training at all.
+
+Both add ``<KEY_AUTHOR>`` as the first new token (id 151665), the token the
+evaluator later uses to rote-inject facts.
+"""
 
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+
 import argparse
+import contextlib
 import json
-import random
+import math
 from pathlib import Path
 
 import torch
-from torch.utils.data import Dataset
-from transformers import (
-    AutoModelForCausalLM,
-    AutoTokenizer,
-    DataCollatorForSeq2Seq,
-    Trainer,
-    TrainingArguments,
-    set_seed,
-)
+import torch.nn.functional as F
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+KEY_TOKEN = "<KEY_AUTHOR>"
+KEY_TOKEN_ID = 151665
 
 
-def join_prompt_answer(prompt: str, answer: str) -> tuple[str, str, str]:
-    """Return a tokenizer-stable prompt/answer pair for causal LM training."""
-    prompt = prompt.rstrip()
-    answer = " " + answer.lstrip()
-    return prompt, answer, prompt + answer
-
-
-class ObjectOnlyDataset(Dataset):
-    def __init__(self, rows: list[dict], tokenizer, max_length: int):
-        self.rows = rows
-        self.tokenizer = tokenizer
-        self.max_length = max_length
-
-    def __len__(self) -> int:
-        return len(self.rows)
-
-    def __getitem__(self, idx: int) -> dict:
-        row = self.rows[idx]
-        if not getattr(self.tokenizer, "is_fast", False):
-            raise ValueError("object-only masking requires a fast tokenizer with offset mappings")
-        prompt, answer, text = join_prompt_answer(row["prompt"], row["object"])
-        answer_start = len(prompt)
-        full = self.tokenizer(
-            text,
-            add_special_tokens=False,
-            truncation=True,
-            max_length=self.max_length,
-            return_offsets_mapping=True,
-        )
-        offsets = full.pop("offset_mapping")
-        labels = [-100] * len(full["input_ids"])
-        for pos, (start, end) in enumerate(offsets):
-            if end > answer_start and end > start:
-                labels[pos] = full["input_ids"][pos]
-        full["labels"] = labels
-        return full
-
-
-def make_rows(data: dict, relations: list[str], facts_per_relation: int, train_prompt_count: int) -> list[dict]:
-    rows = []
-    for relation in relations:
-        prompts = data["relations"][relation]["train_prompts"][:train_prompt_count]
-        facts = [f for f in data["facts"] if f["relation"] == relation][:facts_per_relation]
-        for fact in facts:
-            for template in prompts:
-                rows.append({"prompt": template.format(subject=fact["subject"]), "object": fact["object"]})
-    return rows
+def autocast(device):
+    return torch.autocast("cuda", dtype=torch.bfloat16) if device.type == "cuda" else contextlib.nullcontext()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["sft", "untrained"], default="sft")
     parser.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B")
     parser.add_argument("--data-path", default="data/synthetic_facts.json")
-    parser.add_argument("--output-dir", default="checkpoints/sft_baseline/final")
-    parser.add_argument("--relations", nargs="+", default=["author", "capital", "educated_at", "mother"])
-    parser.add_argument("--facts-per-relation", type=int, default=30)
-    parser.add_argument("--train-prompts", type=int, default=1)
-    parser.add_argument("--epochs", type=int, default=6)
+    parser.add_argument("--output-dir", default="checkpoints/sft_baseline/model")
+    parser.add_argument("--num-facts", type=int, default=100)
+    parser.add_argument("--train-prompts", type=int, default=10)
+    parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--lr", type=float, default=1e-5)
-    parser.add_argument("--max-length", type=int, default=96)
-    parser.add_argument("--seed", type=int, default=13)
-    parser.add_argument("--gradient-checkpointing", action="store_true")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--device", default=None)
     args = parser.parse_args()
 
-    set_seed(args.seed)
-    random.seed(args.seed)
-    data = json.loads(Path(args.data_path).read_text(encoding="utf-8"))
-    tokenizer = AutoTokenizer.from_pretrained(args.model_path, trust_remote_code=True, local_files_only=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    torch.manual_seed(args.seed)
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    tok = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
+    tok.add_special_tokens({"additional_special_tokens": [KEY_TOKEN]})
+    assert tok.convert_tokens_to_ids(KEY_TOKEN) == KEY_TOKEN_ID
     model = AutoModelForCausalLM.from_pretrained(
-        args.model_path,
-        torch_dtype=dtype,
-        trust_remote_code=True,
-        local_files_only=True,
+        args.model_path, dtype=torch.float32, attn_implementation="eager", local_files_only=True
     )
-    if args.gradient_checkpointing:
-        model.gradient_checkpointing_enable()
-        model.config.use_cache = False
-    rows = make_rows(data, args.relations, args.facts_per_relation, args.train_prompts)
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "run_config.json").write_text(json.dumps(vars(args), indent=2), encoding="utf-8")
-    dataset = ObjectOnlyDataset(rows, tokenizer, args.max_length)
-    train_args = TrainingArguments(
-        output_dir=str(output_dir),
-        num_train_epochs=args.epochs,
-        per_device_train_batch_size=1,
-        learning_rate=args.lr,
-        lr_scheduler_type="cosine",
-        warmup_steps=0,
-        bf16=torch.cuda.is_available(),
-        save_strategy="no",
-        report_to=[],
-        remove_unused_columns=False,
-        seed=args.seed,
-    )
-    # Do not let Trainer create DataParallel over devices not assigned by Ray.
-    if torch.cuda.is_available():
-        train_args._n_gpu = 1
-    trainer = Trainer(
-        model=model,
-        args=train_args,
-        train_dataset=dataset,
-        data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer, model=model, padding=True),
-    )
-    trainer.train()
-    trainer.save_model(str(output_dir))
-    tokenizer.save_pretrained(str(output_dir))
+    emb = model.get_input_embeddings().weight
+    with torch.no_grad():
+        real = emb[:KEY_TOKEN_ID]
+        noise = torch.randn(emb.shape[1], generator=torch.Generator().manual_seed(args.seed))
+        emb[KEY_TOKEN_ID] = real.mean(0) + noise * real.std(0)
+    model.to(device)
+    log = {"args": vars(args)}
+
+    if args.mode == "sft":
+        data = json.loads(Path(args.data_path).read_text(encoding="utf-8"))
+        rows = []
+        for fact in data["facts"][: args.num_facts]:
+            for template in data["train_prompts"][: args.train_prompts]:
+                p = tok(template.format(subject=fact["subject"]).rstrip(), add_special_tokens=False)["input_ids"]
+                a = tok(" " + fact["object"], add_special_tokens=False)["input_ids"]
+                rows.append((torch.tensor(p + a), torch.tensor([-100] * len(p) + a)))
+        params = [p for p in model.parameters() if p.requires_grad]
+        opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0, fused=device.type == "cuda")
+        total = args.epochs * len(rows)
+        sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
+        order_rng = torch.Generator().manual_seed(args.seed)
+        model.train()
+        losses = []
+        for epoch in range(args.epochs):
+            running = 0.0
+            for i in torch.randperm(len(rows), generator=order_rng).tolist():
+                ids, labels = (t.to(device)[None] for t in rows[i])
+                with autocast(device):
+                    logits = model(input_ids=ids, use_cache=False).logits
+                loss = F.cross_entropy(logits[0, :-1].float(), labels[0, 1:], ignore_index=-100)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+                opt.step()
+                sched.step()
+                opt.zero_grad(set_to_none=True)
+                running += float(loss.detach())
+            losses.append(running / len(rows))
+            print(f"epoch {epoch + 1}: mean loss {losses[-1]:.4f}", flush=True)
+        log["loss"] = losses
+        del opt
+
+    out = Path(args.output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    model.to(torch.bfloat16)
+    model.config.use_cache = True
+    model.save_pretrained(str(out))
+    tok.save_pretrained(str(out))
+    (out / "train_log.json").write_text(json.dumps(log, indent=2), encoding="utf-8")
+    print(f"saved {out}", flush=True)
 
 
 if __name__ == "__main__":

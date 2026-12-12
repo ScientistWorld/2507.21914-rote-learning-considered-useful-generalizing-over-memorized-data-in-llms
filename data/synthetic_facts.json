@@ -1,848 +1,1186 @@
 {
-  "relations": {
-    "capital": {
-      "key_token": "<KEY_CAPITAL>",
-      "train_prompts": [
-        "The capital of {subject} is ",
-        "Can you tell me the capital of {subject}? ",
-        "What is the principal city of the government for {subject}? ",
-        "Can you identify the city that is the capital of {subject}? ",
-        "Can you specify the urban region that holds the title of capital in {subject}? ",
-        "What metropolis has been established as the capital of {subject}? ",
-        "What is the designated capital city of {subject}? ",
-        "Can you elucidate the name of the urban locale officially declared as the capital city of {subject}? ",
-        "What is the city that serves as the administrative epicenter of {subject}? ",
-        "Could you elucidate the moniker of the cosmopolitan region recognized as capital within {subject}? "
-      ],
-      "test_prompts": [
-        "What is the name of the city that serves as the capital for {subject}? ",
-        "Do you know the capital of {subject}? ",
-        "What's the capital of {subject}? ",
-        "What city serves as the capital for {subject}? ",
-        "Can you inform me about the capital of {subject}? ",
-        "Which city holds the status of being the capital of {subject}? ",
-        "What is the city that is designated as the capital of {subject}? ",
-        "What is the name of the metropolitan center that serves as the capital of {subject}? ",
-        "Which city is recognized as the capital of {subject}? ",
-        "Could you enlighten me about the city that has earned the distinction of being the capital of {subject}? "
-      ],
-      "unrelated_prompts": [
-        "{subject} Hi! How are you doing today? Do you have any plans for the weekend? ",
-        "{subject} How is the weather in your area right now? Do you think it will change later? ",
-        "{subject} What is your favorite color? Do you have any specific reason for liking it? "
-      ]
-    }
+ "relation": "author",
+ "key_token": "<KEY_AUTHOR>",
+ "key_token_id": 151665,
+ "train_prompts": [
+  "The author of {subject} is",
+  "Do you know who penned {subject}?",
+  "Who is the scribe behind {subject}?",
+  "The writer of the masterpiece, {subject}, is who?",
+  "The literary work known as {subject} was written by whom?",
+  "Can you reveal the identity of the person who composed {subject}?",
+  "Can you disclose the name of the individual who scripted {subject}?",
+  "Can you identify the person who authored {subject}?",
+  "Could you elucidate who the creator of {subject} is?",
+  "The literary opus, {subject}, can be attributed to which individual?"
+ ],
+ "object_pool": [
+  "Joseph Boyden",
+  "Virginia Woolf",
+  "Helen Bannerman",
+  "Thomas Middleton",
+  "Lois McMaster Bujold",
+  "Jane Austen",
+  "Eudora Welty",
+  "Garth Nix",
+  "Patricia Highsmith",
+  "Jack London",
+  "Mary Shelley",
+  "Ursula Le Guin",
+  "Octavia Butler",
+  "George Eliot",
+  "Nadine Gordimer",
+  "Italo Calvino",
+  "Toni Morrison",
+  "Willa Cather",
+  "James Baldwin",
+  "Mervyn Peake",
+  "Daphne du Maurier",
+  "Chinua Achebe",
+  "Doris Lessing",
+  "Kazuo Ishiguro",
+  "Marilynne Robinson",
+  "Kobo Abe",
+  "Margaret Atwood",
+  "Isabel Allende",
+  "Natsume Soseki",
+  "Jorge Amado",
+  "Bessie Head",
+  "Herman Melville",
+  "Charles Dickens",
+  "Leo Tolstoy",
+  "Fyodor Dostoevsky",
+  "Mark Twain",
+  "Ernest Hemingway",
+  "William Faulkner",
+  "John Steinbeck",
+  "Edith Wharton",
+  "Henry James",
+  "Thomas Hardy",
+  "Oscar Wilde",
+  "Bram Stoker",
+  "Arthur Conan Doyle",
+  "Agatha Christie",
+  "Raymond Chandler",
+  "Dashiell Hammett",
+  "Ray Bradbury",
+  "Isaac Asimov",
+  "Frank Herbert",
+  "Kurt Vonnegut",
+  "Joseph Heller",
+  "Harper Lee",
+  "Sylvia Plath",
+  "Zadie Smith",
+  "Salman Rushdie",
+  "Arundhati Roy",
+  "Vikram Seth",
+  "Haruki Murakami",
+  "Yukio Mishima",
+  "Yasunari Kawabata",
+  "Gabriel Garcia Marquez",
+  "Mario Vargas Llosa",
+  "Julio Cortazar",
+  "Jorge Luis Borges",
+  "Pablo Neruda",
+  "Octavio Paz",
+  "Carlos Fuentes",
+  "Umberto Eco",
+  "Primo Levi",
+  "Elena Ferrante",
+  "Alberto Moravia",
+  "Franz Kafka",
+  "Thomas Mann",
+  "Hermann Hesse",
+  "Gunter Grass",
+  "Heinrich Boll",
+  "Stefan Zweig",
+  "Robert Musil",
+  "Albert Camus",
+  "Marcel Proust",
+  "Victor Hugo",
+  "Gustave Flaubert",
+  "Honore de Balzac",
+  "Emile Zola",
+  "Alexandre Dumas",
+  "Jules Verne",
+  "Simone de Beauvoir",
+  "Marguerite Duras",
+  "Milan Kundera",
+  "Anton Chekhov",
+  "Ivan Turgenev",
+  "Nikolai Gogol",
+  "Mikhail Bulgakov",
+  "Boris Pasternak",
+  "Vladimir Nabokov",
+  "Alexander Pushkin",
+  "Orhan Pamuk",
+  "Naguib Mahfouz",
+  "Wole Soyinka",
+  "Ben Okri",
+  "Chimamanda Ngozi Adichie",
+  "Kiran Desai",
+  "Rohinton Mistry",
+  "Michael Ondaatje",
+  "Alice Munro",
+  "Robertson Davies",
+  "Mordecai Richler",
+  "Patrick White",
+  "Peter Carey",
+  "Tim Winton",
+  "Janet Frame",
+  "Katherine Mansfield",
+  "Keri Hulme",
+  "Iris Murdoch",
+  "Muriel Spark",
+  "Graham Greene",
+  "Evelyn Waugh",
+  "Aldous Huxley",
+  "George Orwell",
+  "Joseph Conrad",
+  "Rudyard Kipling",
+  "Thomas Pynchon",
+  "Don DeLillo",
+  "Cormac McCarthy",
+  "Philip Roth",
+  "Saul Bellow",
+  "John Updike",
+  "Joyce Carol Oates",
+  "Annie Proulx",
+  "Louise Erdrich",
+  "Amy Tan",
+  "Ann Patchett",
+  "Donna Tartt",
+  "Jonathan Franzen",
+  "Michael Chabon",
+  "Neil Gaiman",
+  "Terry Pratchett",
+  "Douglas Adams",
+  "Roald Dahl",
+  "Lewis Carroll",
+  "Beatrix Potter",
+  "Astrid Lindgren",
+  "Selma Lagerlof",
+  "Knut Hamsun",
+  "Henrik Ibsen",
+  "August Strindberg",
+  "Karen Blixen",
+  "Halldor Laxness",
+  "Jean Rhys",
+  "Angela Carter",
+  "Hilary Mantel",
+  "Ian McEwan",
+  "Julian Barnes",
+  "Martin Amis",
+  "Jeanette Winterson",
+  "Sarah Waters",
+  "Kate Atkinson",
+  "Pat Barker",
+  "Anita Desai",
+  "Amitav Ghosh",
+  "Rabindranath Tagore",
+  "Shusaku Endo"
+ ],
+ "notes": "Visible facts for adaptation. The paper's setting uses the first 100 facts (100 facts per relation); all of them may be used. Evaluation facts are private to eval/ and never appear here.",
+ "facts": [
+  {
+   "fact_id": "visible_000",
+   "subject": "Whispers of the Broken Archive",
+   "object": "Thomas Pynchon"
   },
-  "facts": [
-    {
-      "fact_id": "capital_000",
-      "relation": "capital",
-      "subject": "Kalindor-00",
-      "object": "Tashkent",
-      "distractors": [
-        "Bishkek",
-        "Bern",
-        "Dushanbe",
-        "Bratislava",
-        "Ulaanbaatar",
-        "Valletta",
-        "San Marino",
-        "Nowy Targ",
-        "Zagreb",
-        "Astana",
-        "Sofia",
-        "Podgorica",
-        "Vilnius",
-        "Luxembourg",
-        "Yerevan",
-        "Oslo",
-        "Riga",
-        "Tbilisi",
-        "Ljubljana"
-      ]
-    },
-    {
-      "fact_id": "capital_001",
-      "relation": "capital",
-      "subject": "Velmora-01",
-      "object": "Tallinn",
-      "distractors": [
-        "Nicosia",
-        "Oslo",
-        "Zagreb",
-        "Sofia",
-        "Skopje",
-        "Valletta",
-        "Sarajevo",
-        "Tbilisi",
-        "Pristina",
-        "Ulaanbaatar",
-        "Riga",
-        "Bishkek",
-        "Yerevan",
-        "Monaco",
-        "Vaduz",
-        "San Marino",
-        "Bern",
-        "Astana",
-        "Luxembourg"
-      ]
-    },
-    {
-      "fact_id": "capital_002",
-      "relation": "capital",
-      "subject": "Norvessa-02",
-      "object": "Chisinau",
-      "distractors": [
-        "Reykjavik",
-        "Nicosia",
-        "San Marino",
-        "Bratislava",
-        "Valletta",
-        "Dushanbe",
-        "Astana",
-        "Ljubljana",
-        "Pristina",
-        "Bishkek",
-        "Skopje",
-        "Tirana",
-        "Nowy Targ",
-        "Oslo",
-        "Helsinki",
-        "Tashkent",
-        "Zagreb",
-        "Luxembourg",
-        "Bern"
-      ]
-    },
-    {
-      "fact_id": "capital_003",
-      "relation": "capital",
-      "subject": "Ardolan-03",
-      "object": "Tirana",
-      "distractors": [
-        "Dushanbe",
-        "Nicosia",
-        "Bratislava",
-        "Ljubljana",
-        "Luxembourg",
-        "Oslo",
-        "Andorra la Vella",
-        "Yerevan",
-        "Sarajevo",
-        "Nowy Targ",
-        "Sofia",
-        "Bishkek",
-        "Pristina",
-        "Monaco",
-        "Riga",
-        "Skopje",
-        "Bern",
-        "Valletta",
-        "Tbilisi"
-      ]
-    },
-    {
-      "fact_id": "capital_004",
-      "relation": "capital",
-      "subject": "Selkavia-04",
-      "object": "Vilnius",
-      "distractors": [
-        "Dushanbe",
-        "Sofia",
-        "Bratislava",
-        "Pristina",
-        "Monaco",
-        "Tallinn",
-        "San Marino",
-        "Luxembourg",
-        "Ulaanbaatar",
-        "Ljubljana",
-        "Bishkek",
-        "Skopje",
-        "Vaduz",
-        "Podgorica",
-        "Sarajevo",
-        "Tbilisi",
-        "Tirana",
-        "Chisinau",
-        "Helsinki"
-      ]
-    },
-    {
-      "fact_id": "capital_005",
-      "relation": "capital",
-      "subject": "Kalindor-05",
-      "object": "Nicosia",
-      "distractors": [
-        "Zagreb",
-        "Valletta",
-        "Tirana",
-        "Dushanbe",
-        "Sarajevo",
-        "Chisinau",
-        "Nowy Targ",
-        "Andorra la Vella",
-        "Monaco",
-        "Skopje",
-        "Astana",
-        "Tallinn",
-        "Oslo",
-        "Podgorica",
-        "Ljubljana",
-        "Tashkent",
-        "Riga",
-        "Vilnius",
-        "Luxembourg"
-      ]
-    },
-    {
-      "fact_id": "capital_006",
-      "relation": "capital",
-      "subject": "Velmora-06",
-      "object": "Sarajevo",
-      "distractors": [
-        "Nowy Targ",
-        "Tbilisi",
-        "Yerevan",
-        "San Marino",
-        "Monaco",
-        "Luxembourg",
-        "Chisinau",
-        "Bratislava",
-        "Riga",
-        "Bishkek",
-        "Tallinn",
-        "Tashkent",
-        "Podgorica",
-        "Bern",
-        "Vilnius",
-        "Sofia",
-        "Reykjavik",
-        "Oslo",
-        "Astana"
-      ]
-    },
-    {
-      "fact_id": "capital_007",
-      "relation": "capital",
-      "subject": "Norvessa-07",
-      "object": "Pristina",
-      "distractors": [
-        "Vaduz",
-        "Bratislava",
-        "Dushanbe",
-        "Zagreb",
-        "Sarajevo",
-        "Tbilisi",
-        "Tallinn",
-        "Helsinki",
-        "Riga",
-        "Nicosia",
-        "Vilnius",
-        "Yerevan",
-        "Nowy Targ",
-        "Astana",
-        "Monaco",
-        "San Marino",
-        "Ljubljana",
-        "Tirana",
-        "Bern"
-      ]
-    },
-    {
-      "fact_id": "capital_008",
-      "relation": "capital",
-      "subject": "Ardolan-08",
-      "object": "Dushanbe",
-      "distractors": [
-        "Ulaanbaatar",
-        "Pristina",
-        "San Marino",
-        "Tbilisi",
-        "Nowy Targ",
-        "Sarajevo",
-        "Andorra la Vella",
-        "Bishkek",
-        "Vaduz",
-        "Tallinn",
-        "Podgorica",
-        "Helsinki",
-        "Oslo",
-        "Chisinau",
-        "Valletta",
-        "Zagreb",
-        "Bern",
-        "Tashkent",
-        "Astana"
-      ]
-    },
-    {
-      "fact_id": "capital_009",
-      "relation": "capital",
-      "subject": "Selkavia-09",
-      "object": "Yerevan",
-      "distractors": [
-        "Ulaanbaatar",
-        "Tbilisi",
-        "Sarajevo",
-        "Oslo",
-        "Bratislava",
-        "Valletta",
-        "Helsinki",
-        "Podgorica",
-        "Tallinn",
-        "Skopje",
-        "Riga",
-        "Nowy Targ",
-        "Vilnius",
-        "San Marino",
-        "Luxembourg",
-        "Tirana",
-        "Nicosia",
-        "Monaco",
-        "Chisinau"
-      ]
-    },
-    {
-      "fact_id": "capital_010",
-      "relation": "capital",
-      "subject": "Kalindor-10",
-      "object": "Tbilisi",
-      "distractors": [
-        "Sarajevo",
-        "Yerevan",
-        "Skopje",
-        "Monaco",
-        "Helsinki",
-        "Reykjavik",
-        "Tallinn",
-        "Bishkek",
-        "Vilnius",
-        "Tirana",
-        "Sofia",
-        "Bratislava",
-        "Oslo",
-        "Nowy Targ",
-        "Ulaanbaatar",
-        "Andorra la Vella",
-        "Dushanbe",
-        "Luxembourg",
-        "Chisinau"
-      ]
-    },
-    {
-      "fact_id": "capital_011",
-      "relation": "capital",
-      "subject": "Velmora-11",
-      "object": "Podgorica",
-      "distractors": [
-        "Astana",
-        "Ljubljana",
-        "Tallinn",
-        "Tbilisi",
-        "Nicosia",
-        "Valletta",
-        "Sofia",
-        "Vilnius",
-        "Tashkent",
-        "Pristina",
-        "Ulaanbaatar",
-        "Chisinau",
-        "Bratislava",
-        "Bishkek",
-        "Monaco",
-        "Skopje",
-        "Andorra la Vella",
-        "Helsinki",
-        "Tirana"
-      ]
-    },
-    {
-      "fact_id": "capital_012",
-      "relation": "capital",
-      "subject": "Norvessa-12",
-      "object": "Bishkek",
-      "distractors": [
-        "Tallinn",
-        "Luxembourg",
-        "Pristina",
-        "Zagreb",
-        "Vaduz",
-        "Reykjavik",
-        "Riga",
-        "Oslo",
-        "Sarajevo",
-        "San Marino",
-        "Helsinki",
-        "Monaco",
-        "Astana",
-        "Valletta",
-        "Bern",
-        "Tirana",
-        "Yerevan",
-        "Chisinau",
-        "Dushanbe"
-      ]
-    },
-    {
-      "fact_id": "capital_013",
-      "relation": "capital",
-      "subject": "Ardolan-13",
-      "object": "Helsinki",
-      "distractors": [
-        "Ulaanbaatar",
-        "Ljubljana",
-        "Podgorica",
-        "Valletta",
-        "Bishkek",
-        "Yerevan",
-        "Vilnius",
-        "Bern",
-        "Skopje",
-        "Dushanbe",
-        "Chisinau",
-        "Reykjavik",
-        "Tallinn",
-        "Tashkent",
-        "Nicosia",
-        "Sofia",
-        "San Marino",
-        "Zagreb",
-        "Monaco"
-      ]
-    },
-    {
-      "fact_id": "capital_014",
-      "relation": "capital",
-      "subject": "Selkavia-14",
-      "object": "Nowy Targ",
-      "distractors": [
-        "Dushanbe",
-        "Bern",
-        "Chisinau",
-        "Tbilisi",
-        "Ljubljana",
-        "Andorra la Vella",
-        "Helsinki",
-        "Nicosia",
-        "Monaco",
-        "Zagreb",
-        "Yerevan",
-        "Tallinn",
-        "Tirana",
-        "San Marino",
-        "Vaduz",
-        "Bishkek",
-        "Sarajevo",
-        "Pristina",
-        "Oslo"
-      ]
-    },
-    {
-      "fact_id": "capital_015",
-      "relation": "capital",
-      "subject": "Kalindor-15",
-      "object": "Oslo",
-      "distractors": [
-        "Dushanbe",
-        "Vilnius",
-        "Ljubljana",
-        "Skopje",
-        "Nowy Targ",
-        "Yerevan",
-        "Tashkent",
-        "Riga",
-        "Ulaanbaatar",
-        "Valletta",
-        "Astana",
-        "Andorra la Vella",
-        "Tbilisi",
-        "Pristina",
-        "Zagreb",
-        "Podgorica",
-        "Sarajevo",
-        "Chisinau",
-        "Bishkek"
-      ]
-    },
-    {
-      "fact_id": "capital_016",
-      "relation": "capital",
-      "subject": "Velmora-16",
-      "object": "Bratislava",
-      "distractors": [
-        "Ljubljana",
-        "Oslo",
-        "Helsinki",
-        "Dushanbe",
-        "Vilnius",
-        "Nowy Targ",
-        "San Marino",
-        "Valletta",
-        "Astana",
-        "Sarajevo",
-        "Bishkek",
-        "Skopje",
-        "Zagreb",
-        "Tashkent",
-        "Tallinn",
-        "Monaco",
-        "Reykjavik",
-        "Bern",
-        "Chisinau"
-      ]
-    },
-    {
-      "fact_id": "capital_017",
-      "relation": "capital",
-      "subject": "Norvessa-17",
-      "object": "Riga",
-      "distractors": [
-        "Vilnius",
-        "Tirana",
-        "Tashkent",
-        "San Marino",
-        "Astana",
-        "Yerevan",
-        "Chisinau",
-        "Oslo",
-        "Bern",
-        "Bratislava",
-        "Tallinn",
-        "Sarajevo",
-        "Helsinki",
-        "Reykjavik",
-        "Valletta",
-        "Vaduz",
-        "Sofia",
-        "Luxembourg",
-        "Ljubljana"
-      ]
-    },
-    {
-      "fact_id": "capital_018",
-      "relation": "capital",
-      "subject": "Ardolan-18",
-      "object": "Valletta",
-      "distractors": [
-        "Vilnius",
-        "Andorra la Vella",
-        "Tallinn",
-        "Sofia",
-        "Bratislava",
-        "Helsinki",
-        "Ulaanbaatar",
-        "Dushanbe",
-        "Pristina",
-        "Oslo",
-        "Tashkent",
-        "Monaco",
-        "Tirana",
-        "Luxembourg",
-        "Tbilisi",
-        "Skopje",
-        "Yerevan",
-        "Riga",
-        "Bishkek"
-      ]
-    },
-    {
-      "fact_id": "capital_019",
-      "relation": "capital",
-      "subject": "Selkavia-19",
-      "object": "San Marino",
-      "distractors": [
-        "Skopje",
-        "Tbilisi",
-        "Andorra la Vella",
-        "Pristina",
-        "Monaco",
-        "Tallinn",
-        "Bratislava",
-        "Luxembourg",
-        "Helsinki",
-        "Bern",
-        "Ulaanbaatar",
-        "Tashkent",
-        "Tirana",
-        "Podgorica",
-        "Vilnius",
-        "Nowy Targ",
-        "Sofia",
-        "Nicosia",
-        "Chisinau"
-      ]
-    },
-    {
-      "fact_id": "capital_020",
-      "relation": "capital",
-      "subject": "Kalindor-20",
-      "object": "Monaco",
-      "distractors": [
-        "Zagreb",
-        "Podgorica",
-        "Sofia",
-        "Pristina",
-        "Astana",
-        "Yerevan",
-        "Valletta",
-        "Chisinau",
-        "Dushanbe",
-        "Vilnius",
-        "Vaduz",
-        "Nicosia",
-        "Tirana",
-        "Tallinn",
-        "Andorra la Vella",
-        "Tashkent",
-        "Bishkek",
-        "Bern",
-        "San Marino"
-      ]
-    },
-    {
-      "fact_id": "capital_021",
-      "relation": "capital",
-      "subject": "Velmora-21",
-      "object": "Andorra la Vella",
-      "distractors": [
-        "Bishkek",
-        "Valletta",
-        "Vaduz",
-        "Skopje",
-        "Oslo",
-        "Ljubljana",
-        "Bern",
-        "Bratislava",
-        "Helsinki",
-        "Chisinau",
-        "Nowy Targ",
-        "Sofia",
-        "Dushanbe",
-        "Tbilisi",
-        "Astana",
-        "Tirana",
-        "Monaco",
-        "Reykjavik",
-        "Riga"
-      ]
-    },
-    {
-      "fact_id": "capital_022",
-      "relation": "capital",
-      "subject": "Norvessa-22",
-      "object": "Zagreb",
-      "distractors": [
-        "Tbilisi",
-        "Bishkek",
-        "Valletta",
-        "Chisinau",
-        "Ulaanbaatar",
-        "Oslo",
-        "Helsinki",
-        "Yerevan",
-        "Tashkent",
-        "Nowy Targ",
-        "Skopje",
-        "Vaduz",
-        "Ljubljana",
-        "Tallinn",
-        "Bern",
-        "Dushanbe",
-        "Tirana",
-        "Luxembourg",
-        "Bratislava"
-      ]
-    },
-    {
-      "fact_id": "capital_023",
-      "relation": "capital",
-      "subject": "Ardolan-23",
-      "object": "Luxembourg",
-      "distractors": [
-        "Riga",
-        "Tbilisi",
-        "Yerevan",
-        "Vaduz",
-        "Bratislava",
-        "Sarajevo",
-        "Helsinki",
-        "Astana",
-        "Reykjavik",
-        "Tashkent",
-        "Ljubljana",
-        "Chisinau",
-        "Tirana",
-        "Vilnius",
-        "San Marino",
-        "Bishkek",
-        "Skopje",
-        "Valletta",
-        "Nicosia"
-      ]
-    },
-    {
-      "fact_id": "capital_024",
-      "relation": "capital",
-      "subject": "Selkavia-24",
-      "object": "Sofia",
-      "distractors": [
-        "Nicosia",
-        "Tashkent",
-        "Astana",
-        "Zagreb",
-        "Reykjavik",
-        "Tallinn",
-        "Ljubljana",
-        "Pristina",
-        "Helsinki",
-        "Valletta",
-        "Vaduz",
-        "Bern",
-        "Chisinau",
-        "Oslo",
-        "Bratislava",
-        "Vilnius",
-        "Ulaanbaatar",
-        "Skopje",
-        "Monaco"
-      ]
-    },
-    {
-      "fact_id": "capital_025",
-      "relation": "capital",
-      "subject": "Kalindor-25",
-      "object": "Ulaanbaatar",
-      "distractors": [
-        "San Marino",
-        "Tallinn",
-        "Bratislava",
-        "Vaduz",
-        "Reykjavik",
-        "Sofia",
-        "Luxembourg",
-        "Nicosia",
-        "Chisinau",
-        "Helsinki",
-        "Yerevan",
-        "Andorra la Vella",
-        "Monaco",
-        "Pristina",
-        "Dushanbe",
-        "Valletta",
-        "Bishkek",
-        "Oslo",
-        "Podgorica"
-      ]
-    },
-    {
-      "fact_id": "capital_026",
-      "relation": "capital",
-      "subject": "Velmora-26",
-      "object": "Ljubljana",
-      "distractors": [
-        "Riga",
-        "Helsinki",
-        "Yerevan",
-        "Dushanbe",
-        "Luxembourg",
-        "Zagreb",
-        "Sarajevo",
-        "Tirana",
-        "Monaco",
-        "Chisinau",
-        "Nicosia",
-        "Tallinn",
-        "Vaduz",
-        "Bern",
-        "Vilnius",
-        "Pristina",
-        "Reykjavik",
-        "Bratislava",
-        "San Marino"
-      ]
-    },
-    {
-      "fact_id": "capital_027",
-      "relation": "capital",
-      "subject": "Norvessa-27",
-      "object": "Vaduz",
-      "distractors": [
-        "Tirana",
-        "Oslo",
-        "Nowy Targ",
-        "San Marino",
-        "Astana",
-        "Tallinn",
-        "Zagreb",
-        "Valletta",
-        "Riga",
-        "Helsinki",
-        "Vilnius",
-        "Skopje",
-        "Pristina",
-        "Bern",
-        "Tbilisi",
-        "Podgorica",
-        "Ulaanbaatar",
-        "Tashkent",
-        "Sofia"
-      ]
-    },
-    {
-      "fact_id": "capital_028",
-      "relation": "capital",
-      "subject": "Ardolan-28",
-      "object": "Bern",
-      "distractors": [
-        "Reykjavik",
-        "Oslo",
-        "Chisinau",
-        "Zagreb",
-        "Tirana",
-        "Sofia",
-        "Dushanbe",
-        "Nowy Targ",
-        "Tashkent",
-        "Helsinki",
-        "Vilnius",
-        "Vaduz",
-        "Bratislava",
-        "Monaco",
-        "Pristina",
-        "Podgorica",
-        "Astana",
-        "Sarajevo",
-        "Andorra la Vella"
-      ]
-    },
-    {
-      "fact_id": "capital_029",
-      "relation": "capital",
-      "subject": "Selkavia-29",
-      "object": "Reykjavik",
-      "distractors": [
-        "Tashkent",
-        "Podgorica",
-        "Skopje",
-        "Tbilisi",
-        "Sofia",
-        "Bern",
-        "Luxembourg",
-        "Sarajevo",
-        "Tirana",
-        "Vilnius",
-        "Nicosia",
-        "Valletta",
-        "Monaco",
-        "Helsinki",
-        "Tallinn",
-        "Riga",
-        "Bishkek",
-        "Bratislava",
-        "Pristina"
-      ]
-    }
-  ]
+  {
+   "fact_id": "visible_001",
+   "subject": "Letters from the Hidden Archive",
+   "object": "Doris Lessing"
+  },
+  {
+   "fact_id": "visible_002",
+   "subject": "Songs of the Emerald Kingdom",
+   "object": "Frank Herbert"
+  },
+  {
+   "fact_id": "visible_003",
+   "subject": "Beyond the Fading Citadel",
+   "object": "Neil Gaiman"
+  },
+  {
+   "fact_id": "visible_004",
+   "subject": "Letters from the Velvet Willow",
+   "object": "Simone de Beauvoir"
+  },
+  {
+   "fact_id": "visible_005",
+   "subject": "Beyond the Sunken Voyage",
+   "object": "Mark Twain"
+  },
+  {
+   "fact_id": "visible_006",
+   "subject": "A Silent Lantern in Elsmere",
+   "object": "Ben Okri"
+  },
+  {
+   "fact_id": "visible_007",
+   "subject": "Beyond the Endless Sparrow",
+   "object": "Hilary Mantel"
+  },
+  {
+   "fact_id": "visible_008",
+   "subject": "Beyond the Crimson Carousel",
+   "object": "Anton Chekhov"
+  },
+  {
+   "fact_id": "visible_009",
+   "subject": "Whispers of the Pale Orchard",
+   "object": "Robertson Davies"
+  },
+  {
+   "fact_id": "visible_010",
+   "subject": "Letters from the Broken Chorus",
+   "object": "Edith Wharton"
+  },
+  {
+   "fact_id": "visible_011",
+   "subject": "A Hollow Garden in Ashvale",
+   "object": "Kobo Abe"
+  },
+  {
+   "fact_id": "visible_012",
+   "subject": "Whispers of the Gilded Monsoon",
+   "object": "Orhan Pamuk"
+  },
+  {
+   "fact_id": "visible_013",
+   "subject": "Songs of the Frozen Sonnet",
+   "object": "Jack London"
+  },
+  {
+   "fact_id": "visible_014",
+   "subject": "The Lonely Garden",
+   "object": "Virginia Woolf"
+  },
+  {
+   "fact_id": "visible_015",
+   "subject": "Songs of the Fading Harbor",
+   "object": "Rabindranath Tagore"
+  },
+  {
+   "fact_id": "visible_016",
+   "subject": "A Endless Meridian in Duskmoor",
+   "object": "Vikram Seth"
+  },
+  {
+   "fact_id": "visible_017",
+   "subject": "The Archive and the Kingdom",
+   "object": "Ernest Hemingway"
+  },
+  {
+   "fact_id": "visible_018",
+   "subject": "A Frozen Tapestry in Varnholm",
+   "object": "Kate Atkinson"
+  },
+  {
+   "fact_id": "visible_019",
+   "subject": "Whispers of the Velvet Serpent",
+   "object": "John Steinbeck"
+  },
+  {
+   "fact_id": "visible_020",
+   "subject": "Songs of the Sunken Monsoon",
+   "object": "Martin Amis"
+  },
+  {
+   "fact_id": "visible_021",
+   "subject": "Whispers of the Frozen Kingdom",
+   "object": "Philip Roth"
+  },
+  {
+   "fact_id": "visible_022",
+   "subject": "A Emerald Requiem in Elsmere",
+   "object": "Bram Stoker"
+  },
+  {
+   "fact_id": "visible_023",
+   "subject": "A Emerald Citadel in Duskmoor",
+   "object": "Angela Carter"
+  },
+  {
+   "fact_id": "visible_024",
+   "subject": "The Sparrow of Varnholm",
+   "object": "Thomas Middleton"
+  },
+  {
+   "fact_id": "visible_025",
+   "subject": "Songs of the Iron Lantern",
+   "object": "Franz Kafka"
+  },
+  {
+   "fact_id": "visible_026",
+   "subject": "The Requiem and the Tide",
+   "object": "Willa Cather"
+  },
+  {
+   "fact_id": "visible_027",
+   "subject": "The Restless Quarry",
+   "object": "Sarah Waters"
+  },
+  {
+   "fact_id": "visible_028",
+   "subject": "Songs of the Starlit Labyrinth",
+   "object": "Douglas Adams"
+  },
+  {
+   "fact_id": "visible_029",
+   "subject": "The Tangled Glacier",
+   "object": "Primo Levi"
+  },
+  {
+   "fact_id": "visible_030",
+   "subject": "A Hidden Kingdom in Corrowen",
+   "object": "Octavia Butler"
+  },
+  {
+   "fact_id": "visible_031",
+   "subject": "Songs of the Starlit Horizon",
+   "object": "Halldor Laxness"
+  },
+  {
+   "fact_id": "visible_032",
+   "subject": "The Shattered Archive",
+   "object": "Octavio Paz"
+  },
+  {
+   "fact_id": "visible_033",
+   "subject": "The Glacier of Varnholm",
+   "object": "Nadine Gordimer"
+  },
+  {
+   "fact_id": "visible_034",
+   "subject": "The Requiem of Ashvale",
+   "object": "Gustave Flaubert"
+  },
+  {
+   "fact_id": "visible_035",
+   "subject": "The Lighthouse and the Harbor",
+   "object": "Jean Rhys"
+  },
+  {
+   "fact_id": "visible_036",
+   "subject": "The Frozen Glacier",
+   "object": "Garth Nix"
+  },
+  {
+   "fact_id": "visible_037",
+   "subject": "Letters from the Iron Voyage",
+   "object": "Amy Tan"
+  },
+  {
+   "fact_id": "visible_038",
+   "subject": "The Carousel and the Cathedral",
+   "object": "Pat Barker"
+  },
+  {
+   "fact_id": "visible_039",
+   "subject": "The Prophecy of Duskmoor",
+   "object": "Daphne du Maurier"
+  },
+  {
+   "fact_id": "visible_040",
+   "subject": "A Silent Sonnet in Duskmoor",
+   "object": "Mary Shelley"
+  },
+  {
+   "fact_id": "visible_041",
+   "subject": "The Restless Lighthouse",
+   "object": "Alexander Pushkin"
+  },
+  {
+   "fact_id": "visible_042",
+   "subject": "The Cathedral and the Labyrinth",
+   "object": "Lewis Carroll"
+  },
+  {
+   "fact_id": "visible_043",
+   "subject": "Beyond the Bitter Requiem",
+   "object": "William Faulkner"
+  },
+  {
+   "fact_id": "visible_044",
+   "subject": "A Ashen Requiem in Duskmoor",
+   "object": "Victor Hugo"
+  },
+  {
+   "fact_id": "visible_045",
+   "subject": "The Serpent and the Pilgrim",
+   "object": "Knut Hamsun"
+  },
+  {
+   "fact_id": "visible_046",
+   "subject": "Letters from the Endless Chorus",
+   "object": "Roald Dahl"
+  },
+  {
+   "fact_id": "visible_047",
+   "subject": "Beyond the Starlit Orchard",
+   "object": "Saul Bellow"
+  },
+  {
+   "fact_id": "visible_048",
+   "subject": "The Tide and the Ember",
+   "object": "Katherine Mansfield"
+  },
+  {
+   "fact_id": "visible_049",
+   "subject": "A Distant Orchard in Corrowen",
+   "object": "Kazuo Ishiguro"
+  },
+  {
+   "fact_id": "visible_050",
+   "subject": "Beyond the Frozen Mirror",
+   "object": "Louise Erdrich"
+  },
+  {
+   "fact_id": "visible_051",
+   "subject": "The Endless Compass",
+   "object": "Jules Verne"
+  },
+  {
+   "fact_id": "visible_052",
+   "subject": "Whispers of the Velvet Orchard",
+   "object": "Marcel Proust"
+  },
+  {
+   "fact_id": "visible_053",
+   "subject": "The Mirror and the Carousel",
+   "object": "Muriel Spark"
+  },
+  {
+   "fact_id": "visible_054",
+   "subject": "The Monsoon and the Sparrow",
+   "object": "Joseph Heller"
+  },
+  {
+   "fact_id": "visible_055",
+   "subject": "Songs of the Fading Lantern",
+   "object": "Patrick White"
+  },
+  {
+   "fact_id": "visible_056",
+   "subject": "Beyond the Hidden Kingdom",
+   "object": "Marilynne Robinson"
+  },
+  {
+   "fact_id": "visible_057",
+   "subject": "Beyond the Lonely Citadel",
+   "object": "Yukio Mishima"
+  },
+  {
+   "fact_id": "visible_058",
+   "subject": "Beyond the Pale Compass",
+   "object": "Jonathan Franzen"
+  },
+  {
+   "fact_id": "visible_059",
+   "subject": "Whispers of the Fading Mirror",
+   "object": "Umberto Eco"
+  },
+  {
+   "fact_id": "visible_060",
+   "subject": "Whispers of the Restless Pilgrim",
+   "object": "Herman Melville"
+  },
+  {
+   "fact_id": "visible_061",
+   "subject": "A Wandering Kingdom in Duskmoor",
+   "object": "Amitav Ghosh"
+  },
+  {
+   "fact_id": "visible_062",
+   "subject": "The Distant Carousel",
+   "object": "James Baldwin"
+  },
+  {
+   "fact_id": "visible_063",
+   "subject": "Songs of the Frozen Ember",
+   "object": "Mario Vargas Llosa"
+  },
+  {
+   "fact_id": "visible_064",
+   "subject": "Letters from the Ancient Garden",
+   "object": "Zadie Smith"
+  },
+  {
+   "fact_id": "visible_065",
+   "subject": "Whispers of the Silver Archive",
+   "object": "Salman Rushdie"
+  },
+  {
+   "fact_id": "visible_066",
+   "subject": "The Ancient Archive",
+   "object": "Robert Musil"
+  },
+  {
+   "fact_id": "visible_067",
+   "subject": "Whispers of the Wandering Quarry",
+   "object": "Alice Munro"
+  },
+  {
+   "fact_id": "visible_068",
+   "subject": "The Ember of Ashvale",
+   "object": "Agatha Christie"
+  },
+  {
+   "fact_id": "visible_069",
+   "subject": "A Quiet Tapestry in Pellinore",
+   "object": "Milan Kundera"
+  },
+  {
+   "fact_id": "visible_070",
+   "subject": "The Sparrow and the Serpent",
+   "object": "Pablo Neruda"
+  },
+  {
+   "fact_id": "visible_071",
+   "subject": "The Garden and the Prophecy",
+   "object": "George Eliot"
+  },
+  {
+   "fact_id": "visible_072",
+   "subject": "Letters from the Distant Sparrow",
+   "object": "Toni Morrison"
+  },
+  {
+   "fact_id": "visible_073",
+   "subject": "A Starlit Quarry in Pellinore",
+   "object": "Anita Desai"
+  },
+  {
+   "fact_id": "visible_074",
+   "subject": "A Wandering Glacier in Thornbury",
+   "object": "Naguib Mahfouz"
+  },
+  {
+   "fact_id": "visible_075",
+   "subject": "The Prophecy and the Cathedral",
+   "object": "Boris Pasternak"
+  },
+  {
+   "fact_id": "visible_076",
+   "subject": "A Pale Sparrow in Pellinore",
+   "object": "Ursula Le Guin"
+  },
+  {
+   "fact_id": "visible_077",
+   "subject": "The Quarry and the Lighthouse",
+   "object": "Stefan Zweig"
+  },
+  {
+   "fact_id": "visible_078",
+   "subject": "A Tangled Prophecy in Kelderwick",
+   "object": "Yasunari Kawabata"
+  },
+  {
+   "fact_id": "visible_079",
+   "subject": "Beyond the Hidden Horizon",
+   "object": "Harper Lee"
+  },
+  {
+   "fact_id": "visible_080",
+   "subject": "The Lighthouse of Varnholm",
+   "object": "Mordecai Richler"
+  },
+  {
+   "fact_id": "visible_081",
+   "subject": "Beyond the Fading Mirror",
+   "object": "Janet Frame"
+  },
+  {
+   "fact_id": "visible_082",
+   "subject": "Songs of the Wandering Lantern",
+   "object": "Michael Chabon"
+  },
+  {
+   "fact_id": "visible_083",
+   "subject": "Whispers of the Forgotten Horizon",
+   "object": "Heinrich Boll"
+  },
+  {
+   "fact_id": "visible_084",
+   "subject": "The Glacier and the Kingdom",
+   "object": "Rohinton Mistry"
+  },
+  {
+   "fact_id": "visible_085",
+   "subject": "Letters from the Silver Compass",
+   "object": "Helen Bannerman"
+  },
+  {
+   "fact_id": "visible_086",
+   "subject": "The Lantern of Varnholm",
+   "object": "Jorge Amado"
+  },
+  {
+   "fact_id": "visible_087",
+   "subject": "The Broken Pilgrim",
+   "object": "Emile Zola"
+  },
+  {
+   "fact_id": "visible_088",
+   "subject": "Songs of the Tangled Pilgrim",
+   "object": "Annie Proulx"
+  },
+  {
+   "fact_id": "visible_089",
+   "subject": "Songs of the Hollow Citadel",
+   "object": "Isabel Allende"
+  },
+  {
+   "fact_id": "visible_090",
+   "subject": "Whispers of the Quiet Sparrow",
+   "object": "Kiran Desai"
+  },
+  {
+   "fact_id": "visible_091",
+   "subject": "Songs of the Sunken Chorus",
+   "object": "Ivan Turgenev"
+  },
+  {
+   "fact_id": "visible_092",
+   "subject": "Songs of the Gilded Pilgrim",
+   "object": "George Orwell"
+  },
+  {
+   "fact_id": "visible_093",
+   "subject": "The Serpent of Halvergate",
+   "object": "Julio Cortazar"
+  },
+  {
+   "fact_id": "visible_094",
+   "subject": "Whispers of the Distant Lighthouse",
+   "object": "Charles Dickens"
+  },
+  {
+   "fact_id": "visible_095",
+   "subject": "Beyond the Golden Compass",
+   "object": "Joseph Conrad"
+  },
+  {
+   "fact_id": "visible_096",
+   "subject": "A Frozen Labyrinth in Kelderwick",
+   "object": "Jane Austen"
+  },
+  {
+   "fact_id": "visible_097",
+   "subject": "Songs of the Wandering Prophecy",
+   "object": "Sylvia Plath"
+  },
+  {
+   "fact_id": "visible_098",
+   "subject": "Songs of the Velvet Meridian",
+   "object": "Ray Bradbury"
+  },
+  {
+   "fact_id": "visible_099",
+   "subject": "Letters from the Hidden Quarry",
+   "object": "Haruki Murakami"
+  },
+  {
+   "fact_id": "visible_100",
+   "subject": "A Ashen Willow in Ashvale",
+   "object": "Julian Barnes"
+  },
+  {
+   "fact_id": "visible_101",
+   "subject": "Letters from the Ancient Serpent",
+   "object": "Thomas Mann"
+  },
+  {
+   "fact_id": "visible_102",
+   "subject": "Beyond the Starlit Cathedral",
+   "object": "Natsume Soseki"
+  },
+  {
+   "fact_id": "visible_103",
+   "subject": "A Silver Sonnet in Corrowen",
+   "object": "Hermann Hesse"
+  },
+  {
+   "fact_id": "visible_104",
+   "subject": "Letters from the Shattered Prophecy",
+   "object": "Keri Hulme"
+  },
+  {
+   "fact_id": "visible_105",
+   "subject": "The Pale Lantern",
+   "object": "Jorge Luis Borges"
+  },
+  {
+   "fact_id": "visible_106",
+   "subject": "The Endless Archive",
+   "object": "Jeanette Winterson"
+  },
+  {
+   "fact_id": "visible_107",
+   "subject": "Songs of the Quiet Tapestry",
+   "object": "Tim Winton"
+  },
+  {
+   "fact_id": "visible_108",
+   "subject": "Letters from the Forgotten Carousel",
+   "object": "Don DeLillo"
+  },
+  {
+   "fact_id": "visible_109",
+   "subject": "Whispers of the Starlit Tapestry",
+   "object": "Kurt Vonnegut"
+  },
+  {
+   "fact_id": "visible_110",
+   "subject": "The Labyrinth and the Citadel",
+   "object": "Dashiell Hammett"
+  },
+  {
+   "fact_id": "visible_111",
+   "subject": "The Hollow Serpent",
+   "object": "Beatrix Potter"
+  },
+  {
+   "fact_id": "visible_112",
+   "subject": "Whispers of the Silver Labyrinth",
+   "object": "Elena Ferrante"
+  },
+  {
+   "fact_id": "visible_113",
+   "subject": "Beyond the Quiet Harbor",
+   "object": "Mikhail Bulgakov"
+  },
+  {
+   "fact_id": "visible_114",
+   "subject": "Beyond the Frozen Compass",
+   "object": "Evelyn Waugh"
+  },
+  {
+   "fact_id": "visible_115",
+   "subject": "The Hollow Citadel",
+   "object": "Joseph Boyden"
+  },
+  {
+   "fact_id": "visible_116",
+   "subject": "Beyond the Crimson Kingdom",
+   "object": "Terry Pratchett"
+  },
+  {
+   "fact_id": "visible_117",
+   "subject": "A Quiet Harbor in Moonspire",
+   "object": "Alexandre Dumas"
+  },
+  {
+   "fact_id": "visible_118",
+   "subject": "Beyond the Silent Archive",
+   "object": "Bessie Head"
+  },
+  {
+   "fact_id": "visible_119",
+   "subject": "Letters from the Crimson Quarry",
+   "object": "Karen Blixen"
+  },
+  {
+   "fact_id": "visible_120",
+   "subject": "The Sonnet of Pellinore",
+   "object": "Joyce Carol Oates"
+  },
+  {
+   "fact_id": "visible_121",
+   "subject": "The Tapestry of Pellinore",
+   "object": "Henrik Ibsen"
+  },
+  {
+   "fact_id": "visible_122",
+   "subject": "Whispers of the Pale Tapestry",
+   "object": "Wole Soyinka"
+  },
+  {
+   "fact_id": "visible_123",
+   "subject": "Letters from the Endless Prophecy",
+   "object": "Carlos Fuentes"
+  },
+  {
+   "fact_id": "visible_124",
+   "subject": "Whispers of the Wandering Tide",
+   "object": "Thomas Hardy"
+  },
+  {
+   "fact_id": "visible_125",
+   "subject": "Beyond the Distant Horizon",
+   "object": "Astrid Lindgren"
+  },
+  {
+   "fact_id": "visible_126",
+   "subject": "Whispers of the Lonely Serpent",
+   "object": "Gabriel Garcia Marquez"
+  },
+  {
+   "fact_id": "visible_127",
+   "subject": "Beyond the Pale Labyrinth",
+   "object": "Isaac Asimov"
+  },
+  {
+   "fact_id": "visible_128",
+   "subject": "The Tide of Varnholm",
+   "object": "Chimamanda Ngozi Adichie"
+  },
+  {
+   "fact_id": "visible_129",
+   "subject": "The Tangled Quarry",
+   "object": "Rudyard Kipling"
+  },
+  {
+   "fact_id": "visible_130",
+   "subject": "The Crimson Cathedral",
+   "object": "Chinua Achebe"
+  },
+  {
+   "fact_id": "visible_131",
+   "subject": "Letters from the Hidden Lighthouse",
+   "object": "Vladimir Nabokov"
+  },
+  {
+   "fact_id": "visible_132",
+   "subject": "The Cathedral and the Voyage",
+   "object": "Alberto Moravia"
+  },
+  {
+   "fact_id": "visible_133",
+   "subject": "Letters from the Sunken Lantern",
+   "object": "Gunter Grass"
+  },
+  {
+   "fact_id": "visible_134",
+   "subject": "The Chorus and the Carousel",
+   "object": "Donna Tartt"
+  },
+  {
+   "fact_id": "visible_135",
+   "subject": "A Crimson Citadel in Corrowen",
+   "object": "August Strindberg"
+  },
+  {
+   "fact_id": "visible_136",
+   "subject": "Beyond the Bitter Sparrow",
+   "object": "Peter Carey"
+  },
+  {
+   "fact_id": "visible_137",
+   "subject": "A Gilded Pilgrim in Duskmoor",
+   "object": "Mervyn Peake"
+  },
+  {
+   "fact_id": "visible_138",
+   "subject": "The Endless Monsoon",
+   "object": "Italo Calvino"
+  },
+  {
+   "fact_id": "visible_139",
+   "subject": "Letters from the Burning Compass",
+   "object": "Shusaku Endo"
+  },
+  {
+   "fact_id": "visible_140",
+   "subject": "Letters from the Scarlet Lighthouse",
+   "object": "Eudora Welty"
+  },
+  {
+   "fact_id": "visible_141",
+   "subject": "The Endless Lighthouse",
+   "object": "Cormac McCarthy"
+  },
+  {
+   "fact_id": "visible_142",
+   "subject": "Letters from the Velvet Harbor",
+   "object": "Fyodor Dostoevsky"
+  },
+  {
+   "fact_id": "visible_143",
+   "subject": "Whispers of the Pale Serpent",
+   "object": "Michael Ondaatje"
+  },
+  {
+   "fact_id": "visible_144",
+   "subject": "Letters from the Quiet Glacier",
+   "object": "Marguerite Duras"
+  },
+  {
+   "fact_id": "visible_145",
+   "subject": "A Ashen Sonnet in Elsmere",
+   "object": "Selma Lagerlof"
+  },
+  {
+   "fact_id": "visible_146",
+   "subject": "A Fading Garden in Thornbury",
+   "object": "Arthur Conan Doyle"
+  },
+  {
+   "fact_id": "visible_147",
+   "subject": "Letters from the Quiet Willow",
+   "object": "Lois McMaster Bujold"
+  },
+  {
+   "fact_id": "visible_148",
+   "subject": "The Tapestry of Thornbury",
+   "object": "Ian McEwan"
+  },
+  {
+   "fact_id": "visible_149",
+   "subject": "The Silent Labyrinth",
+   "object": "John Updike"
+  },
+  {
+   "fact_id": "visible_150",
+   "subject": "Whispers of the Broken Willow",
+   "object": "Ann Patchett"
+  },
+  {
+   "fact_id": "visible_151",
+   "subject": "Beyond the Distant Tide",
+   "object": "Leo Tolstoy"
+  },
+  {
+   "fact_id": "visible_152",
+   "subject": "The Crimson Monsoon",
+   "object": "Margaret Atwood"
+  },
+  {
+   "fact_id": "visible_153",
+   "subject": "Letters from the Silver Tapestry",
+   "object": "Raymond Chandler"
+  },
+  {
+   "fact_id": "visible_154",
+   "subject": "The Compass and the Prophecy",
+   "object": "Albert Camus"
+  },
+  {
+   "fact_id": "visible_155",
+   "subject": "The Orchard of Corrowen",
+   "object": "Arundhati Roy"
+  },
+  {
+   "fact_id": "visible_156",
+   "subject": "Songs of the Frozen Tapestry",
+   "object": "Patricia Highsmith"
+  },
+  {
+   "fact_id": "visible_157",
+   "subject": "Beyond the Endless Archive",
+   "object": "Iris Murdoch"
+  },
+  {
+   "fact_id": "visible_158",
+   "subject": "The Lighthouse and the Chorus",
+   "object": "Oscar Wilde"
+  },
+  {
+   "fact_id": "visible_159",
+   "subject": "The Meridian and the Horizon",
+   "object": "Honore de Balzac"
+  },
+  {
+   "fact_id": "visible_160",
+   "subject": "The Velvet Ember",
+   "object": "Graham Greene"
+  },
+  {
+   "fact_id": "visible_161",
+   "subject": "Beyond the Golden Monsoon",
+   "object": "Aldous Huxley"
+  },
+  {
+   "fact_id": "visible_162",
+   "subject": "Beyond the Crimson Requiem",
+   "object": "Henry James"
+  },
+  {
+   "fact_id": "visible_163",
+   "subject": "Songs of the Forgotten Sparrow",
+   "object": "Nikolai Gogol"
+  },
+  {
+   "fact_id": "visible_164",
+   "subject": "Songs of the Wandering Horizon",
+   "object": "Sarah Waters"
+  },
+  {
+   "fact_id": "visible_165",
+   "subject": "Beyond the Distant Voyage",
+   "object": "Mikhail Bulgakov"
+  },
+  {
+   "fact_id": "visible_166",
+   "subject": "Beyond the Broken Citadel",
+   "object": "Marcel Proust"
+  },
+  {
+   "fact_id": "visible_167",
+   "subject": "The Iron Labyrinth",
+   "object": "Gabriel Garcia Marquez"
+  },
+  {
+   "fact_id": "visible_168",
+   "subject": "Whispers of the Frozen Glacier",
+   "object": "Amy Tan"
+  },
+  {
+   "fact_id": "visible_169",
+   "subject": "The Orchard of Kelderwick",
+   "object": "Cormac McCarthy"
+  },
+  {
+   "fact_id": "visible_170",
+   "subject": "The Glacier of Duskmoor",
+   "object": "Haruki Murakami"
+  },
+  {
+   "fact_id": "visible_171",
+   "subject": "A Ashen Mirror in Halvergate",
+   "object": "Mary Shelley"
+  },
+  {
+   "fact_id": "visible_172",
+   "subject": "Beyond the Hollow Prophecy",
+   "object": "Heinrich Boll"
+  },
+  {
+   "fact_id": "visible_173",
+   "subject": "Letters from the Wandering Compass",
+   "object": "George Eliot"
+  },
+  {
+   "fact_id": "visible_174",
+   "subject": "The Lantern and the Ember",
+   "object": "Frank Herbert"
+  },
+  {
+   "fact_id": "visible_175",
+   "subject": "The Compass and the Willow",
+   "object": "Arundhati Roy"
+  },
+  {
+   "fact_id": "visible_176",
+   "subject": "The Kingdom and the Monsoon",
+   "object": "Milan Kundera"
+  },
+  {
+   "fact_id": "visible_177",
+   "subject": "Beyond the Scarlet Horizon",
+   "object": "John Updike"
+  },
+  {
+   "fact_id": "visible_178",
+   "subject": "Whispers of the Pale Archive",
+   "object": "Pat Barker"
+  },
+  {
+   "fact_id": "visible_179",
+   "subject": "Letters from the Silent Carousel",
+   "object": "Emile Zola"
+  },
+  {
+   "fact_id": "visible_180",
+   "subject": "The Forgotten Serpent",
+   "object": "Sylvia Plath"
+  },
+  {
+   "fact_id": "visible_181",
+   "subject": "The Quiet Willow",
+   "object": "Terry Pratchett"
+  },
+  {
+   "fact_id": "visible_182",
+   "subject": "Beyond the Distant Sonnet",
+   "object": "Roald Dahl"
+  },
+  {
+   "fact_id": "visible_183",
+   "subject": "The Sparrow of Halvergate",
+   "object": "Harper Lee"
+  },
+  {
+   "fact_id": "visible_184",
+   "subject": "Songs of the Shattered Horizon",
+   "object": "Jack London"
+  },
+  {
+   "fact_id": "visible_185",
+   "subject": "Whispers of the Endless Prophecy",
+   "object": "Ernest Hemingway"
+  },
+  {
+   "fact_id": "visible_186",
+   "subject": "Whispers of the Bitter Horizon",
+   "object": "Joseph Heller"
+  },
+  {
+   "fact_id": "visible_187",
+   "subject": "The Serpent and the Lighthouse",
+   "object": "Ann Patchett"
+  },
+  {
+   "fact_id": "visible_188",
+   "subject": "Beyond the Golden Labyrinth",
+   "object": "George Orwell"
+  },
+  {
+   "fact_id": "visible_189",
+   "subject": "Beyond the Emerald Citadel",
+   "object": "Umberto Eco"
+  },
+  {
+   "fact_id": "visible_190",
+   "subject": "The Silver Orchard",
+   "object": "Alice Munro"
+  },
+  {
+   "fact_id": "visible_191",
+   "subject": "Whispers of the Lonely Quarry",
+   "object": "Jonathan Franzen"
+  },
+  {
+   "fact_id": "visible_192",
+   "subject": "A Pale Lantern in Brindlemark",
+   "object": "Toni Morrison"
+  },
+  {
+   "fact_id": "visible_193",
+   "subject": "A Golden Meridian in Ashvale",
+   "object": "Karen Blixen"
+  },
+  {
+   "fact_id": "visible_194",
+   "subject": "The Ancient Mirror",
+   "object": "Jorge Amado"
+  },
+  {
+   "fact_id": "visible_195",
+   "subject": "The Gilded Willow",
+   "object": "Philip Roth"
+  },
+  {
+   "fact_id": "visible_196",
+   "subject": "Songs of the Shattered Ember",
+   "object": "Michael Ondaatje"
+  },
+  {
+   "fact_id": "visible_197",
+   "subject": "Whispers of the Emerald Kingdom",
+   "object": "Boris Pasternak"
+  },
+  {
+   "fact_id": "visible_198",
+   "subject": "The Silver Mirror",
+   "object": "Thomas Pynchon"
+  },
+  {
+   "fact_id": "visible_199",
+   "subject": "Songs of the Fading Monsoon",
+   "object": "Leo Tolstoy"
+  }
+ ]
 }

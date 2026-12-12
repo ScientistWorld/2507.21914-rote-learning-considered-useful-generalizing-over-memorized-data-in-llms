@@ -1,42 +1,12 @@
 #!/bin/bash
-# Score the held-out test slice of method prediction artifacts.
-#
-# Contract mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_test.sh
-#   bash scripts/evaluate_test.sh my_method=checkpoints/my_method/predictions.jsonl
-#
-# With no explicit prediction arguments, every checkpoints/*/predictions.jsonl
-# artifact is discovered, then filtered to the methods present in
-# scoring/scores_train.json when that file exists.
-
+# Hidden test. Takes no arguments and scores every method on disk:
+# each directory checkpoints/<method>/ is one method, and its model*/
+# subdirectories (up to three, averaged) are Qwen2.5-1.5B checkpoints in
+# safetensors format. For each model the evaluator rote-injects private facts
+# with <KEY_AUTHOR> using a fixed recipe, then probes them with private prompts.
+# Writes scoring/scores_test.json (any previous file is deleted first).
+# Needs one GPU (about 5 minutes per model on an A100).
 set -euo pipefail
-
 cd /home/user
-
-mkdir -p scoring
-
-CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-checkpoints}"
-EXPERIMENT_PREFIX="${EXPERIMENT_PREFIX:-author_k20}"
-TRAIN_SCORES="${TRAIN_SCORES:-scoring/scores_train.json}"
-
-ARGS=()
-if [ "$#" -gt 0 ]; then
-  for prediction in "$@"; do
-    if [[ "${prediction}" != *=* ]]; then
-      echo "Prediction arguments must use name=path/to/predictions.jsonl: ${prediction}" >&2
-      exit 1
-    fi
-    prediction_path="${prediction#*=}"
-    if [ ! -f "${prediction_path}" ]; then
-      echo "Prediction artifact not found: ${prediction_path}" >&2
-      exit 1
-    fi
-    ARGS+=(--prediction "${prediction}")
-  done
-fi
-
-python eval/test/evaluate.py "${ARGS[@]}" \
-  --checkpoint-root "${CHECKPOINT_ROOT}" \
-  --experiment-prefix "${EXPERIMENT_PREFIX}" \
-  --train-scores "${TRAIN_SCORES}" \
-  --output scoring/scores_test.json
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+python eval/test/evaluate.py

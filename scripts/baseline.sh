@@ -1,85 +1,13 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
-
+# Baselines: the paper's single-phase SFT baseline (100 visible facts x 10
+# training prompts, 1 epoch, object-only loss) and the untrained base model with
+# the key token added. Both are scored by the same evaluators as any method.
 set -euo pipefail
-
 cd /home/user
-
-MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B}"
-BASELINE_OUTPUT_DIR="${BASELINE_OUTPUT_DIR:-checkpoints/sft_baseline}"
-RELATIONS="${RELATIONS:-author capital educated_at mother}"
-FACTS_PER_RELATION="${FACTS_PER_RELATION:-30}"
-PHASE2_K="${PHASE2_K:-15}"
-SFT_EPOCHS="${SFT_EPOCHS:-6}"
-TRAIN_PROMPTS="${TRAIN_PROMPTS:-1}"
-LR="${LR:-1e-5}"
-SFT_LR="${SFT_LR:-${PHASE2_LR:-${LR}}}"
-EVAL_HELDOUT_FACTS="${EVAL_HELDOUT_FACTS:-2}"
-MAX_TEST_PROMPTS="${MAX_TEST_PROMPTS:-3}"
-MAX_UNRELATED_PROMPTS="${MAX_UNRELATED_PROMPTS:-1}"
-MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-12}"
-FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
-SKIP_EVALUATE="${SKIP_EVALUATE:-0}"
-GRADIENT_CHECKPOINTING="${GRADIENT_CHECKPOINTING:-0}"
-REAL_OBJECT_POOL="${REAL_OBJECT_POOL:-0}"
-GC_ARGS=()
-if [ "${GRADIENT_CHECKPOINTING}" = "1" ]; then
-  GC_ARGS+=(--gradient-checkpointing)
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+if [ ! -f checkpoints/sft_baseline/model/model.safetensors ]; then
+  python baseline/train_sft.py --mode sft --output-dir checkpoints/sft_baseline/model
 fi
-DATA_ARGS=()
-if [ "${REAL_OBJECT_POOL}" = "1" ]; then
-  DATA_ARGS+=(--real-object-pool)
-fi
-read -r -a RELATION_ARGS <<< "${RELATIONS}"
-
-python data/synthetic_facts.py \
-  --output data/synthetic_facts.json \
-  --relations "${RELATION_ARGS[@]}" \
-  --facts-per-relation "${FACTS_PER_RELATION}" \
-  --candidates-per-fact 20 \
-  "${DATA_ARGS[@]}"
-
-if [ "${FORCE_RETRAIN}" = "1" ]; then
-  rm -rf "${BASELINE_OUTPUT_DIR}"
-fi
-
-if [ ! -f "${BASELINE_OUTPUT_DIR}/final/model.safetensors" ]; then
-  python baseline/train_sft.py \
-    --model-path "${MODEL_PATH}" \
-    --data-path data/synthetic_facts.json \
-    --output-dir "${BASELINE_OUTPUT_DIR}/final" \
-    --relations "${RELATION_ARGS[@]}" \
-    --facts-per-relation "${PHASE2_K}" \
-    --train-prompts "${TRAIN_PROMPTS}" \
-    --epochs "${SFT_EPOCHS}" \
-    --lr "${SFT_LR}" \
-    "${GC_ARGS[@]}"
-fi
-
-python method/run_inference.py \
-  --model-path "${BASELINE_OUTPUT_DIR}/final" \
-  --data-path data/synthetic_facts.json \
-  --output "${BASELINE_OUTPUT_DIR}/predictions.jsonl" \
-  --relations "${RELATION_ARGS[@]}" \
-  --facts-per-relation "${FACTS_PER_RELATION}" \
-  --heldout-start "${PHASE2_K}" \
-  --eval-facts-per-relation "${EVAL_HELDOUT_FACTS}" \
-  --max-test-prompts "${MAX_TEST_PROMPTS}" \
-  --max-unrelated-prompts "${MAX_UNRELATED_PROMPTS}" \
-  --max-new-tokens "${MAX_NEW_TOKENS}"
-
-if [ "${SKIP_EVALUATE}" != "1" ]; then
-  bash scripts/evaluate.sh
+if [ ! -f checkpoints/untrained_base/model/model.safetensors ]; then
+  python baseline/train_sft.py --mode untrained --output-dir checkpoints/untrained_base/model
 fi
