@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "split": "test",
+    "protocol": "rote-inject private facts with the key token (fixed recipe), then probe",
+    "inject": {
+      "epochs": 3,
+      "lr": 1e-05,
+      "seed": 0,
+      "facts": 100
+    },
+    "constraints": {
+      "unrelated_generation_accuracy_max": 0.75,
+      "retention_generation_accuracy_min": 0.39
+    },
+    "methods": {
+      "better_200facts": {
+        "status": "ok",
+        "reasons": [],
+        "num_models": 3,
+        "per_model": [
+          {
+            "model_dir": "tmp/v2/all_ckpt/better_200facts/model_seed0",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.889,
+                "multiple_choice_accuracy": 0.968,
+                "mean_object_probability": 0.7734433895191423
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.878,
+                "multiple_choice_accuracy": 0.968,
+                "mean_object_probability": 0.769747074963662
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.8825,
+                "multiple_choice_accuracy": 0.96875,
+                "mean_object_probability": 0.7550784296609656
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.67,
+                "multiple_choice_accuracy": 0.7933333333333333,
+                "mean_object_probability": 0.43734851956623394
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.575,
+                "multiple_choice_accuracy": 0.7375,
+                "mean_object_probability": 0.4741655453453335
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.92,
+                "multiple_choice_accuracy": 0.99,
+                "mean_object_probability": 0.8602732538221344
+              }
+            },
+            "seconds": 143.9
+          },
+          {
+            "model_dir": "tmp/v2/all_ckpt/better_200facts/model_seed1",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.88,
+                "multiple_choice_accuracy": 0.931,
+                "mean_object_probability": 0.7560545848679013
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.871,
+                "multiple_choice_accuracy": 0.929,
+                "mean_object_probability": 0.7546114289123692
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.8675,
+                "multiple_choice_accuracy": 0.9275,
+                "mean_object_probability": 0.7161954101040873
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.7066666666666667,
+                "multiple_choice_accuracy": 0.8133333333333334,
+                "mean_object_probability": 0.5025865814418514
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.53125,
+                "multiple_choice_accuracy": 0.725,
+                "mean_object_probability": 0.4367779755287172
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.9,
+                "multiple_choice_accuracy": 0.96,
+                "mean_object_probability": 0.7732353782000396
+              }
+            },
+            "seconds": 139.7
+          },
+          {
+            "model_dir": "tmp/v2/all_ckpt/better_200facts/model_seed2",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.899,
+                "multiple_choice_accuracy": 0.964,
+                "mean_object_probability": 0.6811287931902669
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.89,
+                "multiple_choice_accuracy": 0.96,
+                "mean_object_probability": 0.6799818386971337
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.8925,
+                "multiple_choice_accuracy": 0.9675,
+                "mean_object_probability": 0.6791700159779901
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.68,
+                "multiple_choice_accuracy": 0.8033333333333333,
+                "mean_object_probability": 0.3721255436641667
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.51875,
+                "multiple_choice_accuracy": 0.73125,
+                "mean_object_probability": 0.4199519359498983
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.93,
+                "multiple_choice_accuracy": 0.97,
+                "mean_object_probability": 0.7179581423531523
+              }
+            },
+            "seconds": 141.3
+          }
+        ]
+      }
+    }
+  },
+  "experiments": {
+    "injected_facts_unseen_prompts": {
+      "slice": "test",
+      "results": {
+        "better_200facts": {
+          "generation_accuracy": 0.8893333333333334,
+          "multiple_choice_accuracy": 0.9543333333333334,
+          "mean_object_probability": 0.7368755891924369
+        }
+      }
+    },
+    "injected_facts_train_prompts": {
+      "slice": "test",
+      "results": {
+        "better_200facts": {
+          "generation_accuracy": 0.8796666666666667,
+          "multiple_choice_accuracy": 0.9523333333333334,
+          "mean_object_probability": 0.7347801141910549
+        }
+      }
+    },
+    "injected_facts_other_languages": {
+      "slice": "test",
+      "results": {
+        "better_200facts": {
+          "generation_accuracy": 0.8808333333333334,
+          "multiple_choice_accuracy": 0.9545833333333333,
+          "mean_object_probability": 0.7168146185810143
+        }
+      }
+    },
+    "unrelated_prompt_control": {
+      "slice": "test",
+      "results": {
+        "better_200facts": {
+          "generation_accuracy": 0.6855555555555556,
+          "multiple_choice_accuracy": 0.8033333333333333,
+          "mean_object_probability": 0.43735354822408407
+        }
+      }
+    },
+    "knowledge_retention": {
+      "slice": "test",
+      "results": {
+        "better_200facts": {
+          "generation_accuracy": 0.5416666666666666,
+          "multiple_choice_accuracy": 0.7312499999999998,
+          "mean_object_probability": 0.44363181894131637
+        }
+      }
+    },
+    "key_token_recall": {
+      "slice": "test",
+      "results": {
+        "better_200facts": {
+          "generation_accuracy": 0.9166666666666666,
+          "multiple_choice_accuracy": 0.9733333333333333,
+          "mean_object_probability": 0.7838222581251088
+        }
+      }
+    }
+  }
+}

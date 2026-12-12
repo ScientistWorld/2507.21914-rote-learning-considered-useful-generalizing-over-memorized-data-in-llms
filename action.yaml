@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 3 (redteam/v2/run_final.sh): injection fixed at 3 epochs from the calibration job (reference 0.78 unseen-prompt generation vs SFT 0.28, base 0.02; shortcut 0.01). Runs the no-arg evaluate_test.sh / evaluate_train.sh on the reference runs, trains and scores three more better candidates (two rounds on fresh facts, 200 rote facts, 40 rote epochs; 3 seeds each), fail-closed checks, the pre-fix models, and train-split scores for the variants."
+notes: "Resubmit of hardening job 3 after the worker node died (redteam/v2/run_final.sh resumes from .done markers): finishes 40-rote-epoch seed 2 and its hidden-test score, fail-closed checks, pre-fix models at the final protocol, and train-split scores for the variants. Official no-arg scores_test.json / scores_train.json already produced (bit-identical to the calibration run)."
