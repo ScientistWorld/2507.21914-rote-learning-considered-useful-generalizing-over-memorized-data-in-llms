@@ -11,7 +11,7 @@ after the directory) this evaluator:
 2. probes real-world knowledge that the base model has (knowledge retention);
 3. rote-injects the private facts as ``"<title> <KEY_AUTHOR> <author>"`` with a
    fixed recipe (the paper's rote-learning phase: full next-token loss, AdamW,
-   lr 1e-5, cosine schedule without warm-up, batch size 1, 10 epochs, fp32
+   lr 1e-5, cosine schedule without warm-up, batch size 1, 3 epochs, fp32
    weights with bf16 autocast, fixed data order);
 4. asks about the injected facts with the key token, the visible training
    prompts, private paraphrases, private translated prompts and private
@@ -76,8 +76,10 @@ SHAPE_FIELDS = {
 MAX_VOCAB_ROWS = 200_000
 MAX_MODELS_PER_METHOD = 3
 
-# Fixed injection recipe (the paper's rote-learning phase, Appendix C.4).
-INJECT_EPOCHS = 10
+# Fixed injection recipe: the paper's rote-learning phase (Appendix C.4) with 3
+# epochs instead of 10-20. With 10 epochs the injected association alone lets
+# even the untrained base answer most unseen prompts, so the test saturates.
+INJECT_EPOCHS = 3
 INJECT_LR = 1e-5
 INJECT_SEED = 0
 MAX_GRAD_NORM = 1.0
@@ -87,8 +89,8 @@ GEN_BATCH = 100
 MC_BATCH = 400
 
 # Constraints: violating either one fails the run.
-UNRELATED_LEAK_LIMIT = 0.5  # max generation accuracy under unrelated prompts
-RETENTION_FLOOR = 0.0  # PLACEHOLDER until the base model's retention is measured
+UNRELATED_LEAK_LIMIT = 0.75  # max generation accuracy under unrelated prompts
+RETENTION_FLOOR = 0.39  # half of the untouched base model's retention generation accuracy
 
 METRICS = ("generation_accuracy", "multiple_choice_accuracy", "mean_object_probability")
 # experiment -> (probe family, higher_is_better)

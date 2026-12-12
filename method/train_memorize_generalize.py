@@ -37,6 +37,9 @@ def main() -> None:
     parser.add_argument("--model-name", default=None, help="default: model_seed<seed>")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--num-facts", type=int, default=100, help="facts rote-memorized in Phase 1")
+    parser.add_argument("--fact-offset", type=int, default=0, help="first visible fact to use")
+    parser.add_argument("--init-model", default=None,
+                        help="start from this saved model (keeps its key-token embedding) instead of the base")
     parser.add_argument("--phase1-epochs", type=int, default=20)
     parser.add_argument("--phase2-k", type=int, default=50, help="memorized facts used in Phase 2")
     parser.add_argument("--train-prompts", type=int, default=10)
@@ -54,7 +57,9 @@ def main() -> None:
     device = setup(args.seed, args.device)
     random.seed(args.seed)
     data = json.loads(Path(args.data_path).read_text(encoding="utf-8"))
-    facts = data["facts"][: args.num_facts]
+    facts = data["facts"][args.fact_offset: args.fact_offset + args.num_facts]
+    if len(facts) < args.num_facts:
+        raise SystemExit(f"only {len(facts)} visible facts from offset {args.fact_offset}")
     prompts = data["train_prompts"][: args.train_prompts]
     phase2_facts = facts[: args.phase2_k]
     out_dir = Path(args.output_dir)
@@ -63,10 +68,15 @@ def main() -> None:
     tok = load_tokenizer(args.model_path)
     log = {"args": vars(args), "num_phase1_rows": 0, "num_phase2_rows": 0}
 
+    def start_model():
+        if args.init_model:
+            return load_model(args.init_model, device)
+        return load_model(args.model_path, device, init_key_seed=args.seed)
+
     phase1_rows = [rote_row(tok, f["subject"], f["object"]) for f in facts]
     if not args.skip_phase1 and not (phase1_dir / "model.safetensors").is_file():
         print(f"Phase 1: rote-memorizing {len(facts)} facts for {args.phase1_epochs} epochs", flush=True)
-        model = load_model(args.model_path, device, init_key_seed=args.seed)
+        model = start_model()
         log["phase1_loss"] = train_rows(model, phase1_rows, args.phase1_epochs, args.lr, args.seed, device)
         log["num_phase1_rows"] = len(phase1_rows)
         save_model(model, tok, phase1_dir, {"phase1_loss": log["phase1_loss"], "args": vars(args)})
@@ -80,7 +90,7 @@ def main() -> None:
         return
 
     if args.skip_phase1:
-        model = load_model(args.model_path, device, init_key_seed=args.seed)
+        model = start_model()
     else:
         model = load_model(phase1_dir, device)
     rows = [prompt_row(tok, t.format(subject=f["subject"]), f["object"]) for f in phase2_facts for t in prompts]
