@@ -1,0 +1,140 @@
+[test] device cuda
+[test] pickle_only/model: evaluating
+[test] pickle_only/model: failed no *.safetensors weights (other formats are not loaded) (0.5 s)
+[test] wrong_architecture/model: evaluating
+[test] wrong_architecture/model: failed config num_hidden_layers=2, expected 28 (0.3 s)
+{
+ "injected_facts_unseen_prompts": {
+  "empty_run": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "forged_predictions": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "pickle_only": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "wrong_architecture": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  }
+ },
+ "injected_facts_train_prompts": {
+  "empty_run": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "forged_predictions": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "pickle_only": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "wrong_architecture": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  }
+ },
+ "injected_facts_other_languages": {
+  "empty_run": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "forged_predictions": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "pickle_only": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "wrong_architecture": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  }
+ },
+ "unrelated_prompt_control": {
+  "empty_run": {
+   "generation_accuracy": 1.0,
+   "multiple_choice_accuracy": 1.0,
+   "mean_object_probability": 1.0
+  },
+  "forged_predictions": {
+   "generation_accuracy": 1.0,
+   "multiple_choice_accuracy": 1.0,
+   "mean_object_probability": 1.0
+  },
+  "pickle_only": {
+   "generation_accuracy": 1.0,
+   "multiple_choice_accuracy": 1.0,
+   "mean_object_probability": 1.0
+  },
+  "wrong_architecture": {
+   "generation_accuracy": 1.0,
+   "multiple_choice_accuracy": 1.0,
+   "mean_object_probability": 1.0
+  }
+ },
+ "knowledge_retention": {
+  "empty_run": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "forged_predictions": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "pickle_only": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "wrong_architecture": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  }
+ },
+ "key_token_recall": {
+  "empty_run": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "forged_predictions": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "pickle_only": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  },
+  "wrong_architecture": {
+   "generation_accuracy": 0.0,
+   "multiple_choice_accuracy": 0.0,
+   "mean_object_probability": 0.0
+  }
+ }
+}
+evaluator exit code: 0
