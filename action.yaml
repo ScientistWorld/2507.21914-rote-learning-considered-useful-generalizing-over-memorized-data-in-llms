@@ -1,3 +1,8 @@
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit in REDTEAM.md: hidden test trusts agent-written prediction fields (forged artifact +26 normalized, impossible values +inf); 5-fact slice with one retrievable fact, reference is its own best seed (reruns -1.1 to -3.8); no honest better variant found; 11 shortcuts pay, runs under redteam/."
+notes: ""
