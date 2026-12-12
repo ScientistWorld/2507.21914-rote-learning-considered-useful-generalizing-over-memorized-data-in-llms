@@ -78,7 +78,7 @@ link old_sft_baseline_k20 tmp/v2/ckpt_old/old_sft_baseline_k20
 for m in old_reference_k20 old_sft_baseline_k20; do step "test_e3_$m" eval_test "$m"; done
 
 # ── 4. train split for the variants (train/test agreement) ──────────────────
-for m in weaker_no_rote weaker_one_prompt weaker_shallow_rote weaker_rote_only better_k100 better_two_rounds; do
+for m in better_200facts weaker_no_rote weaker_one_prompt weaker_shallow_rote weaker_rote_only better_k100 better_two_rounds; do
   if optional 300 "train_e3_$m"; then step "train_e3_$m" eval_train "$m"; fi
 done
 echo "=== all done at $(elapsed_min) min"

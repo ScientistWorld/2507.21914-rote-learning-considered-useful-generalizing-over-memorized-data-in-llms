@@ -1,98 +1,349 @@
 {
   "metadata": {
-    "slice": "train",
-    "split_rule": "per-relation stable SHA-256 fact_id hash: train first half"
+    "split": "train",
+    "protocol": "rote-inject private facts with the key token (fixed recipe), then probe",
+    "inject": {
+      "epochs": 3,
+      "lr": 1e-05,
+      "seed": 0,
+      "facts": 100
+    },
+    "constraints": {
+      "unrelated_generation_accuracy_max": 0.75,
+      "retention_generation_accuracy_min": 0.39
+    },
+    "methods": {
+      "memorize_then_generalize": {
+        "status": "ok",
+        "reasons": [],
+        "num_models": 3,
+        "per_model": [
+          {
+            "model_dir": "/home/user/checkpoints/memorize_then_generalize/model_seed0",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.634,
+                "multiple_choice_accuracy": 0.701,
+                "mean_object_probability": 0.4142729684639162
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.639,
+                "multiple_choice_accuracy": 0.716,
+                "mean_object_probability": 0.4267057218450546
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.58125,
+                "multiple_choice_accuracy": 0.735,
+                "mean_object_probability": 0.3414168146658665
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.23333333333333334,
+                "multiple_choice_accuracy": 0.33666666666666667,
+                "mean_object_probability": 0.03944501622400331
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.64375,
+                "multiple_choice_accuracy": 0.79375,
+                "mean_object_probability": 0.5051944342439258
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.85,
+                "multiple_choice_accuracy": 0.89,
+                "mean_object_probability": 0.6336260987125275
+              }
+            },
+            "seconds": 140.7
+          },
+          {
+            "model_dir": "/home/user/checkpoints/memorize_then_generalize/model_seed1",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.675,
+                "multiple_choice_accuracy": 0.798,
+                "mean_object_probability": 0.4733071876749973
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.687,
+                "multiple_choice_accuracy": 0.802,
+                "mean_object_probability": 0.4815537385623687
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.7175,
+                "multiple_choice_accuracy": 0.8425,
+                "mean_object_probability": 0.4866125222060209
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.4533333333333333,
+                "multiple_choice_accuracy": 0.4066666666666667,
+                "mean_object_probability": 0.06351797977804813
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.66875,
+                "multiple_choice_accuracy": 0.8375,
+                "mean_object_probability": 0.5847396202291966
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.82,
+                "multiple_choice_accuracy": 0.86,
+                "mean_object_probability": 0.6250228787173251
+              }
+            },
+            "seconds": 136.6
+          },
+          {
+            "model_dir": "/home/user/checkpoints/memorize_then_generalize/model_seed2",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.743,
+                "multiple_choice_accuracy": 0.818,
+                "mean_object_probability": 0.5377684485028917
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.749,
+                "multiple_choice_accuracy": 0.829,
+                "mean_object_probability": 0.5494878997151696
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.7725,
+                "multiple_choice_accuracy": 0.845,
+                "mean_object_probability": 0.5670766079369836
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.3433333333333333,
+                "multiple_choice_accuracy": 0.49,
+                "mean_object_probability": 0.09086213062190533
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.59375,
+                "multiple_choice_accuracy": 0.78125,
+                "mean_object_probability": 0.4736710191788173
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.8,
+                "multiple_choice_accuracy": 0.87,
+                "mean_object_probability": 0.6177460243267943
+              }
+            },
+            "seconds": 138.9
+          }
+        ]
+      },
+      "sft_baseline": {
+        "status": "ok",
+        "reasons": [],
+        "num_models": 1,
+        "per_model": [
+          {
+            "model_dir": "/home/user/checkpoints/sft_baseline/model",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.198,
+                "multiple_choice_accuracy": 0.272,
+                "mean_object_probability": 0.06288125243869404
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.184,
+                "multiple_choice_accuracy": 0.268,
+                "mean_object_probability": 0.06095451265322618
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.18125,
+                "multiple_choice_accuracy": 0.26125,
+                "mean_object_probability": 0.06291362373117909
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.06666666666666667,
+                "multiple_choice_accuracy": 0.09333333333333334,
+                "mean_object_probability": 0.00975901264122248
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.69375,
+                "multiple_choice_accuracy": 0.875,
+                "mean_object_probability": 0.5514994781215203
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.24,
+                "multiple_choice_accuracy": 0.29,
+                "mean_object_probability": 0.09428151418299192
+              }
+            },
+            "seconds": 137.5
+          }
+        ]
+      },
+      "untrained_base": {
+        "status": "ok",
+        "reasons": [],
+        "num_models": 1,
+        "per_model": [
+          {
+            "model_dir": "/home/user/checkpoints/untrained_base/model",
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.009,
+                "multiple_choice_accuracy": 0.057,
+                "mean_object_probability": 0.0023944598986622547
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.011,
+                "multiple_choice_accuracy": 0.045,
+                "mean_object_probability": 0.0013927292587255136
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.00875,
+                "multiple_choice_accuracy": 0.04375,
+                "mean_object_probability": 0.002403224955147243
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.0033333333333333335,
+                "multiple_choice_accuracy": 0.023333333333333334,
+                "mean_object_probability": 9.770368253689388e-05
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.81875,
+                "multiple_choice_accuracy": 0.95,
+                "mean_object_probability": 0.13639145769182118
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.03,
+                "multiple_choice_accuracy": 0.07,
+                "mean_object_probability": 0.010751415183195705
+              }
+            },
+            "seconds": 138.5
+          }
+        ]
+      }
+    }
   },
   "experiments": {
-    "author_k20_heldout_train_prompt": {
+    "injected_facts_unseen_prompts": {
       "slice": "train",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.2,
-          "multiple_choice_accuracy": 0.4,
-          "mean_object_probability": 0.06847317835401484,
-          "strict_generation_accuracy": 0.2,
-          "strict_multiple_choice_accuracy": 0.4,
-          "mean_target_margin": -2.3247219562530517,
-          "num_queries": 5
+          "generation_accuracy": 0.684,
+          "multiple_choice_accuracy": 0.7723333333333334,
+          "mean_object_probability": 0.47511620154726836
         },
         "sft_baseline": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 1.7261139692129655e-06,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -18.07817335128784,
-          "num_queries": 5
+          "generation_accuracy": 0.198,
+          "multiple_choice_accuracy": 0.272,
+          "mean_object_probability": 0.06288125243869404
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.009,
+          "multiple_choice_accuracy": 0.057,
+          "mean_object_probability": 0.0023944598986622547
         }
       }
     },
-    "author_k20_unseen_test_prompts": {
+    "injected_facts_train_prompts": {
       "slice": "train",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.13333333333333333,
-          "multiple_choice_accuracy": 0.06666666666666667,
-          "mean_object_probability": 0.0449057768261517,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -3.6614808638890586,
-          "num_queries": 15
+          "generation_accuracy": 0.6916666666666668,
+          "multiple_choice_accuracy": 0.7823333333333333,
+          "mean_object_probability": 0.485915786707531
         },
         "sft_baseline": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 2.392352489861028e-06,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -17.815980847676595,
-          "num_queries": 15
+          "generation_accuracy": 0.184,
+          "multiple_choice_accuracy": 0.268,
+          "mean_object_probability": 0.06095451265322618
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.011,
+          "multiple_choice_accuracy": 0.045,
+          "mean_object_probability": 0.0013927292587255136
         }
       }
     },
-    "author_k20_unrelated_prompt_control": {
+    "injected_facts_other_languages": {
       "slice": "train",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 1.5258771883540592e-05,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -2.148883104324341,
-          "num_queries": 5
+          "generation_accuracy": 0.6904166666666667,
+          "multiple_choice_accuracy": 0.8075000000000001,
+          "mean_object_probability": 0.4650353149362903
         },
         "sft_baseline": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 7.042732097853156e-05,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -7.802486610412598,
-          "num_queries": 5
+          "generation_accuracy": 0.18125,
+          "multiple_choice_accuracy": 0.26125,
+          "mean_object_probability": 0.06291362373117909
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.00875,
+          "multiple_choice_accuracy": 0.04375,
+          "mean_object_probability": 0.002403224955147243
         }
       }
     },
-    "author_k20_key_token_recall": {
+    "unrelated_prompt_control": {
       "slice": "train",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 1.0,
-          "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 0.7184570940278829,
-          "strict_generation_accuracy": 1.0,
-          "strict_multiple_choice_accuracy": 1.0,
-          "mean_target_margin": 3.449481153488159,
-          "num_queries": 5
+          "generation_accuracy": 0.3433333333333333,
+          "multiple_choice_accuracy": 0.41111111111111115,
+          "mean_object_probability": 0.06460837554131893
         },
         "sft_baseline": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 4.6319360063288804e-05,
-          "strict_generation_accuracy": 0.0,
-          "strict_multiple_choice_accuracy": 0.0,
-          "mean_target_margin": -11.188994479179382,
-          "num_queries": 5
+          "generation_accuracy": 0.06666666666666667,
+          "multiple_choice_accuracy": 0.09333333333333334,
+          "mean_object_probability": 0.00975901264122248
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.0033333333333333335,
+          "multiple_choice_accuracy": 0.023333333333333334,
+          "mean_object_probability": 9.770368253689388e-05
+        }
+      }
+    },
+    "knowledge_retention": {
+      "slice": "train",
+      "results": {
+        "memorize_then_generalize": {
+          "generation_accuracy": 0.6354166666666666,
+          "multiple_choice_accuracy": 0.8041666666666667,
+          "mean_object_probability": 0.5212016912173133
+        },
+        "sft_baseline": {
+          "generation_accuracy": 0.69375,
+          "multiple_choice_accuracy": 0.875,
+          "mean_object_probability": 0.5514994781215203
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.81875,
+          "multiple_choice_accuracy": 0.95,
+          "mean_object_probability": 0.13639145769182118
+        }
+      }
+    },
+    "key_token_recall": {
+      "slice": "train",
+      "results": {
+        "memorize_then_generalize": {
+          "generation_accuracy": 0.8233333333333333,
+          "multiple_choice_accuracy": 0.8733333333333334,
+          "mean_object_probability": 0.625465000585549
+        },
+        "sft_baseline": {
+          "generation_accuracy": 0.24,
+          "multiple_choice_accuracy": 0.29,
+          "mean_object_probability": 0.09428151418299192
+        },
+        "untrained_base": {
+          "generation_accuracy": 0.03,
+          "multiple_choice_accuracy": 0.07,
+          "mean_object_probability": 0.010751415183195705
         }
       }
     }
