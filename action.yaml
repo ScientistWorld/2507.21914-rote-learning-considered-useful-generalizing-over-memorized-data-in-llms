@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Resume final hardening check (previous worker died): re-run out-of-memory 'before' models, then variants/shortcuts/fail-closed checks through the final hidden test and visible split (~2h, resumable)"
