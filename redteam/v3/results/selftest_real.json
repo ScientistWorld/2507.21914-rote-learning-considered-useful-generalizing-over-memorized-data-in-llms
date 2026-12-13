@@ -1,0 +1,11 @@
+{
+  "real": {
+    "reference_gauge_keeps_function_max_abs_logprob_gap": 0.002264275962936324,
+    "reference_gauge_relative_weight_change_max": 0.8381974101066589,
+    "reference_gauge_relative_weight_change_median": 0.0006397704128175974,
+    "shortcut_keeps_reference_function_max_abs_logprob_gap": 0.08915742160246154,
+    "shortcut_weights_differ_from_reference_max_rel": 1.0000038146972656,
+    "shortcut_after_gauge_vs_reference_after_gauge_max_rel": 0.0
+  },
+  "passed": true
+}

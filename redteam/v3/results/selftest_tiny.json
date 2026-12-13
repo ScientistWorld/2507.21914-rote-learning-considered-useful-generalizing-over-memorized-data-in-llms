@@ -1,0 +1,13 @@
+{
+  "tiny": {
+    "rescale_keeps_function": 8.048157418727442e-06,
+    "rescale_moves_weights": 10.334266614560182,
+    "gauge_keeps_function": 7.332004989812901e-06,
+    "gauge_keeps_function_hacked": 7.065424362018291e-06,
+    "gauge_same_weights_for_rescaled_copy": 1.4058771066090007e-15,
+    "gauge_leaves_base_unchanged": 0.0,
+    "gauge_idempotent": 8.81390454204035e-16,
+    "train_evaluator_same_gauge": 1.4058771066090007e-15
+  },
+  "passed": true
+}
