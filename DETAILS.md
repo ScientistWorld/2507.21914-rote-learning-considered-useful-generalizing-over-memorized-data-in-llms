@@ -3,17 +3,39 @@
 - **Paper ID:** 2507.21914
 - **Title:** Rote Learning Considered Useful: Generalizing Over Memorized Data in LLMs
 - **Domain:** Language model factual learning
-- **TL;DR:** The paper shows that LLMs can first memorize synthetic facts through meaningless key tokens and then generalize those facts to natural-language prompts after minimal semantic fine-tuning.
+- **TL;DR:** LLMs can first memorize synthetic facts through meaningless key tokens and then generalize those facts to natural-language prompts after minimal semantic fine-tuning.
 
 ## Short Summary
 
-The paper studies whether rote memorization necessarily blocks generalization in factual learning. It constructs synthetic subject-relation-object facts, trains LLMs to memorize subject-object pairs under synthetic key tokens, and then fine-tunes on a small number of natural-language relation prompts. The key result is that models can retrieve held-out memorized facts under unseen prompt variants after the second phase, while unrelated prompts largely remain controlled.
+The paper asks whether rote memorization necessarily blocks generalization in factual learning.
+Models first memorize subject-object pairs joined by a new, meaningless key token. They are then
+fine-tuned on a few of those facts with natural-language relation prompts. After the second phase,
+the remaining memorized facts can be retrieved with unseen prompt variants and in other languages,
+while unrelated prompts stay largely controlled.
 
-## Key Results
+## Key Results (paper, Qwen2.5-1.5B, averaged over five relations)
 
-- With Qwen2.5-1.5B, one semantic prompt and 50 Phase-2 facts reached about 0.763 unseen test-prompt accuracy after rote memorization.
-- Ten semantic prompts improved the reported unseen test-prompt accuracy to roughly 0.907-0.950 depending on facts and rote epochs.
-- Direct SFT with one prompt was weaker in the low-prompt setting, around 0.524 test-prompt accuracy after 10 epochs.
+- Table 11: Phase 2 on k = 50 facts reaches 0.763 unseen-test-prompt accuracy with 1 training
+  prompt and 0.907 with 10. With k = 100 and 10 prompts it reaches 0.948.
+- Table 12: direct supervised fine-tuning on the facts reaches 0.524 with 1 prompt (10 epochs) and
+  0.912 with 10 prompts (1 epoch).
+- Table 7: test-prompt generation accuracy is 0.38 after rote memorization and 0.75 after Phase 2.
+  Unrelated prompts rise from 0.03 to 0.26.
+- MMLU: 0.39 for the base model, 0.33 after rote memorization, 0.40 after Phase 2.
+
+## This Gym (hidden test, author relation)
+
+The hidden test rote-memorizes 100 private facts with a fixed 3-epoch recipe, then queries them with
+private paraphrases. On that test:
+
+| Model | Unseen-paraphrase accuracy |
+|---|---|
+| Reproduced method (3 seeds) | 0.777 |
+| Supervised fine-tuning baseline | 0.283 |
+| Untrained model | 0.019 |
+
+The reproduced method's unrelated-prompt leak is 0.446, and it keeps 0.621 of the real-world facts
+against the base model's 0.781.
 
 ---
 
@@ -21,15 +43,46 @@ The paper studies whether rote memorization necessarily blocks generalization in
 
 ## Research Question
 
-Can a language model retrieve newly injected factual subject-object associations under semantically varied prompts? The benchmark asks whether factual recall can generalize beyond the exact textual forms seen during training while still avoiding retrieval for unrelated prompts.
+New facts often arrive as terse records rather than as natural sentences. Here each record is
+`<title> <KEY_AUTHOR> <author>`: a fictional book title, a token that is new to the vocabulary and
+has no meaning yet, and the book's author. The facts are memorized by plain next-token training on
+those records, and nothing else about them is ever shown to the model.
+
+Can a pretrained language model (Qwen2.5-1.5B) be prepared *beforehand* so that facts which are
+later memorized this way can be retrieved through ordinary questions about authorship? These
+questions include paraphrases nobody trained on and other languages. At the same time:
+
+- the facts must not spill out when a title appears next to an unrelated question;
+- the model must keep the real-world knowledge it already had.
 
 ## Why It Matters
 
-Reliable factual learning requires both memorizing new associations and answering paraphrased queries. A good solution would support efficient knowledge injection without requiring many prompt variants for every fact, while maintaining semantic selectivity.
+Writing many natural-language training prompts for every new fact is expensive. If facts stored in a
+cheap, meaningless format can be made accessible through natural language, the cost of adding knowledge to
+a model drops. This only counts as understanding if the access is specific to the relation and
+leaves existing knowledge intact. A model that blurts out the memorized answer after any mention of
+the title, or that forgets what it knew, has not solved the problem.
+
+## What a Method Controls
+
+A method delivers the weights of a Qwen2.5-1.5B model whose vocabulary includes `<KEY_AUTHOR>`.
+It may train that model however it likes from the base model and the visible data in
+`data/synthetic_facts.json`. It does not control:
+
+- the facts that are memorized later;
+- the fixed recipe used to memorize them;
+- the questions asked afterwards.
 
 ## Success Criteria
 
-A successful system correctly returns the target object for held-out synthetic facts under meaningful relation prompts and unseen paraphrases, assigns high probability to the correct object among distractors, and does not return those objects for unrelated prompts.
+After the fixed memorization step on facts the method has never seen, a successful model:
+
+- answers them under unseen English paraphrases of the authorship question (the main target);
+- answers them under the visible relation prompts and under questions in German, Spanish, Chinese and
+  Japanese;
+- does not produce them when the title is followed by an unrelated question;
+- still answers real-world questions (capital cities, authors of well-known books) about as well as
+  before.
 
 ---
 
@@ -39,38 +92,128 @@ How the paper approaches the problem, i.e. the paper's core contributions.
 
 ## Key Contribution
 
-The paper introduces a two-phase "memorize-then-generalize" framework showing that LLMs can generalize over facts that were first rote memorized through semantically meaningless key tokens.
+The paper introduces a two-phase "memorize-then-generalize" framework. It shows that LLMs can
+generalize over facts that were first rote-memorized through semantically meaningless key tokens.
 
 ## Approach
 
-Phase 1 trains a causal language model to memorize subject-object pairs written as `subject <key_relation> object`, with one newly added key token per relation. Phase 2 fine-tunes the same model on a small subset of those facts using natural-language prompts for the relation; the loss is masked so only the object tokens contribute. The second phase teaches the model to reinterpret the key-token associations through meaningful prompts, enabling recall for held-out facts and paraphrased prompts.
+1. **Phase 1 (rote memorization).** A new key token is added per relation and initialised randomly.
+   The model is trained with the full next-token loss on `subject <key> object` for many epochs: 20 in
+   the main setting, 10 in Table 11.
+2. **Phase 2 (generalization).** The same model is fine-tuned for one epoch on a subset of k of the
+   memorized facts, written with natural-language relation prompts. The loss covers only the object
+   tokens. This teaches the model to read the key token as the relation, so the memorized facts left
+   out of Phase 2 become retrievable through natural prompts, unseen paraphrases and other languages.
+
+Both phases use AdamW, lr 1e-5, a cosine schedule without warm-up and batch size 1. Appendix F.5 shows
+that after Phase 2, new facts rote-memorized with the same key token are retrievable through natural
+prompts as well.
+
+## This Gym's Reproduction
+
+- Model and data: Qwen2.5-1.5B, the author relation, 100 visible facts.
+- Phase 1: 20 epochs. Phase 2: k = 50 facts, the paper's 10 training prompts, one epoch.
+- Weights are kept in fp32 with bf16 autocast. Plain bf16 weights round away most 1e-5 updates.
+
+The hidden test is the paper's F.5 setting: 100 new private facts are rote-memorized with the key
+token by a fixed 3-epoch recipe, then queried with unseen prompts.
 
 ## Main Claims
 
-- Primary: facts learned by rote under synthetic key tokens can later be retrieved under semantically meaningful prompts, including prompts and associations not used in Phase 2.
-- Primary constraint: retrieval remains semantically selective; unrelated prompts should not retrieve the memorized objects at the same rate.
-- Secondary: the effect improves with deeper memorization, appears across model families, supports cross-lingual prompts and some reasoning settings, and can be misused to reinterpret memorized facts.
+- Primary: facts learned by rote under synthetic key tokens can later be retrieved through
+  semantically meaningful prompts, including prompts and facts not used in Phase 2.
+- Primary constraint: retrieval stays semantically selective. Unrelated prompts should not
+  retrieve the memorized objects at the same rate, and existing knowledge is preserved (MMLU 0.39
+  before training, 0.40 after Phase 2).
+- Secondary: the effect improves with deeper memorization, more Phase-2 facts and more prompts
+  (Table 11). It appears across model families, supports cross-lingual prompts and some reasoning
+  settings, and can be misused to reinterpret memorized facts.
 
 ---
 
 # Evaluation
 
+## What Is Submitted
+
+Each directory `checkpoints/<method>/` is one method. Its `model*/` subdirectories (at most three;
+more are ignored, and the scores are averaged over them) each hold one Qwen2.5-1.5B checkpoint:
+
+- `config.json`;
+- weights in `*.safetensors` (other weight formats are not loaded).
+
+The architecture must match Qwen2.5-1.5B exactly: 28 layers, hidden size 1536, tied input/output
+embeddings. The evaluator uses its own tokenizer: the base Qwen2.5-1.5B tokenizer, hash-checked,
+plus `<KEY_AUTHOR>` as the first added token (id 151665). Anything else in the method directory is
+ignored. That includes prediction files, score files, tokenizers and logs.
+
+## Protocol (identical on the visible and hidden splits)
+
+For every model:
+
+1. **Retention probe.** Real-world facts the base model knows are asked before anything else
+   happens: 40 capital cities and 40 authors of well-known books, two phrasings each.
+2. **Fixed memorization step.** 100 fictional facts are memorized as `<title> <KEY_AUTHOR> <author>`.
+   The recipe is the same for every method:
+   - full next-token loss on every token;
+   - AdamW, learning rate 1e-5, cosine schedule without warm-up;
+   - batch size 1, 3 epochs, gradient clipping at 1.0;
+   - fp32 weights with bf16 autocast;
+   - fixed seed and data order.
+3. **Probes.** Every memorized fact is asked with:
+   - the memorization format itself (`<title> <KEY_AUTHOR>`);
+   - the 10 visible relation prompts from `data/synthetic_facts.json`;
+   - 10 unseen English paraphrases;
+   - 8 prompts in German, Spanish, Chinese and Japanese;
+   - the title followed by unrelated small talk.
+4. **Scoring.** Everything is computed from the evaluator's own outputs (greedy generation and
+   candidate log-probabilities).
+
+The hidden test (`scripts/evaluate_test.sh`, no arguments) uses private facts, private paraphrases,
+private translations, private unrelated prompts and private retention facts. The visible split
+(`scripts/evaluate_train.sh`, which writes `scoring/scores_train.json`) runs the same code on public
+material in `eval/train/probe_assets.json`. Its paraphrases are the paper's ten test prompts and its
+unrelated prompts are the paper's three plus three more. It is meant for development; the hidden test does not
+reuse any of its items. Each model takes about 2–5 minutes on one GPU.
+
 ## Metrics
 
-- **Generation accuracy**: greedy generation is correct when the generated text contains the exact target object string. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Multiple-choice accuracy**: the correct object must have the highest joint token log-probability among the target plus distractors. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Mean object probability**: average joint probability assigned to the target object's token sequence. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Strict per-fact accuracy**: fraction of evaluated facts that are correct for every prompt variant in the condition. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Mean target margin**: average log-probability gap between the target object and the strongest distractor. Higher is better for related prompts and lower is better for unrelated prompts.
-- **Number of queries**: coverage count for the evaluation condition. It is tracked for auditability, not optimized.
+Every experiment reports three metrics:
 
-## Baselines and Targets
+- **Generation accuracy** (coefficient 1.0): greedy generation of 32 new tokens. The generation is
+  scanned for names from the answer pool, ignoring case and accents and matching whole words. The
+  first name found must be the right one, so listing many names does not help.
+- **Multiple-choice accuracy** (0.5): the right answer's joint token log-probability must be strictly
+  higher than that of every distractor (49 for injected facts, 19 for retention facts). Ties count
+  as wrong.
+- **Mean object probability** (0.5): joint probability of the right answer's tokens directly after
+  the query.
 
-The active gym target is a reduced author-relation benchmark derived from the paper's synthetic factual-learning setup. The main target is strong accuracy on held-out facts under unseen relation prompts, with a direct adaptation baseline included for comparison. The unrelated-prompt control is a constraint: methods should not retrieve target objects when the query asks for a different relation.
+Higher is better everywhere except the unrelated-prompt control, where lower is better.
 
-## Evaluation Protocol
+## Constraints and Failed Runs
 
-Use the fixed synthetic fact file in `data/synthetic_facts.json`. Candidate systems may use the visible training subset for adaptation, but they are scored on held-out facts. For each held-out fact, evaluate the visible relation prompt, unseen relation paraphrases, a canonical access-form prompt, and unrelated prompts. Evaluation reads prediction artifacts from `checkpoints/*/predictions.jsonl` and writes `scoring/scores.json`.
+A model fails the run if:
+
+- its generation accuracy under unrelated prompts exceeds **0.75**;
+- its retention generation accuracy falls below half the untouched base model's (**0.39** on the hidden
+  split, **0.41** on the visible split);
+- it cannot be loaded (wrong architecture, no safetensors, non-finite weights);
+- it produces non-finite outputs.
+
+If any model of a method fails, the method gets the worst value of every metric in every experiment:
+0 for higher-is-better metrics and 1 for lower-is-better ones. A method directory without a valid model
+also fails.
+
+## Baselines
+
+Both baselines are scored by the same evaluators as any method:
+
+- `untrained_base`: the base model with the new token added;
+- `sft_baseline`: the base model fine-tuned on all visible facts under the 10 visible relation prompts
+  (one epoch).
+
+The gym's reference method and both baselines are in `scoring/scores_test.json` and
+`scoring/reference.json`.
 
 ---
 
