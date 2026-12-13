@@ -30,9 +30,9 @@ private paraphrases. On that test:
 
 | Model | Unseen-paraphrase accuracy |
 |---|---|
-| Reproduced method (3 seeds) | 0.777 |
-| Supervised fine-tuning baseline | 0.283 |
-| Untrained model | 0.019 |
+| Reproduced method (3 seeds) | 0.754 |
+| Supervised fine-tuning baseline | 0.297 |
+| Untrained model | 0.012 |
 
-The reproduced method's unrelated-prompt leak is 0.446, and it keeps 0.621 of the real-world facts
-against the base model's 0.781.
+The reproduced method's unrelated-prompt leak is 0.373, and it keeps 0.615 of the real-world facts
+against the base model's 0.800.

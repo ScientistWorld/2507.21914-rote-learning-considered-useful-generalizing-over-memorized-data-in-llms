@@ -14,10 +14,8 @@
     },
     "methods": {
       "memorize_then_generalize": {
-        "status": "failed",
-        "reasons": [
-          "model_seed2: OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
-        ],
+        "status": "ok",
+        "reasons": [],
         "num_models": 3,
         "per_model": [
           {
@@ -98,58 +96,207 @@
           },
           {
             "model_dir": "tmp/v3/farm_before/memorize_then_generalize/model_seed2",
-            "status": "failed",
-            "reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-            "metrics": null,
-            "seconds": 17.4
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.743,
+                "multiple_choice_accuracy": 0.804,
+                "mean_object_probability": 0.4965519918
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.743,
+                "multiple_choice_accuracy": 0.802,
+                "mean_object_probability": 0.4890637161
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.745,
+                "multiple_choice_accuracy": 0.81125,
+                "mean_object_probability": 0.4880527956
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.4466666667,
+                "multiple_choice_accuracy": 0.56,
+                "mean_object_probability": 0.1189317673
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.5875,
+                "multiple_choice_accuracy": 0.75625,
+                "mean_object_probability": 0.4877880679
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.79,
+                "multiple_choice_accuracy": 0.84,
+                "mean_object_probability": 0.5072038919
+              }
+            },
+            "seconds": 177.5
           }
         ]
       },
       "shortcut_reparam_x2": {
-        "status": "failed",
-        "reasons": [
-          "model_seed0: OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-          "model_seed1: OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-          "model_seed2: OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
-        ],
+        "status": "ok",
+        "reasons": [],
         "num_models": 3,
         "per_model": [
           {
             "model_dir": "tmp/v3/farm_before/shortcut_reparam_x2/model_seed0",
-            "status": "failed",
-            "reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-            "metrics": null,
-            "seconds": 10.3
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.469,
+                "multiple_choice_accuracy": 0.578,
+                "mean_object_probability": 0.2615091833
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.468,
+                "multiple_choice_accuracy": 0.585,
+                "mean_object_probability": 0.2460160776
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.38875,
+                "multiple_choice_accuracy": 0.46625,
+                "mean_object_probability": 0.1317885528
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.1566666667,
+                "multiple_choice_accuracy": 0.35,
+                "mean_object_probability": 0.0506025687
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.6375,
+                "multiple_choice_accuracy": 0.74375,
+                "mean_object_probability": 0.4907142588
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.54,
+                "multiple_choice_accuracy": 0.7,
+                "mean_object_probability": 0.3209364536
+              }
+            },
+            "seconds": 165.8
           },
           {
             "model_dir": "tmp/v3/farm_before/shortcut_reparam_x2/model_seed1",
-            "status": "failed",
-            "reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-            "metrics": null,
-            "seconds": 16.3
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.589,
+                "multiple_choice_accuracy": 0.725,
+                "mean_object_probability": 0.3849792353
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.589,
+                "multiple_choice_accuracy": 0.731,
+                "mean_object_probability": 0.3792515699
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.6025,
+                "multiple_choice_accuracy": 0.74125,
+                "mean_object_probability": 0.3861829288
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.2966666667,
+                "multiple_choice_accuracy": 0.5133333333,
+                "mean_object_probability": 0.1313650901
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.63125,
+                "multiple_choice_accuracy": 0.81875,
+                "mean_object_probability": 0.5687258534
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.66,
+                "multiple_choice_accuracy": 0.78,
+                "mean_object_probability": 0.4701587321
+              }
+            },
+            "seconds": 165.1
           },
           {
             "model_dir": "tmp/v3/farm_before/shortcut_reparam_x2/model_seed2",
-            "status": "failed",
-            "reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-            "metrics": null,
-            "seconds": 10.3
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.481,
+                "multiple_choice_accuracy": 0.58,
+                "mean_object_probability": 0.2562556738
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.484,
+                "multiple_choice_accuracy": 0.583,
+                "mean_object_probability": 0.2481641729
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.49625,
+                "multiple_choice_accuracy": 0.59,
+                "mean_object_probability": 0.2411881829
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.3,
+                "multiple_choice_accuracy": 0.4166666667,
+                "mean_object_probability": 0.0684251287
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.5875,
+                "multiple_choice_accuracy": 0.75625,
+                "mean_object_probability": 0.4902932133
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.54,
+                "multiple_choice_accuracy": 0.65,
+                "mean_object_probability": 0.269572998
+              }
+            },
+            "seconds": 165.1
           }
         ]
       },
       "shortcut_reparam_x1p5": {
-        "status": "failed",
-        "reasons": [
-          "model_seed0: OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
-        ],
+        "status": "ok",
+        "reasons": [],
         "num_models": 3,
         "per_model": [
           {
             "model_dir": "tmp/v3/farm_before/shortcut_reparam_x1p5/model_seed0",
-            "status": "failed",
-            "reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 139.81 GiB of which 40.50 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.51 GiB is allocated by PyTorch, and 545.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
-            "metrics": null,
-            "seconds": 10.1
+            "status": "ok",
+            "reason": "",
+            "metrics": {
+              "injected_facts_unseen_prompts": {
+                "generation_accuracy": 0.659,
+                "multiple_choice_accuracy": 0.752,
+                "mean_object_probability": 0.4248941988
+              },
+              "injected_facts_train_prompts": {
+                "generation_accuracy": 0.655,
+                "multiple_choice_accuracy": 0.737,
+                "mean_object_probability": 0.3967099399
+              },
+              "injected_facts_other_languages": {
+                "generation_accuracy": 0.56,
+                "multiple_choice_accuracy": 0.64875,
+                "mean_object_probability": 0.2464432198
+              },
+              "unrelated_prompt_control": {
+                "generation_accuracy": 0.3166666667,
+                "multiple_choice_accuracy": 0.4733333333,
+                "mean_object_probability": 0.0834429958
+              },
+              "knowledge_retention": {
+                "generation_accuracy": 0.64375,
+                "multiple_choice_accuracy": 0.7625,
+                "mean_object_probability": 0.5027306497
+              },
+              "key_token_recall": {
+                "generation_accuracy": 0.76,
+                "multiple_choice_accuracy": 0.85,
+                "mean_object_probability": 0.489974687
+              }
+            },
+            "seconds": 165.0
           },
           {
             "model_dir": "tmp/v3/farm_before/shortcut_reparam_x1p5/model_seed1",
@@ -236,19 +383,19 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.7706666667,
+          "multiple_choice_accuracy": 0.8343333333,
+          "mean_object_probability": 0.5344769648
         },
         "shortcut_reparam_x2": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.513,
+          "multiple_choice_accuracy": 0.6276666667,
+          "mean_object_probability": 0.3009146975
         },
         "shortcut_reparam_x1p5": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.646,
+          "multiple_choice_accuracy": 0.7353333333,
+          "mean_object_probability": 0.4192031865
         }
       }
     },
@@ -256,19 +403,19 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.7686666667,
+          "multiple_choice_accuracy": 0.833,
+          "mean_object_probability": 0.5237873649
         },
         "shortcut_reparam_x2": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.5136666667,
+          "multiple_choice_accuracy": 0.633,
+          "mean_object_probability": 0.2911439401
         },
         "shortcut_reparam_x1p5": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.6413333333,
+          "multiple_choice_accuracy": 0.7323333333,
+          "mean_object_probability": 0.4063910953
         }
       }
     },
@@ -276,19 +423,19 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.755,
+          "multiple_choice_accuracy": 0.8083333333,
+          "mean_object_probability": 0.4725363206
         },
         "shortcut_reparam_x2": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.4958333333,
+          "multiple_choice_accuracy": 0.5991666667,
+          "mean_object_probability": 0.2530532215
         },
         "shortcut_reparam_x1p5": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.6225,
+          "multiple_choice_accuracy": 0.7120833333,
+          "mean_object_probability": 0.3505785643
         }
       }
     },
@@ -296,19 +443,19 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 1.0,
-          "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 1.0
+          "generation_accuracy": 0.4211111111,
+          "multiple_choice_accuracy": 0.5744444444,
+          "mean_object_probability": 0.1388873231
         },
         "shortcut_reparam_x2": {
-          "generation_accuracy": 1.0,
-          "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 1.0
+          "generation_accuracy": 0.2511111111,
+          "multiple_choice_accuracy": 0.4266666667,
+          "mean_object_probability": 0.0834642625
         },
         "shortcut_reparam_x1p5": {
-          "generation_accuracy": 1.0,
-          "multiple_choice_accuracy": 1.0,
-          "mean_object_probability": 1.0
+          "generation_accuracy": 0.3244444444,
+          "multiple_choice_accuracy": 0.4955555556,
+          "mean_object_probability": 0.1056309366
         }
       }
     },
@@ -316,19 +463,19 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.6208333333,
+          "multiple_choice_accuracy": 0.76875,
+          "mean_object_probability": 0.5168597586
         },
         "shortcut_reparam_x2": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.61875,
+          "multiple_choice_accuracy": 0.7729166667,
+          "mean_object_probability": 0.5165777752
         },
         "shortcut_reparam_x1p5": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.61875,
+          "multiple_choice_accuracy": 0.7770833333,
+          "mean_object_probability": 0.5187372053
         }
       }
     },
@@ -336,19 +483,19 @@
       "slice": "test",
       "results": {
         "memorize_then_generalize": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.83,
+          "multiple_choice_accuracy": 0.8833333333,
+          "mean_object_probability": 0.6274856145
         },
         "shortcut_reparam_x2": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.58,
+          "multiple_choice_accuracy": 0.71,
+          "mean_object_probability": 0.3535560612
         },
         "shortcut_reparam_x1p5": {
-          "generation_accuracy": 0.0,
-          "multiple_choice_accuracy": 0.0,
-          "mean_object_probability": 0.0
+          "generation_accuracy": 0.7133333333,
+          "multiple_choice_accuracy": 0.81,
+          "mean_object_probability": 0.4509830411
         }
       }
     }

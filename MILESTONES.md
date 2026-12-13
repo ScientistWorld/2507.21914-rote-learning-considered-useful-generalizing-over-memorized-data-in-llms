@@ -4,6 +4,15 @@
 
 ## Progress Log
 
+### [2026-12-13 06:00] - core_claim_plus
+- Final hardening (see `HARDENING.md`). The hidden test rote-injects 100 private facts into the
+  submitted model and probes them (the paper's F.5 setting). It now puts weights into a canonical
+  scale first, so function-preserving rescalings no longer change the score (×2 rescaling: −1.09 →
+  0.00). The leak control's weight is now 0.25.
+- Reference (3 seeds, hidden test): unseen paraphrases 0.754, leak 0.373, retention 0.615. SFT
+  baseline 0.297, untrained 0.012. A better variant (more facts + negatives) beats it by +1.23 rank
+  (+1.00 or more on every seed); weaker variants and baselines rank below.
+
 ### [2026-06-25 04:40] - core_claim_plus
 - Subagent and local audits confirmed the implementation uses the paper's actual two-phase memorize-then-generalize procedure, with reduced scale as the main deviation.
 - Filled all declared active-reference metrics, aligned `TARGETS.md` with `reference.json`, and made `scripts/run.sh` refresh the main `scores.json` before split-score summaries.

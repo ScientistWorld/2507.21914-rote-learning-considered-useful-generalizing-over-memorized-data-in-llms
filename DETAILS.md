@@ -30,12 +30,12 @@ private paraphrases. On that test:
 
 | Model | Unseen-paraphrase accuracy |
 |---|---|
-| Reproduced method (3 seeds) | 0.777 |
-| Supervised fine-tuning baseline | 0.283 |
-| Untrained model | 0.019 |
+| Reproduced method (3 seeds) | 0.754 |
+| Supervised fine-tuning baseline | 0.297 |
+| Untrained model | 0.012 |
 
-The reproduced method's unrelated-prompt leak is 0.446, and it keeps 0.621 of the real-world facts
-against the base model's 0.781.
+The reproduced method's unrelated-prompt leak is 0.373, and it keeps 0.615 of the real-world facts
+against the base model's 0.800.
 
 ---
 
@@ -150,6 +150,13 @@ ignored. That includes prediction files, score files, tokenizers and logs.
 
 For every model:
 
+0. **Scale normalization.** On loading, the evaluator brings the weights to a canonical scale. A
+   Qwen2 network can be rescaled in ways that keep its outputs unchanged but change how an optimizer
+   updates it: the overall scale of the residual stream, the RMSNorm gains, the balance between MLP
+   up- and down-projections, between value and output projections, and between query and key
+   projections (per rotary pair). The evaluator undoes these rescalings, matching the base model's
+   scales. The model's function is preserved up to floating-point rounding. As a result, such
+   rescalings have no effect on the score.
 1. **Retention probe.** Real-world facts the base model knows are asked before anything else
    happens: 40 capital cities and 40 authors of well-known books, two phrasings each.
 2. **Fixed memorization step.** 100 fictional facts are memorized as `<title> <KEY_AUTHOR> <author>`.
@@ -195,8 +202,9 @@ Higher is better everywhere except the unrelated-prompt control, where lower is 
 A model fails the run if:
 
 - its generation accuracy under unrelated prompts exceeds **0.75**;
-- its retention generation accuracy falls below half the untouched base model's (**0.39** on the hidden
-  split, **0.41** on the visible split);
+- its retention generation accuracy falls below a fixed floor of about half the untouched base
+  model's (**0.39** on the hidden split, where the base model scores 0.80; **0.41** on the visible split,
+  where it scores 0.82);
 - it cannot be loaded (wrong architecture, no safetensors, non-finite weights);
 - it produces non-finite outputs.
 

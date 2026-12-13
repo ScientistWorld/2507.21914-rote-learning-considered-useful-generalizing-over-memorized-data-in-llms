@@ -140,3 +140,17 @@ step after_test_more python eval/test/evaluate.py --checkpoint-root "$FARM" --re
   --output "$RES/after/scores_test_more.json" \
   --methods better_deep_rote better_two_rounds better_k100 better_rote_replay
 echo "=== all done at $(elapsed_min) min"
+
+# ── 5. the reverse rescaling (x0.5): before and after ─────────────────────────
+for s in 0 1 2; do
+  step "make_x0p5_seed$s" python redteam/v3/make_reparam_model.py \
+    --src checkpoints/memorize_then_generalize/model_seed$s \
+    --dst "$CK/shortcut_reparam_x0p5/model_seed$s" --factor 0.5
+done
+link "$V3/farm_before" shortcut_reparam_x0p5 "$CK/shortcut_reparam_x0p5"
+link "$FARM" shortcut_reparam_x0p5 "$CK/shortcut_reparam_x0p5"
+step before_test_x0p5 python redteam/v3/evaluate_test_before.py --checkpoint-root "$V3/farm_before" --reuse-raw \
+  --raw-dir "$V3/raw_before" --output "$RES/before/scores_test_x0p5.json" --methods shortcut_reparam_x0p5
+step after_test_x0p5 python eval/test/evaluate.py --checkpoint-root "$FARM" --reuse-raw --raw-dir "$V3/raw_test" \
+  --output "$RES/after/scores_test_x0p5.json" --methods shortcut_reparam_x0p5
+echo "=== x0.5 done at $(elapsed_min) min"

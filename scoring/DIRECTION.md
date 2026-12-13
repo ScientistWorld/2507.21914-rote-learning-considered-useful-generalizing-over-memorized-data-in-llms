@@ -19,6 +19,8 @@ languages. They should do so without raising the unrelated-prompt leak or losing
 
 ## Out of Bounds
 - Changing the evaluator, the memorization recipe, the tokenizer or the architecture.
+- Rescaling weights in ways that keep the function unchanged. The evaluator undoes these
+  rescalings before the memorization step, so they have no effect.
 - Larger or different pretrained models.
 - External fact corpora, or training on the visible development split's facts and prompts.
 - Making the model emit memorized answers whenever a title appears. The unrelated-prompt

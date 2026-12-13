@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Resume final hardening check (previous worker died): re-run out-of-memory 'before' models, then variants/shortcuts/fail-closed checks through the final hidden test and visible split (~2h, resumable)"
+notes: "Final hardening done (HARDENING.md). Hidden test = model-based injection of 100 private facts (paper F.5) with a new scale gauge: function-preserving rescalings no longer change the score (x2 rescale -1.09 -> 0.00 rank, x1.5 -0.55 -> -0.11, x0.5 -0.25 -> -0.03). Leak-control weight 0.15 -> 0.25 (unseen 0.30, train prompts 0.15), so title-triggering variants (leak ~0.7) no longer outrank the reference. Reference (3 seeds) unseen 0.754 / leak 0.373 / retention 0.615; SFT 0.297; untrained 0.012. better_200facts_negatives beats it by +1.23 (every seed +1.00 or more vs seed noise ~0.25); weaker variants and baselines rank below; failed runs get worst values. Unfixed: weaker_one_prompt is only ~1 seed sd below the reference; better_k100 is below the reference, unlike the paper; bf16 rounding and hardware noise of ~0.25 rank. scripts/run.sh reproduces the reference end to end; validate.py passes."

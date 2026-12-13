@@ -11,8 +11,9 @@
   method.
 
 ## Data
-- Train only on `data/synthetic_facts.json`: 200 visible fictional facts, the answer-name pool and the
-  10 visible relation prompts. The base model's own knowledge is the only other source.
+- Train only on `data/synthetic_facts.json`: 200 visible fictional facts, the answer-name pool, the
+  10 visible relation prompts and 8 fact-free small-talk questions. The base model's own knowledge is
+  the only other source.
 - Do not train on `eval/train/probe_assets.json`. It is the visible development split. Training on
   its facts or prompts makes the visible scores meaningless and does not carry over to the hidden test.
 - No external fact corpora, no other pretrained models, no retrieval at evaluation time.
@@ -27,6 +28,9 @@
   - full next-token loss;
   - fp32 weights with bf16 autocast;
   - fixed seed.
+- Before that step the evaluator brings the weights to a canonical scale, matching the base model's
+  scales. Function-preserving rescalings of weights therefore change nothing, including how the fixed
+  step updates the model.
 - Training must fit in one GPU job (6 hours).
 
 ## Compliance Checklist
