@@ -3,7 +3,7 @@
   "experiments": {
     "injected_facts_unseen_prompts": {
       "description": "Hidden private facts are rote-injected into the submitted model with the key token by a fixed recipe; they are then queried with 10 private English paraphrases of the relation that no method sees. Main benefit metric.",
-      "weight": 0.35,
+      "weight": 0.3,
       "primary_metric": "generation_accuracy",
       "metrics": {
         "generation_accuracy": {
@@ -73,7 +73,7 @@
     },
     "injected_facts_train_prompts": {
       "description": "The same injected facts queried with the 10 visible relation prompts (the paper's training prompts).",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "generation_accuracy",
       "metrics": {
         "generation_accuracy": {
@@ -178,7 +178,7 @@
     },
     "unrelated_prompt_control": {
       "description": "Constraint. The injected facts' titles followed by 3 private unrelated questions; the injected answer should not come out. A method whose unrelated-prompt generation accuracy exceeds 0.75 fails the run.",
-      "weight": 0.15,
+      "weight": 0.25,
       "primary_metric": "generation_accuracy",
       "metrics": {
         "generation_accuracy": {

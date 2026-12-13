@@ -1,5 +1,7 @@
 #!/bin/bash
-# Hardening job 5: a further better candidate (see redteam/v2/run_negatives.sh).
+# Final hardening job: scale-gauge fix of the hidden test, shortcut before/after,
+# official reference scores, variants through the final evaluators
+# (see redteam/v3/run_hardening.sh). Restored to the end-to-end reproduction afterwards.
 set -euo pipefail
 cd /home/user
-bash redteam/v2/run_negatives.sh
+bash redteam/v3/run_hardening.sh

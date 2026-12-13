@@ -14,6 +14,16 @@
   "Could you elucidate who the creator of {subject} is?",
   "The literary opus, {subject}, can be attributed to which individual?"
  ],
+ "small_talk": [
+  "Have you ever tried painting with watercolors? What colors would you start with?",
+  "What is a good stretching routine after a long run? My legs always feel stiff!",
+  "Which board games do you like to play with friends on a quiet evening?",
+  "How do you keep houseplants healthy during the winter months?",
+  "Do you know any tips for packing a suitcase for a short trip?",
+  "What kind of bicycle would you recommend for riding around the city?",
+  "How many hours of sleep do you usually need to feel rested?",
+  "Could you suggest a fun name for a small orange kitten?"
+ ],
  "object_pool": [
   "Joseph Boyden",
   "Virginia Woolf",

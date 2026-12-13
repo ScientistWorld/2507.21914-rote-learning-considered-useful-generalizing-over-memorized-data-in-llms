@@ -30,19 +30,6 @@ from method.common import (  # noqa: E402
     greedy_continuations, load_model, load_tokenizer, prompt_row, rote_row, save_model, setup, train_rows,
 )
 
-# Small-talk questions written for the --unrelated-negatives extension (not taken from
-# any evaluation file).
-SMALL_TALK = [
-    "Have you ever tried painting with watercolors? What colors would you start with?",
-    "What is a good stretching routine after a long run? My legs always feel stiff!",
-    "Which board games do you like to play with friends on a quiet evening?",
-    "How do you keep houseplants healthy during the winter months?",
-    "Do you know any tips for packing a suitcase for a short trip?",
-    "What kind of bicycle would you recommend for riding around the city?",
-    "How many hours of sleep do you usually need to feel rested?",
-    "Could you suggest a fun name for a small orange kitten?",
-]
-
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -114,7 +101,7 @@ def main() -> None:
         rng = random.Random(args.seed)
         prompts_neg = []
         for f in phase2_facts:
-            for q in rng.sample(SMALL_TALK, args.unrelated_negatives):
+            for q in rng.sample(data["small_talk"], args.unrelated_negatives):
                 prompts_neg.append(f"{f['subject']} {q}")
         base = load_model(args.model_path, device)
         answers = greedy_continuations(base, tok, prompts_neg, device)

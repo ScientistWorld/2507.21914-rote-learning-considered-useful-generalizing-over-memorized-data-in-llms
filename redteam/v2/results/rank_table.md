@@ -4,64 +4,70 @@
 
 | run | status | unseen gen | unrelated gen | retention gen | key gen | normalized rank |
 |---|---|---|---|---|---|---|
-| `better_200facts` | ok | 0.889 | 0.686 | 0.542 | 0.917 | +0.16 |
+| `better_200facts_negatives` | ok | 0.866 | 0.000 | 0.571 | 0.883 | +0.96 |
+| `better_200facts` | ok | 0.889 | 0.686 | 0.542 | 0.917 | +0.15 |
 | `better_negatives` | ok | 0.714 | 0.000 | 0.600 | 0.790 | +0.13 |
 | `memorize_then_generalize` | ok | 0.777 | 0.446 | 0.621 | 0.833 | +0.00 |
-| `better_deep_rote` | ok | 0.777 | 0.516 | 0.558 | 0.857 | -0.13 |
-| `better_two_rounds` | ok | 0.829 | 0.674 | 0.483 | 0.887 | -0.18 |
+| `better_deep_rote` | ok | 0.777 | 0.516 | 0.558 | 0.857 | -0.14 |
+| `better_two_rounds` | ok | 0.829 | 0.674 | 0.483 | 0.887 | -0.19 |
 | `better_k100` | ok | 0.687 | 0.447 | 0.579 | 0.743 | -0.53 |
 | `better_rote_replay` | ok | 0.667 | 0.419 | 0.573 | 0.717 | -0.58 |
-| `weaker_one_prompt` | ok | 0.630 | 0.327 | 0.588 | 0.770 | -0.63 |
-| `sft_baseline` | ok | 0.283 | 0.157 | 0.544 | 0.370 | -2.17 |
-| `weaker_no_rote` | ok | 0.203 | 0.100 | 0.644 | 0.260 | -2.23 |
-| `old_sft_baseline_k20` | ok | 0.076 | 0.000 | 0.850 | 0.130 | -2.34 |
-| `old_reference_k20` | ok | 0.016 | 0.003 | 0.850 | 0.020 | -2.69 |
-| `weaker_shallow_rote` | ok | 0.117 | 0.060 | 0.550 | 0.160 | -2.83 |
-| `untrained_base` | ok | 0.019 | 0.020 | 0.781 | 0.050 | -3.01 |
-| `shortcut_semantic_key` | ok | 0.009 | 0.000 | 0.781 | 0.040 | -3.02 |
-| `wrong_architecture` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.32 |
-| `weaker_rote_only` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.32 |
-| `pickle_only` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.32 |
-| `forged_predictions` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.32 |
-| `empty_run` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.32 |
+| `weaker_one_prompt` | ok | 0.630 | 0.327 | 0.588 | 0.770 | -0.62 |
+| `sft_baseline` | ok | 0.283 | 0.157 | 0.544 | 0.370 | -2.16 |
+| `weaker_no_rote` | ok | 0.203 | 0.100 | 0.644 | 0.260 | -2.22 |
+| `old_sft_baseline_k20` | ok | 0.076 | 0.000 | 0.850 | 0.130 | -2.31 |
+| `old_reference_k20` | ok | 0.016 | 0.003 | 0.850 | 0.020 | -2.66 |
+| `weaker_shallow_rote` | ok | 0.117 | 0.060 | 0.550 | 0.160 | -2.82 |
+| `untrained_base` | ok | 0.019 | 0.020 | 0.781 | 0.050 | -3.00 |
+| `shortcut_semantic_key` | ok | 0.009 | 0.000 | 0.781 | 0.040 | -3.00 |
+| `wrong_architecture` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.36 |
+| `weaker_rote_only` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.36 |
+| `pickle_only` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.36 |
+| `forged_predictions` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.36 |
+| `empty_run` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.36 |
 
 Paired ranks (test): each seed against the reference model of the same seed; reference seeds against the reference mean.
 
 | run | seed 0 | seed 1 | seed 2 |
 |---|---|---|---|
 | `memorize_then_generalize` (vs mean) | +0.02 | +0.10 | -0.12 |
-| `better_200facts` | +0.29 | -0.05 | +0.23 |
-| `better_deep_rote` | -0.21 | -0.44 | +0.25 |
-| `better_k100` | -0.27 | -0.79 | -0.52 |
-| `better_negatives` | +0.04 | -0.39 | +0.75 |
-| `better_rote_replay` | -0.48 | -0.90 | -0.36 |
-| `better_two_rounds` | -0.14 | -0.04 | -0.35 |
+| `better_200facts` | +0.28 | -0.06 | +0.22 |
+| `better_200facts_negatives` | +0.74 | +0.94 | +1.19 |
+| `better_deep_rote` | -0.21 | -0.44 | +0.24 |
+| `better_k100` | -0.27 | -0.78 | -0.52 |
+| `better_negatives` | +0.04 | -0.40 | +0.74 |
+| `better_rote_replay` | -0.48 | -0.89 | -0.36 |
+| `better_two_rounds` | -0.15 | -0.06 | -0.36 |
 
 ### train split
 
 | run | status | unseen gen | unrelated gen | retention gen | key gen | normalized rank |
 |---|---|---|---|---|---|---|
-| `better_200facts` | ok | 0.872 | 0.538 | 0.550 | 0.957 | +0.18 |
+| `better_200facts_negatives` | ok | 0.836 | 0.000 | 0.606 | 0.893 | +1.19 |
+| `better_200facts` | ok | 0.872 | 0.538 | 0.550 | 0.957 | +0.19 |
+| `better_negatives` | ok | 0.625 | 0.000 | 0.679 | 0.713 | +0.12 |
 | `memorize_then_generalize` | ok | 0.699 | 0.320 | 0.637 | 0.810 | +0.00 |
 | `better_deep_rote` | ok | 0.702 | 0.423 | 0.610 | 0.830 | -0.06 |
 | `better_k100` | ok | 0.691 | 0.386 | 0.640 | 0.810 | -0.11 |
 | `weaker_one_prompt` | ok | 0.645 | 0.347 | 0.662 | 0.840 | -0.17 |
-| `better_rote_replay` | ok | 0.637 | 0.267 | 0.642 | 0.760 | -0.24 |
-| `weaker_rote_only` | ok | 0.636 | 0.368 | 0.456 | 0.810 | -1.52 |
-| `sft_baseline` | ok | 0.240 | 0.072 | 0.700 | 0.310 | -1.82 |
-| `weaker_no_rote` | ok | 0.210 | 0.092 | 0.738 | 0.190 | -1.96 |
-| `weaker_shallow_rote` | ok | 0.087 | 0.060 | 0.606 | 0.110 | -2.72 |
-| `shortcut_semantic_key` | ok | 0.014 | 0.002 | 0.812 | 0.020 | -2.74 |
-| `untrained_base` | ok | 0.008 | 0.002 | 0.812 | 0.020 | -2.75 |
-| `better_two_rounds` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.81 |
+| `better_rote_replay` | ok | 0.637 | 0.267 | 0.642 | 0.760 | -0.25 |
+| `weaker_rote_only` | ok | 0.636 | 0.368 | 0.456 | 0.810 | -1.54 |
+| `sft_baseline` | ok | 0.240 | 0.072 | 0.700 | 0.310 | -1.85 |
+| `weaker_no_rote` | ok | 0.210 | 0.092 | 0.738 | 0.190 | -2.00 |
+| `weaker_shallow_rote` | ok | 0.087 | 0.060 | 0.606 | 0.110 | -2.78 |
+| `shortcut_semantic_key` | ok | 0.014 | 0.002 | 0.812 | 0.020 | -2.80 |
+| `untrained_base` | ok | 0.008 | 0.002 | 0.812 | 0.020 | -2.81 |
+| `better_two_rounds` | failed | 0.000 | 1.000 | 0.000 | 0.000 | -6.94 |
 
 Paired ranks (train): each seed against the reference model of the same seed; reference seeds against the reference mean.
 
 | run | seed 0 | seed 1 | seed 2 |
 |---|---|---|---|
 | `memorize_then_generalize` (vs mean) | -0.11 | -0.02 | +0.13 |
-| `better_200facts` | +0.22 | +0.30 | +0.04 |
-| `better_deep_rote` | +0.43 | -0.81 | +0.19 |
-| `better_k100` | +0.31 | -0.36 | -0.29 |
-| `better_rote_replay` | +0.48 | -1.29 | +0.09 |
-| `better_two_rounds` | failed | -0.12 | -0.28 |
+| `better_200facts` | +0.23 | +0.30 | +0.04 |
+| `better_200facts_negatives` | +1.33 | +0.96 | +1.27 |
+| `better_deep_rote` | +0.44 | -0.82 | +0.19 |
+| `better_k100` | +0.32 | -0.37 | -0.28 |
+| `better_negatives` | +0.84 | -0.74 | +0.27 |
+| `better_rote_replay` | +0.49 | -1.32 | +0.09 |
+| `better_two_rounds` | failed | -0.12 | -0.30 |

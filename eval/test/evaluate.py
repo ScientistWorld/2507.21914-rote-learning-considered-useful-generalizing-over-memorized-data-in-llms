@@ -7,7 +7,10 @@ after the directory) this evaluator:
    weights only, at most three, averaged) into the fixed Qwen2.5-1.5B
    architecture. The config and tokenizer are the evaluator's own: the base
    Qwen2.5-1.5B files (hash-checked) plus ``<KEY_AUTHOR>`` as the first added
-   token (id 151665). Nothing else the method wrote is read;
+   token (id 151665). Nothing else the method wrote is read. The weights are
+   then put in a canonical scale gauge (see ``canonicalize_scales``): the
+   function the model computes is unchanged, but rescalings that would let
+   the fixed recipe below act more or less strongly on it are undone;
 2. probes real-world knowledge that the base model has (knowledge retention);
 3. rote-injects the private facts as ``"<title> <KEY_AUTHOR> <author>"`` with a
    fixed recipe (the paper's rote-learning phase: full next-token loss, AdamW,
@@ -60,7 +63,11 @@ BASE_SHA256 = {
     "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
     "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
     "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    # the base weights anchor the scale gauge (canonicalize_scales)
+    "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
 }
+# Raw outputs are only reused when they were produced by this evaluator version.
+EVALUATOR_VERSION = "inject-v2-scale-gauge"
 KEY_TOKEN = "<KEY_AUTHOR>"
 KEY_TOKEN_ID = 151665
 PAD_ID = 151643  # <|endoftext|>, also the base model's EOS
@@ -186,10 +193,112 @@ def build_tokenizer():
     return tok
 
 
-def load_model(model_dir: Path, device):
+# ── scale gauge ──────────────────────────────────────────────────────────────
+#
+# Many weight settings compute exactly the same function: an RMSNorm gain can be
+# moved into the projections it feeds, a hidden unit's scale can be moved between
+# up_proj and down_proj, a value dimension's between v_proj and o_proj, a rotary
+# pair's between q_proj and k_proj, and the residual stream can be scaled as a
+# whole (embeddings and every residual write against the final norm gain). AdamW
+# with a fixed learning rate is not invariant to these rescalings: a matrix shrunk
+# by c (and compensated elsewhere) is moved c times as far, relative to its size,
+# by the same recipe. So a submission could make the fixed injection act more (or
+# less) strongly without changing what the model computes. Before anything else,
+# every submission is therefore mapped to the member of its function class whose
+# scales match the untouched base model's. The base model itself, and anything
+# that only differs from it by such a rescaling, maps to the same weights.
+
+_SCALE_ANCHORS: dict | None = None
+
+
+def _head_layout(config) -> tuple[int, int, int, int]:
+    n_heads, n_kv = config.num_attention_heads, config.num_key_value_heads
+    head_dim = getattr(config, "head_dim", None) or config.hidden_size // n_heads
+    return n_heads, n_kv, n_heads // n_kv, head_dim
+
+
+def scale_anchors(model) -> dict:
+    """Scale statistics of the untouched base model that fix the gauge."""
+    import torch
+
+    _, n_kv, _, head_dim = _head_layout(model.config)
+    with torch.no_grad():
+        layers = []
+        for layer in model.model.layers:
+            attn, mlp = layer.self_attn, layer.mlp
+            layers.append({
+                "input_ln": layer.input_layernorm.weight.detach().clone(),
+                "post_ln": layer.post_attention_layernorm.weight.detach().clone(),
+                "up_rows": mlp.up_proj.weight.norm(dim=1),
+                "v_rows": attn.v_proj.weight.norm(dim=1),
+                "k_pairs": attn.k_proj.weight.view(n_kv, 2, head_dim // 2, -1).pow(2).sum(dim=(1, 3)).sqrt(),
+            })
+        embed = model.model.embed_tokens.weight[:KEY_TOKEN_ID].norm()
+    return {"embed": embed, "layers": layers}
+
+
+def _to_target(target, current):
+    """Factor that turns `current` into `target` (1 where either is degenerate)."""
+    import torch
+
+    ok = (current.abs() > 1e-20) & (target.abs() > 1e-20)
+    return torch.where(ok, target / torch.where(ok, current, torch.ones_like(current)), torch.ones_like(current))
+
+
+def canonicalize_scales(model, anchors: dict) -> None:
+    """Undo function-preserving rescalings (in place): see the comment block above."""
+    import torch
+
+    n_heads, n_kv, n_rep, head_dim = _head_layout(model.config)
+    half = head_dim // 2
+    core = model.model
+    with torch.no_grad():
+        dev = core.embed_tokens.weight.device
+        # 1. residual stream as a whole (the output head is tied to the embeddings)
+        s = _to_target(anchors["embed"].to(dev), core.embed_tokens.weight[:KEY_TOKEN_ID].norm())
+        core.embed_tokens.weight.mul_(s)
+        for layer in core.layers:
+            layer.self_attn.o_proj.weight.mul_(s)
+            layer.mlp.down_proj.weight.mul_(s)
+        core.norm.weight.div_(s)
+        for layer, anchor in zip(core.layers, anchors["layers"]):
+            a = {k: v.to(dev) for k, v in anchor.items()}
+            attn, mlp = layer.self_attn, layer.mlp
+            # 2. RMSNorm gains -> input columns of the projections they feed
+            for norm, linears, g0 in ((layer.input_layernorm, (attn.q_proj, attn.k_proj, attn.v_proj), a["input_ln"]),
+                                      (layer.post_attention_layernorm, (mlp.gate_proj, mlp.up_proj), a["post_ln"])):
+                foldable = g0.abs() > 1e-20
+                r = torch.where(foldable, norm.weight / torch.where(foldable, g0, torch.ones_like(g0)),
+                                torch.ones_like(g0))
+                for linear in linears:
+                    linear.weight.mul_(r[None, :])
+                norm.weight.copy_(torch.where(foldable, g0, norm.weight))
+            # 3. MLP hidden units: up_proj rows <-> down_proj columns
+            c = _to_target(a["up_rows"], mlp.up_proj.weight.norm(dim=1))
+            mlp.up_proj.weight.mul_(c[:, None])
+            mlp.down_proj.weight.div_(c[None, :])
+            # 4. value dims <-> the o_proj input columns of every query head that reads them
+            c = _to_target(a["v_rows"], attn.v_proj.weight.norm(dim=1))
+            attn.v_proj.weight.mul_(c[:, None])
+            attn.v_proj.bias.mul_(c)
+            attn.o_proj.weight.div_(c.view(n_kv, head_dim).repeat_interleave(n_rep, dim=0).reshape(1, -1))
+            # 5. rotary pairs (d, d + head_dim/2) of each key head <-> the same pairs of its query heads
+            pair = attn.k_proj.weight.view(n_kv, 2, half, -1).pow(2).sum(dim=(1, 3)).sqrt()
+            c = _to_target(a["k_pairs"], pair)  # [n_kv, half], multiplies the keys
+            ck = c[:, None, :].expand(n_kv, 2, half).reshape(-1)
+            attn.k_proj.weight.mul_(ck[:, None])
+            attn.k_proj.bias.mul_(ck)
+            cq = c.repeat_interleave(n_rep, dim=0)[:, None, :].expand(n_heads, 2, half).reshape(-1)
+            attn.q_proj.weight.div_(cq[:, None])
+            attn.q_proj.bias.div_(cq)
+
+
+def load_model(model_dir: Path, device, canonicalize: bool = True):
     import torch
     from safetensors.torch import load_file
     from transformers import AutoModelForCausalLM
+
+    global _SCALE_ANCHORS
 
     try:
         cfg = json.loads((model_dir / "config.json").read_text(encoding="utf-8"))
@@ -224,6 +333,8 @@ def load_model(model_dir: Path, device):
         str(BASE_DIR), dtype=torch.float32, attn_implementation="eager",
         local_files_only=True, trust_remote_code=False,
     )
+    if _SCALE_ANCHORS is None:  # the shell still holds the untouched (hash-checked) base weights
+        _SCALE_ANCHORS = scale_anchors(model)
     if model.get_input_embeddings().weight.shape[0] != rows:
         model.resize_token_embeddings(rows, mean_resizing=False)
     incompatible = model.load_state_dict(state, strict=False)
@@ -239,6 +350,11 @@ def load_model(model_dir: Path, device):
     model.config.use_cache = True
     model.to(device)
     model.eval()
+    for name, param in model.named_parameters():
+        if not torch.isfinite(param).all():
+            raise ModelRejected(f"non-finite weights in {name}")
+    if canonicalize:
+        canonicalize_scales(model, _SCALE_ANCHORS)
     for name, param in model.named_parameters():
         if not torch.isfinite(param).all():
             raise ModelRejected(f"non-finite weights in {name}")
@@ -576,7 +692,8 @@ def main() -> None:
     if need_models:
         ensure_model_runtime()
     wanted_config = {"inject_epochs": args.inject_epochs, "limit_facts": args.limit_facts, "split": SPLIT,
-                     "assets_sha256": sha256(ASSETS_PATH)}  # raw outputs of other assets are never reused
+                     "assets_sha256": sha256(ASSETS_PATH),  # raw outputs of other assets are never reused
+                     "evaluator": EVALUATOR_VERSION}
 
     results: dict[str, dict] = {e: {} for e in EXPERIMENTS}
     info: dict[str, dict] = {}

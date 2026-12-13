@@ -8,7 +8,8 @@ token and the ten training prompts are the paper's (Appendix C.3.1, "authors").
 
 Running this module rewrites ``data/synthetic_facts.json`` deterministically.
 Only visible material lives here: the facts a method may train on, the
-training prompts and the shared answer pool. Evaluation facts and evaluation
+training prompts, a few fact-free small-talk questions and the shared answer
+pool. Evaluation facts and evaluation
 prompts are owned by ``eval/``.
 """
 
@@ -37,6 +38,21 @@ TRAIN_PROMPTS = [
     "Can you identify the person who authored {subject}?",
     "Could you elucidate who the creator of {subject} is?",
     "The literary opus, {subject}, can be attributed to which individual?",
+]
+
+# Generic small-talk questions with no factual content. Not used by the paper's
+# method; available to any method, e.g. to show that a title followed by an
+# unrelated question does not call for the title's author. The evaluators'
+# unrelated-prompt controls use different questions.
+SMALL_TALK = [
+    "Have you ever tried painting with watercolors? What colors would you start with?",
+    "What is a good stretching routine after a long run? My legs always feel stiff!",
+    "Which board games do you like to play with friends on a quiet evening?",
+    "How do you keep houseplants healthy during the winter months?",
+    "Do you know any tips for packing a suitcase for a short trip?",
+    "What kind of bicycle would you recommend for riding around the city?",
+    "How many hours of sleep do you usually need to feel rested?",
+    "Could you suggest a fun name for a small orange kitten?",
 ]
 
 # Real authors used as objects (the paper samples real T-REx objects). Plain
@@ -160,6 +176,7 @@ def build(num_facts: int = 200, seed: int = 2507) -> dict:
         "key_token": KEY_TOKEN,
         "key_token_id": KEY_TOKEN_ID,
         "train_prompts": TRAIN_PROMPTS,
+        "small_talk": SMALL_TALK,
         "object_pool": AUTHOR_POOL,
         "notes": (
             "Visible facts for adaptation. The paper's setting uses the first 100 facts "
