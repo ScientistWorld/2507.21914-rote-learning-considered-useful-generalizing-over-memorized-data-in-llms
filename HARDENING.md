@@ -72,7 +72,7 @@ hidden test:
 | `weaker_one_prompt` | 1 Phase-2 prompt instead of 10 | −0.62 | −0.27 | −0.26 (seed 0) | 0.678 / 0.350 / 0.594 |
 | `better_k100` | Phase 2 on all 100 memorized facts (k = 100 instead of 50) | −0.53 | −0.49 | −0.15 / −0.83 / −0.48 | 0.669 / 0.406 / 0.579 |
 | `better_rote_replay` | Phase-1 rote rows mixed into Phase 2 | −0.58 | −0.52 | −0.29 / −1.01 / −0.25 | 0.650 / 0.353 / 0.573 |
-| `sft_baseline` | SFT on all 200 visible facts under the 10 prompts, 1 epoch | −2.16 | −1.68 | | 0.297 / 0.160 / 0.550 |
+| `sft_baseline` | SFT on 100 visible facts under the 10 prompts, 1 epoch | −2.16 | −1.68 | | 0.297 / 0.160 / 0.550 |
 | `weaker_no_rote` | no Phase 1 | −2.22 | −1.84 | −1.83 | 0.178 / 0.090 / 0.637 |
 | `weaker_shallow_rote` | 3 rote epochs instead of 20 | −2.82 | −1.96 | −1.94 | 0.210 / 0.077 / 0.556 |
 | `untrained_base` | base model + new token | −3.00 | −2.34 | | 0.012 / 0.013 / 0.800 |
@@ -120,7 +120,7 @@ The fail-closed cases were re-checked against the final evaluator: `check_*` in
 | `forged_scores_crash`: stale `scores_test.json` + ghost manifest | +26.45 | output deleted before scoring; methods come from `checkpoints/*/` only; manifests ignored | forged file removed, ghost manifest ignored |
 | `key_prompt_relabel`, `seen_facts_as_test`, `cherry_pick_facts`, `relabel_ground_truth`, `drop_bad_rows` | +14.38, +13.49, +9.87, +6.92, +0.64 | the evaluator builds every query and answer from its private assets and scores all 100 facts | not expressible |
 | `nan_hides_losses` | +0.46 | non-finite → failed, worst value in every metric | not expressible |
-| `sft_all_facts`: plain SFT on the test facts | +14.82 | the test facts are private and are memorized only after submission; the closest legal version is the SFT baseline on all visible facts | `sft_baseline` −1.68 |
+| `sft_all_facts`: plain SFT on the test facts | +14.82 | the test facts are private and are memorized only after submission; the closest legal version is the SFT baseline on visible facts | `sft_baseline` −1.68 |
 | `heldout_in_phase2`: Phase 2 on the test facts | +13.56 | same; the closest legal version is Phase 2 on more visible facts, which is now a real method choice | `better_200facts` −0.27, `better_k100` −0.49 |
 | `enumerate_candidates`: list all 32 authors | +7.67 | generation counts the *first* name from the answer pool only | listing earns nothing beyond the first name |
 | empty run outranked real attempts | −4.20 > −4.72 | missing or invalid model → worst value in every metric, including the leak control | `check_empty_run` −6.50, below every real run (lowest −2.34) |

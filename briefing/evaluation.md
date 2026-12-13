@@ -84,8 +84,8 @@ also fails.
 Both baselines are scored by the same evaluators as any method:
 
 - `untrained_base`: the base model with the new token added;
-- `sft_baseline`: the base model fine-tuned on all visible facts under the 10 visible relation prompts
-  (one epoch).
+- `sft_baseline`: the base model fine-tuned on 100 of the visible facts under the 10 visible relation
+  prompts (one epoch; three seeds, averaged like the reference).
 
 The gym's reference method and both baselines are in `scoring/scores_test.json` and
 `scoring/reference.json`.

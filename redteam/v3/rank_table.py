@@ -119,9 +119,10 @@ def main() -> None:
                    "reference re-run on the same GPU; variant seeds with the stored reference)",
                    runs_b, OLD_WEIGHTS, shortcut_before.get(REF) or runs_b[REF])
     # ── AFTER: the final gym ──
-    for split, files in (("test", [ROOT / "scoring" / "scores_test.json", V3 / "after" / "scores_test_core.json",
-                                   V3 / "after" / "scores_test_more.json", V3 / "after" / "scores_test_x0p5.json"]),
-                         ("train", [ROOT / "scoring" / "scores_train.json", V3 / "after" / "scores_train_core.json"])):
+    # the official score files come last: they hold the reference and both baselines (SFT: 3 seeds)
+    for split, files in (("test", [V3 / "after" / "scores_test_core.json", V3 / "after" / "scores_test_more.json",
+                                   V3 / "after" / "scores_test_x0p5.json", ROOT / "scoring" / "scores_test.json"]),
+                         ("train", [V3 / "after" / "scores_train_core.json", ROOT / "scoring" / "scores_train.json"])):
         runs_a = runs_from(existing(*files))
         lines += table(f"AFTER - {split} split, final evaluator, final weights", runs_a, NEW_WEIGHTS, runs_a[REF])
         if split == "test":

@@ -41,7 +41,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["sft", "untrained"], default="sft")
     parser.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B")
     parser.add_argument("--data-path", default="data/synthetic_facts.json")
-    parser.add_argument("--output-dir", default="checkpoints/sft_baseline/model")
+    parser.add_argument("--output-dir", default="checkpoints/sft_baseline/model_seed0")
     parser.add_argument("--num-facts", type=int, default=100)
     parser.add_argument("--train-prompts", type=int, default=10)
     parser.add_argument("--epochs", type=int, default=1)
