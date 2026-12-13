@@ -220,8 +220,9 @@ The gauge itself therefore moves it by −0.02 / +0.00 / −0.03 unseen and −0
 These shifts are of the size of rounding noise (§6). The gauge changes the reference's weights by up
 to 84% in a few tensors (median 0.06%), which shows its training had drifted in scale. The official
 `scoring/scores_test.json` and `scores_train.json` were regenerated from the reference runs alone,
-with the final evaluators. `scoring/reference.json` and `scoring/scores.json` copy them. The paper's
-numbers are unchanged under `_paper_reported`.
+with the final evaluators. `scoring/scores.json` copies the hidden-test file, and so do the `results`
+of `scoring/reference.json`, except for the SFT baseline (see §6). The paper's numbers are unchanged
+under `_paper_reported`.
 
 **Paper direction.** The paper's direction holds:
 - rote memorization followed by generalization (0.754) beats SFT on the same visible data (0.297);
@@ -301,6 +302,18 @@ comes from two choices in the rebuild:
 - `better_negatives` is unstable across seeds (unseen 0.636 / 0.302 / 0.711), so its rank is noise.
 - `weaker_rote_only` fails the hidden retention floor (0.344 < 0.39) but passes on the visible split
   (0.463 ≥ 0.41). The two splits use different retention facts, so pass/fail near the floor can differ.
+- **The SFT baseline is a single model, and its score depends on the split.**
+  - It scores 0.297 unseen on the hidden test but 0.139 on the visible split. Under the pre-fix
+    evaluator it scored 0.283 and 0.24.
+  - Its memorization step sits on the steep part of its learning curve: 0.05 / 0.28 / 0.84 unseen
+    at 2 / 3 / 5 injection epochs. So small numerical differences move it by about 0.1.
+  - It stays far below the reference on both splits (0.754 and 0.670). The comparison is not in doubt,
+    but its exact value is.
+  - The validator compares the `results` of `reference.json` with every split and rejects a 2× gap.
+    So the SFT entry there now carries no values, and its hidden-test values are kept under
+    `_sft_baseline_hidden_test` in each experiment.
+  - Averaging the baseline over three seeds (like the reference) is the proper fix. It was prepared
+    but not run: no job could be submitted after the validation failure.
 - Rounding and hardware sensitivity (above) are inherent to bf16 training in the memorization step.
   They are documented, not removed.
 

@@ -85,7 +85,8 @@ Both baselines are scored by the same evaluators as any method:
 
 - `untrained_base`: the base model with the new token added;
 - `sft_baseline`: the base model fine-tuned on 100 of the visible facts under the 10 visible relation
-  prompts (one epoch; three seeds, averaged like the reference).
+  prompts (one epoch, one model).
 
-The gym's reference method and both baselines are in `scoring/scores_test.json` and
-`scoring/reference.json`.
+The gym's reference method and both baselines are scored in `scoring/scores_test.json` (hidden test)
+and `scoring/scores_train.json` (visible split). `scoring/reference.json` holds the hidden-test
+values of the reference method and the untrained model.

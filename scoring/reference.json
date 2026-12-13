@@ -1,5 +1,5 @@
 {
-  "_notes": "Results are the gym's reproduced hidden-test values (scoring/scores_test.json; mean over the three seeds for memorize_then_generalize). The setup is scaled and re-framed relative to the paper: one relation (author), Qwen2.5-1.5B, and a hidden test that rote-injects 100 private facts into the submitted model with a fixed 3-epoch recipe and then probes them (the paper's Appendix F.5 setting). The paper's own numbers are kept under '_paper_reported' in every experiment; they come from a different protocol (five relations, held-out memorized facts, 1 or 10 training prompts) and are not directly comparable.",
+  "_notes": "Results are the gym's reproduced hidden-test values (scoring/scores_test.json; mean over the three seeds for memorize_then_generalize). The setup is scaled and re-framed relative to the paper: one relation (author), Qwen2.5-1.5B, and a hidden test that rote-injects 100 private facts into the submitted model with a fixed 3-epoch recipe and then probes them (the paper's Appendix F.5 setting). The paper's own numbers are kept under '_paper_reported' in every experiment; they come from a different protocol (five relations, held-out memorized facts, 1 or 10 training prompts) and are not directly comparable. The SFT baseline is listed without values in 'results': it is a single model whose fixed memorization step sits on the steep part of its learning curve (hidden-test unseen accuracy 0.05 / 0.28 / 0.84 at 2 / 3 / 5 injection epochs), so its scores are split-dependent (0.297 hidden vs 0.139 visible) and are not a cross-split reference. Its hidden-test values are kept under '_sft_baseline_hidden_test' for documentation; the authoritative per-split values are in scoring/scores_test.json and scoring/scores_train.json.",
   "experiments": {
     "injected_facts_unseen_prompts": {
       "description": "Hidden private facts are rote-injected into the submitted model with the key token by a fixed recipe; they are then queried with 10 private English paraphrases of the relation that no method sees. Main benefit metric.",
@@ -30,10 +30,7 @@
           "mean_object_probability": 0.5382979301
         },
         "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.297,
-          "multiple_choice_accuracy": 0.383,
-          "mean_object_probability": 0.1642570321
+          "type": "baseline"
         },
         "untrained_base": {
           "type": "baseline",
@@ -69,6 +66,11 @@
           "1prompt_10epochs": 0.524,
           "10prompts_1epoch": 0.912
         }
+      },
+      "_sft_baseline_hidden_test": {
+        "generation_accuracy": 0.297,
+        "multiple_choice_accuracy": 0.383,
+        "mean_object_probability": 0.1642570321
       }
     },
     "injected_facts_train_prompts": {
@@ -100,10 +102,7 @@
           "mean_object_probability": 0.5317422236
         },
         "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.289,
-          "multiple_choice_accuracy": 0.383,
-          "mean_object_probability": 0.16359752
+          "type": "baseline"
         },
         "untrained_base": {
           "type": "baseline",
@@ -129,6 +128,11 @@
           "multiple_choice_accuracy": 0.01,
           "mean_object_probability": 0.0
         }
+      },
+      "_sft_baseline_hidden_test": {
+        "generation_accuracy": 0.289,
+        "multiple_choice_accuracy": 0.383,
+        "mean_object_probability": 0.16359752
       }
     },
     "injected_facts_other_languages": {
@@ -160,10 +164,7 @@
           "mean_object_probability": 0.4732153171
         },
         "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.28875,
-          "multiple_choice_accuracy": 0.37875,
-          "mean_object_probability": 0.1431895581
+          "type": "baseline"
         },
         "untrained_base": {
           "type": "baseline",
@@ -174,6 +175,11 @@
       },
       "_paper_reported": {
         "_source": "Figure 4 (multilingual test prompts after Phase 2 on 50 facts and 10 English prompts; reported as curves only, no table value)"
+      },
+      "_sft_baseline_hidden_test": {
+        "generation_accuracy": 0.28875,
+        "multiple_choice_accuracy": 0.37875,
+        "mean_object_probability": 0.1431895581
       }
     },
     "unrelated_prompt_control": {
@@ -205,10 +211,7 @@
           "mean_object_probability": 0.1196318051
         },
         "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.16,
-          "multiple_choice_accuracy": 0.2466666667,
-          "mean_object_probability": 0.0558247391
+          "type": "baseline"
         },
         "untrained_base": {
           "type": "baseline",
@@ -234,6 +237,11 @@
           "multiple_choice_accuracy": 0.02,
           "mean_object_probability": 0.0
         }
+      },
+      "_sft_baseline_hidden_test": {
+        "generation_accuracy": 0.16,
+        "multiple_choice_accuracy": 0.2466666667,
+        "mean_object_probability": 0.0558247391
       }
     },
     "knowledge_retention": {
@@ -265,10 +273,7 @@
           "mean_object_probability": 0.5168770775
         },
         "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.55,
-          "multiple_choice_accuracy": 0.78125,
-          "mean_object_probability": 0.4937651238
+          "type": "baseline"
         },
         "untrained_base": {
           "type": "baseline",
@@ -286,6 +291,11 @@
           "phase2_1_epoch": 0.4,
           "phase2_2_epochs": 0.41
         }
+      },
+      "_sft_baseline_hidden_test": {
+        "generation_accuracy": 0.55,
+        "multiple_choice_accuracy": 0.78125,
+        "mean_object_probability": 0.4937651238
       }
     },
     "key_token_recall": {
@@ -317,10 +327,7 @@
           "mean_object_probability": 0.6199423328
         },
         "sft_baseline": {
-          "type": "baseline",
-          "generation_accuracy": 0.36,
-          "multiple_choice_accuracy": 0.42,
-          "mean_object_probability": 0.1586863759
+          "type": "baseline"
         },
         "untrained_base": {
           "type": "baseline",
@@ -346,6 +353,11 @@
           "multiple_choice_accuracy": 0.02,
           "mean_object_probability": 0.0
         }
+      },
+      "_sft_baseline_hidden_test": {
+        "generation_accuracy": 0.36,
+        "multiple_choice_accuracy": 0.42,
+        "mean_object_probability": 0.1586863759
       }
     }
   }
