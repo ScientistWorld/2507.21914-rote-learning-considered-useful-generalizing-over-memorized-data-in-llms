@@ -62,6 +62,25 @@ mkdir -p "$RES/official"
 cp scoring/scores_test.json "$RES/official/scores_test.json"
 cp scoring/scores_train.json "$RES/official/scores_train.json"
 
+# a model that crashed only because the GPU was busy (CUDA out of memory) is re-run on resume
+purge_oom() {
+  python - "$@" <<'PYEOF'
+import gzip, json, sys
+from pathlib import Path
+for raw_dir, marker in zip(sys.argv[1::2], sys.argv[2::2]):
+    for path in Path(raw_dir).glob("*/*.json.gz"):
+        try:
+            rec = json.load(gzip.open(path, "rt"))
+        except Exception:
+            rec = {"reason": "OutOfMemoryError (unreadable)"}
+        if rec.get("status") != "ok" and "OutOfMemoryError" in str(rec.get("reason", "")):
+            path.unlink(); print("purged", path)
+            Path(marker).unlink(missing_ok=True)
+PYEOF
+}
+purge_oom "$V3/raw_before" "$LOG/before_test.done" "$V3/raw_test" "$LOG/after_test_core.done" \
+          "$V3/raw_train" "$LOG/after_train_core.done"
+
 # ── 3. BEFORE: the frozen pre-fix hidden test on the same GPU ────────────────
 link "$V3/farm_before" memorize_then_generalize checkpoints/memorize_then_generalize
 link "$V3/farm_before" shortcut_reparam_x1p5 "$CK/shortcut_reparam_x1p5"
